@@ -1,45 +1,63 @@
 # Simulasi Umroh 🕋
 
-Simulasi 3D untuk latihan umroh sebelum berangkat. Pemain menjalani umroh seolah sedang berada di sana: dari hotel di Madinah, miqat Bir Ali, thawaf di Masjidil Haram, sa'i Shafa–Marwah, sampai tahallul. Semua langkah mengikuti materi **Manasik Umroh** rombongan.
+Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah sedang berada di sana: dari hotel di Madinah, miqat Bir Ali, perjalanan ke Makkah, thawaf di Masjidil Haram, sa'i Shafa–Marwah, sampai tahallul. Semua langkah mengikuti materi **Manasik Umroh** rombongan.
 
-> Status: **tahap referensi visual**. Game belum dibuat; arah visual menunggu persetujuan.
+**▶ Main:** https://radmahardika.github.io/simulasi/ *(aktif setelah GitHub Pages dinyalakan, lihat di bawah)*
 
-## Referensi visual
+![Thawaf](docs/referensi-visual/thawaf-third-1280x720.png)
 
-![Arah kamera](docs/referensi-visual/board-arah-visual.png)
+## Cara main
 
-![Lokasi & momen](docs/referensi-visual/board-lokasi.png)
+- **HP:** joystick kiri untuk berjalan, geser layar untuk memutar kamera, tombol emas di kanan untuk beraksi.
+- **Laptop:** WASD/panah untuk berjalan, **E**/Spasi untuk aksi, seret mouse untuk memutar kamera.
+- Ikuti tanda **◆ emas** dan tujuan di bagian atas layar. Buku saku manasik ada di menu ☰.
+- Thawaf & sa'i punya tombol **Ikuti arus** agar berjalan otomatis mengikuti jamaah.
 
-Detail tiap frame dan pilihan arah: [docs/referensi-visual](docs/referensi-visual/README.md).
-
-## Rencana alur (sesuai materi manasik)
+## Alur (sesuai materi manasik)
 
 | Bab | Lokasi | Yang dilatih |
 |---|---|---|
-| 1 | Hotel Madinah | Mandi besar → wewangian di badan → pakaian ihram |
-| 2 | Masjid Bir Ali (miqat) | Sholat sunnah ihram, niat *Labbaika Allahumma 'umratan*, talbiyah |
-| 3 | Bus ke Makkah | Larangan ihram (situasi acak) |
-| 4 | Masjidil Haram | Kaki kanan + doa masuk, doa melihat Ka'bah, wudhu |
-| 5 | Mataf | Thawaf 7 putaran: mulai di Hajar Aswad, Ka'bah di kiri, istilam, Rukun Yamani, *Rabbanaa aatinaa*, hindari Hijir Ismail |
-| 6 | Multazam · Maqam Ibrahim · Zamzam | Doa, sholat 2 rakaat, minum zamzam |
-| 7 | Mas'a | Sa'i 7 kali, Shafa → Marwah, lari kecil di lampu hijau (pria) |
-| 8 | Tahallul | Cukur/potong rambut, doa keluar masjid |
-| — | Rapor | Rukun, Wajib (Dam), sunnah yang terlewat |
+| 1 | Hotel Madinah | Syarat/rukun/wajib · mandi besar → wewangian di badan → pakaian ihram (ruang ganti) |
+| 2 | Masjid Bir Ali | Miqat yang benar · sholat sunnah ihram · niat *Labbaika Allahumma 'umratan* · talbiyah |
+| 3 | Perjalanan ke Makkah | Situasi larangan ihram (acak, beda pria/wanita) |
+| 4 | Masjidil Haram | Wudhu · masuk kaki kanan + doa · doa melihat Ka'bah · tertib · **thawaf 7 putaran** · Multazam · tutup pundak · sholat di Maqam Ibrahim · istilam · zamzam |
+| 5 | Mas'a | **Sa'i 7 kali** Shafa → Marwah · lari kecil di lampu hijau (pria) · dzikir di bukit · **tahallul** · doa keluar masjid |
+| — | Rapor | Kesalahan fatal, pelanggaran (Dam), urutan, sunnah — bisa disalin ke grup WA |
 
-## Teknologi (rencana)
+### Aturan thawaf yang disimulasikan
 
-- Web, dimainkan langsung di browser HP: **three.js** (WebGL), tanpa instal aplikasi
-- Di-host gratis lewat **GitHub Pages**
-- Gaya low-poly agar ringan di HP kelas menengah
+- Mulai & akhiri di garis/lampu hijau **Hajar Aswad**, Ka'bah di **kiri** (berlawanan jarum jam).
+- Putaran **batal** bila: berjalan terbalik (Ka'bah di kanan), masuk **Hijir Ismail**, batal wudhu, aurat terlihat.
+- Sunnah: istilam di Hajar Aswad, isyarat (tanpa kecup) di Rukun Yamani, *Rabbanaa aatinaa* sebelum Hajar Aswad.
+- Tata letak: Hajar Aswad → Rukun Iraqi (pintu, Multazam, Maqam Ibrahim) → Hijir Ismail → Rukun Syami → Rukun Yamani.
 
-## Struktur
+## Teknologi
+
+- Web statis, tanpa build: [three.js](https://threejs.org) r160 (disertakan di `vendor/`, lisensi MIT).
+- Bisa dibuka di browser HP mana pun yang mendukung WebGL.
 
 ```
-concept/                 # sumber render referensi visual (three.js)
-docs/referensi-visual/   # hasil render & papan referensi
+index.html            # kerangka & HUD
+src/main.js           # alur bab → rapor
+src/engine.js         # renderer, kamera orang ketiga, kontrol, interaksi, peta mini
+src/models.js         # model low-poly (jamaah, Ka'bah, Masjidil Haram, Mas'a, Bir Ali, hotel, bus)
+src/ui.js             # HUD, soal, ruang ganti, rapor
+src/data.js           # bank soal dari materi manasik
+src/levels/*.js       # tiap bab
+concept/              # sumber render referensi visual
+docs/referensi-visual # papan referensi visual (arah kamera A dipilih)
 ```
 
-Render ulang referensi: `cd concept && npm i && python3 render.py thawaf-third,sai,birali,hotel`
+### Menjalankan di komputer
+
+```bash
+python3 -m http.server 8000
+# buka http://localhost:8000
+```
+
+### Menyalakan GitHub Pages
+
+Settings → Pages → *Build and deployment* → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save.
 
 ---
-*Alat latihan. Di Tanah Suci, tetap ikuti arahan pembimbing/muthawwif.*
+*Alat latihan. Bangunan disederhanakan (skematis). Di Tanah Suci, tetap ikuti arahan pembimbing/muthawwif.*
