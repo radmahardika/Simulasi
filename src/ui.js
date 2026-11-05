@@ -9,7 +9,8 @@ export const pick = (a, n) => shuffle(a.slice()).slice(0, n);
 const KIND = { fatal: '⚠️ Membatalkan', dam: '💸 Pelanggaran — kena Dam', miss: 'Sunnah terlewat', order: 'Kurang tepat' };
 
 export const ui = {
-  busy: 0,
+  _flash: 0,
+  get busy() { return this._flash > 0 || !$('#modal').classList.contains('hidden') || !$('#card').classList.contains('hidden'); },
   show(on) { $('#hud').classList.toggle('hidden', !on); },
   cine(on) { ['#stick', '#actions', '#toggles', '#mini', '#check'].forEach(s => $(s).style.visibility = on ? 'hidden' : ''); },
   chip(s, b) { $('#chipS').textContent = s; $('#chipB').textContent = b; },
@@ -45,10 +46,10 @@ export const ui = {
   loading(on) { $('#loading').classList.toggle('hidden', !on); },
 
   card(k, t, p, btn = 'Lanjut') {
-    return new Promise(res => { ui.busy++; $('#cardK').textContent = k; $('#cardT').textContent = t; $('#cardP').innerHTML = p; $('#cardBtn').textContent = btn; $('#card').classList.remove('hidden'); $('#cardBtn').onclick = () => { $('#card').classList.add('hidden'); ui.busy--; res(); }; });
+    return new Promise(res => { $('#cardK').textContent = k; $('#cardT').textContent = t; $('#cardP').innerHTML = p; $('#cardBtn').textContent = btn; $('#card').classList.remove('hidden'); $('#cardBtn').onclick = () => { $('#card').classList.add('hidden'); res(); }; });
   },
-  _open() { ui.busy++; $('#modal').classList.remove('hidden'); return $('#sheet'); },
-  _close() { $('#modal').classList.add('hidden'); ui.busy--; },
+  _open() { $('#modal').classList.remove('hidden'); return $('#sheet'); },
+  _close() { $('#modal').classList.add('hidden'); },
 
   // q: {tag,title,text,opts:[{t,ok,kind,fb,bonus,okTitle}],must,note,nolog,kind,log}
   ask(q) {
@@ -135,7 +136,7 @@ const BOOK = `<span class="tag">Buku saku</span><h3>Ringkasan manasik</h3>
 <p><b>Tahallul:</b> pria min. 3 helai / memendekkan / cukur gundul (afdhal). Wanita seruas jari, tanpa memperlihatkan rambut.</p>`;
 
 export function rapor(onAgain) {
-  ui.show(false); ui.busy++;
+  ui.show(false);
   const c = t => S.log.filter(x => x.type === t);
   const fatal = c('fatal'), dam = c('dam'), order = c('order'), missQ = c('miss');
   const missG = Object.values(S.miss).reduce((a, b) => a + b, 0);
@@ -158,6 +159,6 @@ export function rapor(onAgain) {
   <button class="btn big" id="again">Latihan lagi ↺</button></div>`;
   document.body.appendChild(el);
   el.querySelector('#cp').onclick = async () => { try { await navigator.clipboard.writeText(txt); ui.toast('Rapor tersalin ✔', 'good'); } catch (e) { const t = el.querySelector('textarea'); t.focus(); t.select(); ui.toast('Tekan lama teks untuk menyalin', 'warn'); } };
-  el.querySelector('#again').onclick = () => { el.remove(); ui.busy--; onAgain(); };
+  el.querySelector('#again').onclick = () => { el.remove(); onAgain(); };
   window.__rapor = { score, txt };
 }

@@ -32,14 +32,14 @@ export async function sai(E) {
     { id: 'keluar', t: 'Keluar masjid', obj: 'Keluar lewat <i>pintu keluar</i>' },
   ]);
   const hillX = { Shafa: SAI.shafa, Marwah: SAI.marwah };
-  E.add({ id: 'shafa', pos: { x: SAI.shafa + 1.5, z: 3 }, r: 3, label: 'NAIK', icon: '⛰️', marker: () => st.is('shafa'), use: st.guard('shafa', async () => {
+  E.add({ id: 'shafa', pos: { x: SAI.shafa + 1.5, z: 3 }, r: 3, label: 'NAIK', icon: '⛰️', marker: () => st.is('shafa'), active: () => !st.done('shafa'), use: st.guard('shafa', async () => {
     await ui.ask(SAI_Q.shafa);
     const { ok } = await ui.ask({ tag: 'Di atas Shafa', title: 'Apa yang dilakukan di atas Shafa?', nolog: true, opts: [{ t: "Menghadap Ka'bah, takbir & dzikir 3x, berdoa di sela-selanya", ok: true, fb: 'Betul.' }, { t: 'Langsung turun ke Marwah', ok: false, kind: 'miss', fb: 'Disunnahkan menghadap Ka\'bah, berdzikir dan berdoa dulu.' }], note: DZIKIR_BUKIT });
     if (ok) S.hit++; else S.miss.bukit++;
     Q.started = true; Q.target = 'Marwah'; st.next(); upd();
     ui.toast(P() ? 'Di antara lampu hijau, nyalakan "Lari kecil"' : 'Berjalan biasa sampai Marwah', 'warn');
   }) });
-  E.add({ id: 'tahallul', pos: { x: bar.x, z: bar.z }, r: 2.6, label: 'TAHALLUL', icon: '✂️', marker: () => st.is('tahallul'), active: () => Q.done, use: st.guard('tahallul', async () => {
+  E.add({ id: 'tahallul', pos: { x: bar.x, z: bar.z }, r: 2.6, label: 'TAHALLUL', icon: '✂️', marker: () => st.is('tahallul'), active: () => Q.done && !st.done('tahallul'), use: st.guard('tahallul', async () => {
     await ui.ask(SAI_Q.teman); await ui.ask(SAI_Q.tahallul()); await flash('Tahallul', P() ? 'Larangan ihram kini telah halal kembali' : 'Memotong rambut seruas jari, tertutup jilbab', 1500); st.next();
   }) });
   E.add({ id: 'keluar', pos: ext, r: 2.6, label: 'KELUAR', icon: '🦶', marker: () => st.is('keluar'), active: () => Q.done, use: st.guard('keluar', async () => { await ui.ask(SAI_Q.keluar); fin.resolve(); }) });

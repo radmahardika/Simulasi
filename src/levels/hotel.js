@@ -19,7 +19,7 @@ export async function hotel(E) {
     { id: 'keluar', t: 'Turun ke bus', obj: 'Keluar kamar, rombongan menuju <i>Bir Ali</i>' },
   ]);
   const { W: RW, D: RD, H: RH } = ROOM;
-  const it = (id, x, z, label, icon, fn, r = 1.4) => E.add({ id, pos: { x, z }, r, label, icon, marker: () => st.is(id), use: st.guard(id, fn) });
+  const it = (id, x, z, label, icon, fn, r = 1.4) => E.add({ id, pos: { x, z }, r, label, icon, active: () => !st.done(id), marker: () => st.is(id), use: st.guard(id, fn) });
   it('buku', -3.6, 2.0, 'BACA', '📖', async () => { await ui.sortGame(SORT_CARDS()); st.next(); });
   it('mandi', RW / 2 - .8, 2.4, 'MANDI', '🚿', async () => { await flash('Mandi besar untuk ihram', 'Niatkan mandi sunnah ihram'); ui.toast('✔ Sudah mandi besar', 'good'); st.next(); });
   it('parfum', -1.0, -RD / 2 + 1.1, 'PAKAI', '🧴', async () => {

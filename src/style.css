@@ -123,3 +123,12 @@ select option{color:#000}
 .rsec h4{margin:4px 0;font-size:15px}
 .rsec li{margin:5px 0;font-size:13.5px}
 textarea{width:100%;min-height:110px;font:12.5px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid #E3D8C4;padding:10px;user-select:text;-webkit-user-select:text}
+@media (max-height:480px) and (orientation:landscape){
+  .obj{top:calc(12px + env(safe-area-inset-top))!important;max-width:42vw!important;font-size:11.5px;padding:6px 10px}
+  #toast{top:calc(56px + env(safe-area-inset-top))!important;font-size:12px}
+  .sub{bottom:10px!important;max-width:40vw;padding:6px 10px}.sub .ar{font-size:12px}.sub .id{display:none}
+  .toggles{bottom:auto!important;top:calc(70px + env(safe-area-inset-top));flex-direction:column;align-items:flex-end;right:130px}
+  .menu{top:calc(12px + env(safe-area-inset-top))!important;right:126px!important}
+  .stick{width:104px;height:104px}.knob{left:27px;top:27px}
+  .act{width:76px;height:76px}.act.alt{width:62px;height:62px}
+}

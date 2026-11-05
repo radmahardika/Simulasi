@@ -37,5 +37,5 @@ async function run(from) {
   await ui.fade(true); ui.fade(false);
   rapor(() => title());
 }
-$('#menuBtn').addEventListener('pointerdown', e => { e.stopPropagation(); ui.menu(() => { runId++; ui.busy = 0; document.querySelectorAll('#modal').forEach(m => m.classList.add('hidden')); title(); }, null); });
+$('#menuBtn').addEventListener('pointerdown', e => { e.stopPropagation(); ui.menu(() => { runId++; ui._flash = 0; document.querySelectorAll('#modal').forEach(m => m.classList.add('hidden')); title(); }, null); });
 title();

@@ -37,4 +37,4 @@ export function pushOutBox(p, b, r = .35) {
   }
 }
 export function pushOutCircle(p, cx, cz, rad) { const dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz); if (d < rad && d > 1e-4) { p.x = cx + dx / d * rad; p.z = cz + dz / d * rad; } }
-export async function flash(text, sub, ms = 1400) { ui.busy++; await ui.fade(true); ui.sub(text, sub); await wait(ms); ui.sub(); await ui.fade(false); ui.busy--; }
+export async function flash(text, sub, ms = 1400) { ui._flash++; await ui.fade(true); ui.sub(text, sub); await wait(ms); ui.sub(); await ui.fade(false); ui._flash--; }

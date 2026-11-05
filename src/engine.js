@@ -14,7 +14,7 @@ export class Engine {
     this.scene = new THREE.Scene();
     this.clock = new THREE.Clock();
     this.joy = { x: 0, y: 0, active: false }; this.keys = {};
-    this.timeScale = 1; this.yaw = 0; this.pitch = .38; this.lastDrag = -10; this.t = 0;
+    this.timeScale = 1; this.camBias = 0; this._bias = 0; this.yaw = 0; this.pitch = .38; this.lastDrag = -10; this.t = 0;
     this.player = { obj: null, pos: new V3(), heading: 0, moving: false, speed: 0, run: false, phase: 0, frozen: true };
     this.interacts = []; this.markers = new Map(); this.level = null;
     this.camCfg = { dist: 6.2, h: 3.6, look: 1.4, fov: 60 };
@@ -45,7 +45,7 @@ export class Engine {
   clear() {
     this.scene.traverse(o => { if (o.geometry && !o.geometry.userData?.keep) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); if (!m.userData?.keep) m.dispose(); }); });
     this.scene = new THREE.Scene(); this.interacts = []; this.markers.clear(); this.level = null;
-    ui.actions([]); ui.toggles([]); ui.sub(); ui.check(); ui.obj('');
+    ui.actions([]); ui.toggles([]); ui.sub(); ui.check(); ui.obj(''); this.camBias = 0;
   }
   setHero(gender, outfit, opt = {}) {
     const p = this.player; if (p.obj) this.scene.remove(p.obj);
@@ -107,7 +107,8 @@ export class Engine {
   _camera(dt) {
     const p = this.player, c = this.camCfg, cam = this.camera;
     if (cam.fov !== c.fov) { cam.fov = c.fov; cam.updateProjectionMatrix(); }
-    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+    this._bias += (this.camBias - this._bias) * Math.min(1, dt * 2);
+    const cy = this.yaw + this._bias, fx = Math.sin(cy), fz = Math.cos(cy);
     const dist = c.dist * (.75 + this.pitch * .6), h = c.h * (this.pitch / .38);
     const want = new V3(p.pos.x - fx * dist, h, p.pos.z - fz * dist);
     if (this.level.camClamp) this.level.camClamp(want, p.pos);
@@ -155,7 +156,7 @@ export class Engine {
     g.beginPath(); g.arc(100, 100, 98, 0, 7); g.clip();
     g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(0, 0, W, W);
     // putar mengikuti kamera: arah depan kamera = atas
-    const cY = Math.cos(this.yaw), sY = Math.sin(this.yaw);
+    const cY = Math.cos(this.yaw + this._bias), sY = Math.sin(this.yaw + this._bias);
     g.translate(100, 100); g.transform(-cY, -sY, sY, -cY, 0, 0);
     const s = mp.scale; const w = (x, z) => [(x - cx) * s, (z - cz) * s];
     if (mp.draw) mp.draw(g, w, s);

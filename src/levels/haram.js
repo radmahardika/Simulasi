@@ -40,7 +40,7 @@ export async function haram(E) {
   }
   const crowd = makeCrowd(sc, items);
   E.setHero(S.g, 'ihram'); E.spawn(gate.x + 2, 51, Math.PI);
-  E.camCfg = { dist: 6.4, h: 3.8, look: 1.5, fov: 60 };
+  E.camCfg = { dist: 6.8, h: 4.6, look: 1.3, fov: 62 };
   E.player.frozen = false;
   const fin = deferred();
 
@@ -66,7 +66,7 @@ export async function haram(E) {
 
   const onHAline = p => { const a = ang(p.x, p.z), r = Math.hypot(p.x, p.z); return Math.abs(wrap(a - A_HA)) < 7 * D2R && r > 7 && r < 36; };
   // interaksi tetap
-  E.add({ id: 'wudhu', pos: wud, r: 2.6, label: 'WUDHU', icon: '💧', marker: () => st.is('wudhu'), use: st.guard('wudhu', async () => { await flash('Berwudhu', 'Thawaf harus dalam keadaan suci'); st.next(); }) });
+  E.add({ id: 'wudhu', pos: wud, r: 2.6, active: () => !st.done('wudhu'), label: 'WUDHU', icon: '💧', marker: () => st.is('wudhu'), use: st.guard('wudhu', async () => { await flash('Berwudhu', 'Thawaf harus dalam keadaan suci'); st.next(); }) });
   E.add({ id: 'masuk', pos: gate, r: 3, label: 'MASUK', icon: '🦶', marker: () => st.is('masuk'), active: () => phase === 'luar', use: st.guard('masuk', async () => {
     await ui.ask(HARAM_Q.masuk);
     phase = 'dalam'; st.next();
@@ -78,19 +78,19 @@ export async function haram(E) {
     ui.toast('Ikuti garis & lampu hijau ke pojok Hajar Aswad', 'warn');
   }) });
   const haMark = E.add({ id: 'ha', pos: { x: ux * 16, z: uz * 16 }, r: 0, check: () => false, marker: () => (st.is('thawaf') && !T.on) || st.is('istilam') || (T.on && T.needHA), noMap: false, y: 2.8 });
-  E.add({ id: 'multazam', pos: { x: KW / 2 + 1.3, z: KD / 2 - 1.4 }, r: 2.2, label: 'DOA', icon: '🤲', marker: () => st.is('multazam'), active: () => phase === 'bada', use: st.guard('multazam', async () => { await flash('Berdoa di Multazam', 'Tempat mustajab untuk berdoa', 1600); st.next(); }) });
-  E.add({ id: 'maqam', pos: { x: MAQAM.x + 1.8, z: MAQAM.z }, r: 2.2, label: 'SHOLAT', icon: '🕌', marker: () => st.is('maqam'), active: () => phase === 'bada', use: st.guard('maqam', async () => {
+  E.add({ id: 'multazam', pos: { x: KW / 2 + 1.3, z: KD / 2 - 1.4 }, r: 2.2, label: 'DOA', icon: '🤲', marker: () => st.is('multazam'), active: () => phase === 'bada' && !st.done('multazam'), use: st.guard('multazam', async () => { await flash('Berdoa di Multazam', 'Tempat mustajab untuk berdoa', 1600); st.next(); }) });
+  E.add({ id: 'maqam', pos: { x: MAQAM.x + 1.8, z: MAQAM.z }, r: 2.2, label: 'SHOLAT', icon: '🕌', marker: () => st.is('maqam'), active: () => phase === 'bada' && !st.done('maqam'), use: st.guard('maqam', async () => {
     ui.sub("Wattakhidzu mim maqoomi ibroohiima musholla", 'Dan jadikanlah sebagian Maqam Ibrahim tempat sholat'); await wait(900);
     await ui.ask(HARAM_Q.r1); await ui.ask(HARAM_Q.r2); await flash('Sholat sunnah thawaf 2 rakaat', 'lalu berdoa setelah sholat', 1500); ui.sub(); st.next();
   }) });
-  E.add({ id: 'zamzam', pos: { x: zz.x + 1.1, z: zz.z - 1.2 }, r: 2.2, label: 'MINUM', icon: '💧', marker: () => st.is('zamzam'), active: () => phase === 'bada', use: st.guard('zamzam', async () => { await ui.ask(HARAM_Q.zamzam); st.next(); }) });
+  E.add({ id: 'zamzam', pos: { x: zz.x + 1.1, z: zz.z - 1.2 }, r: 2.2, label: 'MINUM', icon: '💧', marker: () => st.is('zamzam'), active: () => phase === 'bada' && !st.done('zamzam'), use: st.guard('zamzam', async () => { await ui.ask(HARAM_Q.zamzam); st.next(); }) });
   E.add({ id: 'masa', pos: masaGate, r: 3.5, label: "KE MAS'A", icon: '🚶', marker: () => st.is('masa'), active: () => phase === 'bada', use: st.guard('masa', () => fin.resolve()) });
 
   // ---------- thawaf ----------
   function startRound(first) {
     T.on = true; T.needHA = false; T.base = T.prog; T.bad = false; T.badWhy = ''; T.maxRp = 0; T.f = { ha: true }; T.firedEv = false;
     ui.chip('Thawaf', `Putaran ${T.done + 1} / 7`);
-    if (first) ui.obj("Ka'bah di <i>kiri</i>. Istilam di Hajar Aswad, isyarat di Rukun Yamani, doa sapu jagat sebelum Hajar Aswad");
+    if (first) ui.obj("Ka'bah di <i>kiri</i> · ketuk tombol emas di tiap titik");
   }
   function invalidate(why, kind = 'fatal', msg) {
     if (T.bad) return; T.bad = true; T.badWhy = why;
@@ -161,7 +161,7 @@ export async function haram(E) {
       g.strokeStyle = '#2bff70'; g.lineWidth = 2; g.beginPath(); g.moveTo(...w(ux * 7, uz * 7)); g.lineTo(...w(ux * 34, uz * 34)); g.stroke();
       g.fillStyle = '#E5C477'; g.beginPath(); g.arc(...w(MAQAM.x, MAQAM.z), 3, 0, 7); g.fill();
     } },
-    update(dt) { crowd.update(dt); if (phase !== 'luar') track(); },
+    update(dt) { crowd.update(dt); if (phase !== 'luar') track(); const port = innerWidth < innerHeight; E.camBias = T.on || T.needHA ? (port ? 1.0 : .5) : 0; E.camCfg.fov = port ? 72 : 62; },
     autoMove(inp) {
       if (!T.auto || inp.m > .08) return null;
       const p = E.player.pos, a = ang(p.x, p.z);
@@ -202,6 +202,7 @@ export async function haram(E) {
     },
   };
   T.lastA = ang(E.player.pos.x, E.player.pos.z);
+  window.__lv = { T, st, finishThawaf, fin };
   ui.chip('Makkah', 'Masjidil Haram');
   await ui.fade(false); ui.loading(false);
   await ui.card('Bab 4 · Makkah', 'Masjidil Haram', 'Setiba di hotel dan menaruh koper, rombongan menuju Masjidil Haram. Bersuci dulu, lalu masuk dan bersiap thawaf.', 'Menuju masjid');
