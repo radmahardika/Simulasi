@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;overflow:hidden;background:#000;font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff}
+.glass{background:rgba(14,18,24,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.chip{position:absolute;top:18px;left:18px;padding:10px 14px}
+.chip small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E5C477}
+.chip b{font-size:22px}
+.obj{position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:14px;white-space:nowrap}
+.obj i{color:#E5C477;font-style:normal;font-weight:700}
+.mini{position:absolute;top:18px;right:18px;width:120px;height:120px;padding:6px}
+.sub{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:12px 20px;text-align:center;max-width:62%}
+.sub .ar{font-size:15px;color:#F3E6C4;font-style:italic;font-weight:600}
+.sub .id{font-size:12.5px;opacity:.8;margin-top:3px}
+.act{position:absolute;right:22px;bottom:24px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0D58C,#B7852E);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:800;color:#2a1d05;box-shadow:0 0 0 6px rgba(229,196,119,.25),0 8px 24px rgba(0,0,0,.4)}
+.act span{font-size:30px;display:block;line-height:1}
+.act2{right:132px;width:72px;height:72px;bottom:36px;background:rgba(20,24,30,.6);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:10.5px;box-shadow:none}
+.act2 span{font-size:22px}
+.stick{position:absolute;left:30px;bottom:30px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.stick::after{content:"";position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.45)}
+.tag{position:absolute;left:18px;bottom:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.meter{position:absolute;top:96px;left:18px;padding:8px 12px;font-size:12px;width:170px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#E5C477}
+.check{position:absolute;top:96px;left:18px;padding:10px 14px;font-size:13px;line-height:1.7}
+.check .d{color:#9FE0B5}.check .n{color:#E5C477;font-weight:700}
+@media (max-width:600px){
+.obj{top:112px;white-space:normal;width:84%;text-align:center;font-size:13px}
+.mini{width:84px;height:84px}
+.meter{top:172px;width:150px;font-size:11px}
+.sub{bottom:150px;max-width:88%;width:88%}
+.act{bottom:30px}.act2{bottom:42px}.stick{bottom:30px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="hud"></div><script type="module" src="kit.js"></script></body></html>
