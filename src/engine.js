@@ -2,12 +2,16 @@
 import * as THREE from 'three';
 import { ui } from './ui.js';
 import { makeHero } from './models.js';
+import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from '../vendor/three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from '../vendor/three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from '../vendor/three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from '../vendor/three/addons/postprocessing/OutputPass.js';
 
 const V3 = THREE.Vector3;
 export class Engine {
   constructor(canvas) {
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
     r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.camera = new THREE.PerspectiveCamera(60, 1, .1, 1500);
@@ -18,11 +22,38 @@ export class Engine {
     this.player = { obj: null, pos: new V3(), heading: 0, moving: false, speed: 0, run: false, phase: 0, frozen: true };
     this.interacts = []; this.markers = new Map(); this.level = null;
     this.camCfg = { dist: 6.2, h: 3.6, look: 1.4, fov: 60 };
+    const pm = new THREE.PMREMGenerator(r); this.envTex = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
+    this.fps = { t: 0, n: 0, checked: false };
+    this.setQuality('halus');
     this._setupInput(); this._resize(); addEventListener('resize', () => this._resize());
     this.mini = document.getElementById('mini').getContext('2d');
     r.setAnimationLoop(() => this._frame());
   }
-  _resize() { const w = innerWidth, h = innerHeight; this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); }
+  // 'halus': pantulan lingkungan, glow lampu (bloom), MSAA, resolusi tinggi. 'ringan': untuk HP lama.
+  setQuality(q, auto) {
+    this.q = q; const r = this.renderer, hi = q === 'halus';
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, hi ? 2 : 1.25));
+    if (this.composer) { this.composer.dispose && this.composer.dispose(); this.composer = null; }
+    if (hi) {
+      const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+      const c = this.composer = new EffectComposer(r, rt);
+      this.rpass = new RenderPass(this.scene, this.camera); c.addPass(this.rpass);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .55, .5, 1.0); c.addPass(this.bloom);
+      c.addPass(new OutputPass());
+    }
+    this._applyEnv(); this._resize();
+    if (auto) ui.toast('Grafis dialihkan ke mode Ringan agar lebih lancar', 'warn');
+  }
+  _applyEnv() {
+    const on = this.q === 'halus', k = this.level?.env ?? .45;
+    this.renderer.toneMappingExposure = this.level?.exposure ?? 1;
+    this.scene.environment = on ? this.envTex : null;
+    this.scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { if ('envMapIntensity' in m) m.envMapIntensity = k; }); });
+  }
+  _resize() {
+    const w = innerWidth, h = innerHeight; this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+    if (this.composer) { this.composer.setPixelRatio(this.renderer.getPixelRatio()); this.composer.setSize(w, h); this.bloom.resolution.set(w / 2, h / 2); }
+  }
   _setupInput() {
     const stick = document.getElementById('stick'), knob = document.getElementById('knob');
     let id = null, cx = 0, cy = 0;
@@ -44,7 +75,7 @@ export class Engine {
   // ---------- level ----------
   clear() {
     this.scene.traverse(o => { if (o.geometry && !o.geometry.userData?.keep) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); if (!m.userData?.keep) m.dispose(); }); });
-    this.scene = new THREE.Scene(); this.interacts = []; this.markers.clear(); this.level = null;
+    this.scene = new THREE.Scene(); this._envDone = false; this.fps = { t: 0, n: 0, checked: false }; this.interacts = []; this.markers.clear(); this.level = null;
     ui.actions([]); ui.toggles([]); ui.sub(); ui.check(); ui.obj(''); this.camBias = 0;
   }
   setHero(gender, outfit, opt = {}) {
@@ -58,6 +89,8 @@ export class Engine {
   _frame() {
     const dt = Math.min(.05, this.clock.getDelta()) * this.timeScale; this.t += dt;
     const L = this.level;
+    if (L && !this._envDone) { this._envDone = true; this._applyEnv(); }
+    if (L && this.q === 'halus' && !this.fps.checked && !ui.busy) { const f = this.fps; f.t += dt / this.timeScale; if (f.t > 2) f.n++; if (f.t > 7) { f.checked = true; if (f.n / (f.t - 2) < 22 && !this.noAuto) this.setQuality('ringan', true); } }
     if (L) {
       this._move(dt);
       L.update && L.update(dt);
@@ -66,7 +99,8 @@ export class Engine {
       if (L.camera) L.camera(this.camera, dt); else this._camera(dt);
       this._map();
     }
-    this.renderer.render(this.scene, this.camera);
+    if (this.composer) { this.rpass.scene = this.scene; this.composer.render(); }
+    else this.renderer.render(this.scene, this.camera);
   }
   input() {
     let x = this.joy.x, y = this.joy.y;

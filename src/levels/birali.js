@@ -27,6 +27,7 @@ export async function birali(E) {
         : [] });
   E.add({ id: 'bus', pos: { x: -14 + 1.9, z: 46 + 7 }, r: 2.6, label: 'NAIK BUS', icon: '🚌', marker: () => st.is('bus'), use: st.guard('bus', () => fin.resolve()) });
   E.level = {
+    env: 0.6,
     map: { scale: 1.6, draw(g, w) { const [a, b] = w(-40, -44), [c, d] = w(40, -4); g.fillStyle = 'rgba(241,235,224,.45)'; g.beginPath(); g.moveTo(...w(-40, -44)); g.lineTo(...w(40, -44)); g.lineTo(...w(40, -4)); g.lineTo(...w(-40, -4)); g.closePath(); g.fill(); } },
     update(dt) { crowd.update(dt); },
     collide(p) {

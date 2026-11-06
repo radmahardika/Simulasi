@@ -34,6 +34,7 @@ export async function hotel(E) {
   it('keluar', 1.5, RD / 2 - .9, 'KELUAR', '🚪', async () => { ui.toast('Rombongan berangkat ke miqat 🚌', 'good'); fin.resolve(); });
 
   E.level = {
+    env: 0.5,
     map: { scale: 14, center: [0, 0], draw(g, w, s) { const [x0, z0] = w(-RW / 2, -RD / 2); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.strokeRect(Math.min(x0, -x0), Math.min(z0, -z0), Math.abs(x0) * 2, Math.abs(z0) * 2); const [bx, bz] = w(2.6, -2.2); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(bx - 1.2 * s, bz - 1.6 * s, 2.4 * s, 3.2 * s); } },
     collide(p) {
       p.x = Math.max(-RW / 2 + .4, Math.min(RW / 2 - .4, p.x)); p.z = Math.max(-RD / 2 + .4, Math.min(RD / 2 - .4, p.z));

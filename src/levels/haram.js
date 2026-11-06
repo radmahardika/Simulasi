@@ -153,6 +153,8 @@ export async function haram(E) {
   function zone() { if (!T.on) return null; const rp = T.prog - T.base; if (rp < 20 && rp > -8) return 'ha'; if (rp >= 262 && rp <= 290) return 'ya'; if (rp > 290 && rp < 352) return 'du'; return null; }
 
   E.level = {
+    exposure: 0.78,
+    env: 0.3,
     map: { scale: 2.2, center: [0, 0], draw(g, w, s) {
       g.fillStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.ellipse(0, 0, RX * s, RZ * s, 0, 0, 7); g.fill();
       const c = [[KW / 2, KD / 2], [KW / 2, -KD / 2], [-KW / 2, -KD / 2], [-KW / 2, KD / 2]].map(([x, z]) => w(x, z));

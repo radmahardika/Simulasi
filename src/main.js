@@ -1,5 +1,6 @@
 // Alur utama: layar judul → bab-bab manasik → rapor.
 import { Engine } from './engine.js';
+import { setDetail } from './models.js';
 import { ui, S, resetScore, rapor } from './ui.js';
 import { hotel } from './levels/hotel.js';
 import { birali } from './levels/birali.js';
@@ -18,8 +19,13 @@ function title() {
   ui.show(false); E.clear(); E.level = null; ui.loading(false);
   $('#title').classList.remove('hidden');
   $('#nm').value = S.name === 'Jamaah' ? '' : S.name;
-  document.querySelectorAll('.gpick button').forEach(b => { b.classList.toggle('on', b.dataset.g === S.g); b.onclick = () => { S.g = b.dataset.g; document.querySelectorAll('.gpick button').forEach(x => x.classList.toggle('on', x === b)); }; });
-  $('#startBtn').onclick = () => { S.name = $('#nm').value.trim() || 'Jamaah'; $('#title').classList.add('hidden'); run(+$('#chapSel').value); };
+  document.querySelectorAll('.gpick button[data-g]').forEach(b => { b.classList.toggle('on', b.dataset.g === S.g); b.onclick = () => { S.g = b.dataset.g; document.querySelectorAll('.gpick button[data-g]').forEach(x => x.classList.toggle('on', x === b)); }; });
+  let q = 'halus'; try { q = localStorage.getItem('simq') || 'halus'; } catch (e) { }
+  if (E.q === 'ringan' && E.fps.checked) q = 'ringan';
+  document.querySelectorAll('#qpick button').forEach(b => { b.classList.toggle('on', b.dataset.q === q); b.onclick = () => { q = b.dataset.q; document.querySelectorAll('#qpick button').forEach(x => x.classList.toggle('on', x === b)); }; });
+  $('#startBtn').onclick = () => {
+    try { localStorage.setItem('simq', q); } catch (e) { }
+    setDetail(q); if (E.q !== q) E.setQuality(q); S.name = $('#nm').value.trim() || 'Jamaah'; $('#title').classList.add('hidden'); run(+$('#chapSel').value); };
 }
 let runId = 0;
 async function run(from) {

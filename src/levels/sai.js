@@ -67,6 +67,8 @@ export async function sai(E) {
     Q.zt = Q.zr = 0;
   }
   E.level = {
+    exposure: 0.85,
+    env: 0.45,
     map: { scale: 2.4, draw(g, w, s) {
       const r = (x0, z0, x1, z1, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(...w(x0, z0)); g.lineTo(...w(x1, z0)); g.lineTo(...w(x1, z1)); g.lineTo(...w(x0, z1)); g.closePath(); g.fill(); };
       r(-35, -SAI.W / 2, 35, SAI.W / 2, 'rgba(255,255,255,.1)'); r(SAI.g0, -SAI.W / 2, SAI.g1, SAI.W / 2, 'rgba(43,255,112,.35)');
