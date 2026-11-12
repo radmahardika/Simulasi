@@ -81,19 +81,21 @@ export const ui = {
 
   sortGame(cards) {
     return new Promise(res => {
-      const el = ui._open(); const NM = { S: 'Syarat', R: 'Rukun', W: 'Wajib' }; let i = 0, wrong = 0, busy = false;
+      const el = ui._open(); const NM = { S: 'Syarat', R: 'Rukun', W: 'Wajib' }; let i = 0, wrong = 0, busy = false, missed = false;
       const draw = () => {
         if (i >= cards.length) {
-          el.innerHTML = `<span class="tag">Buku manasik</span><h3>${wrong ? `${cards.length - wrong} dari ${cards.length} benar` : 'Semua benar! 🎉'}</h3><p class="note">• <b>Syarat</b>: bila tak terpenuhi, gugur kewajiban umroh.<br>• <b>Rukun</b>: bila tak dikerjakan, umroh tidak sah.<br>• <b>Wajib</b>: bila dilanggar, umroh sah tapi wajib membayar Dam.</p><button class="btn mbtn">Tutup buku</button>`;
+          el.innerHTML = `<span class="tag">Buku manasik</span><h3>${wrong ? `${cards.length - wrong} dari ${cards.length} benar pada percobaan pertama` : 'Semua benar sejak percobaan pertama! 🎉'}</h3><p class="note">• <b>Syarat</b>: bila tak terpenuhi, gugur kewajiban umroh.<br>• <b>Rukun</b>: bila tak dikerjakan, umroh tidak sah.<br>• <b>Wajib</b>: bila dilanggar, umroh sah tapi wajib membayar Dam.</p><button class="btn mbtn">Tutup buku</button>`;
           el.querySelector('.btn').onclick = () => { ui._close(); res(); }; return;
         }
         const [c, cat] = cards[i]; busy = false;
-        el.innerHTML = `<span class="tag">Buku manasik · pilah kartu</span><p class="cnt">Kartu ${i + 1} dari ${cards.length}</p><div class="sortcard">${c}</div><div class="bins"><button class="b1" data-c="S">Syarat</button><button class="b2" data-c="R">Rukun</button><button class="b3" data-c="W">Wajib</button></div>`;
+        el.innerHTML = `<span class="tag">Buku manasik · pilah kartu</span><p class="cnt">Kartu ${i + 1} dari ${cards.length} · harus benar untuk lanjut</p><div class="sortcard">${c}</div><div class="bins"><button class="b1" data-c="S">Syarat</button><button class="b2" data-c="R">Rukun</button><button class="b3" data-c="W">Wajib</button></div>`;
         el.querySelectorAll('.bins button').forEach(b => b.onclick = () => {
-          if (busy) return; busy = true;
-          if (b.dataset.c === cat) ui.toast(`✔ ${c} = ${NM[cat]}`, 'good');
-          else { wrong++; L('order', `"${c}" termasuk ${NM[cat]} umroh, bukan ${NM[b.dataset.c]}`); ui.toast(`✗ ${c} itu ${NM[cat]}`, 'bad'); }
-          i++; setTimeout(draw, 500);
+          if (busy) return;
+          if (b.dataset.c === cat) { busy = true; ui.toast(`✔ ${c} = ${NM[cat]}`, 'good'); i++; missed = false; setTimeout(draw, 500); return; }
+          if (!missed) { wrong++; missed = true; L('order', `"${c}" termasuk ${NM[cat]} umroh, bukan ${NM[b.dataset.c]}`); }
+          b.disabled = true; b.style.opacity = .35;
+          el.querySelector('.sortcard').animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 260 });
+          ui.toast(`✗ Bukan ${NM[b.dataset.c]} — coba lagi`, 'bad');
         });
       };
       draw();

@@ -1,4 +1,4 @@
-// Bab 3 — Perjalanan Bir Ali → Makkah: situasi larangan ihram (sinematik).
+// Bab 3 — Perjalanan Taif → Makkah: situasi larangan ihram (sinematik).
 import * as THREE from 'three';
 import { bus, palm, M, add, Box, skyGrad, dayLights, textPlane, R } from '../models.js';
 import { ui } from '../ui.js';
@@ -16,7 +16,7 @@ export async function perjalanan(E) {
   const hill = M('#c79a68', { r: 1, flat: true });
   for (let i = 0; i < 70; i++) { const s = R(.6, 1); const h = add(sc, new THREE.ConeGeometry(R(20, 50), R(14, 40), 6), hill, (Math.random() < .5 ? -1 : 1) * R(60, 220), 6, -R(0, 2200), false); h.scale.set(1, s, 1); }
   for (let i = 0; i < 40; i++) palm(sc, (Math.random() < .5 ? -1 : 1) * R(9, 30), -R(0, 2200));
-  [[-300, 'MAKKAH 380 km'], [-900, 'MAKKAH 240 km'], [-1500, 'MAKKAH 90 km']].forEach(([z, t]) => { add(sc, Box(.3, 4, .3), M('#888'), 7, 2, z); const p = textPlane(t, 6, 1.6, '#1E5B46'); p.position.set(7, 4.6, z + .2); sc.add(p); });
+  [[-300, 'MAKKAH 70 km'], [-900, 'MAKKAH 40 km'], [-1500, 'MAKKAH 10 km']].forEach(([z, t]) => { add(sc, Box(.3, 4, .3), M('#888'), 7, 2, z); const p = textPlane(t, 6, 1.6, '#1E5B46'); p.position.set(7, 4.6, z + .2); sc.add(p); });
   const b = bus(sc, -2.2, 0, 0); b.rotation.y = Math.PI;
   E.player.obj = null;
   let z = 0, speed = 22, t = 0;
@@ -25,10 +25,10 @@ export async function perjalanan(E) {
     update(dt) { t += dt; z -= speed * dt; if (z < -2100) z = 0; b.position.z = z; },
     camera(cam, dt) { const a = t * .05; cam.position.set(-2.2 + 14 * Math.cos(.9 + Math.sin(a) * .3), 6.5, z + 18 + Math.sin(a) * 4); cam.lookAt(-2.2, 2, z - 8); },
   };
-  ui.cine(true); ui.chip('Perjalanan', 'Menuju Makkah'); ui.obj('Dalam keadaan ihram: jaga diri dari <i>larangan ihram</i>'); ui.check();
+  ui.cine(true); ui.chip('Perjalanan', 'Taif → Makkah'); ui.obj('Dalam keadaan ihram: jaga diri dari <i>larangan ihram</i>'); ui.check();
   ui.sub('Talbiyah: ' + TALBIYAH, 'Perbanyak talbiyah sepanjang perjalanan');
   await ui.fade(false); ui.loading(false);
-  await ui.card('Bab 3 · Dalam keadaan ihram', 'Perjalanan ke Makkah', 'Kamu sudah berihram. Sepanjang jalan sampai Makkah ada saja godaannya. Pilih sikap yang tepat.', 'Berangkat');
+  await ui.card('Bab 3 · Dalam keadaan ihram', 'Perjalanan ke Makkah', 'Kamu sudah berihram. Bus turun dari Taif kembali ke Makkah. Sepanjang jalan ada saja godaannya. Pilih sikap yang tepat.', 'Berangkat');
   for (const q of laranganSet()) { await wait(1600); await ui.ask(q); }
   await wait(800);
   ui.sub(); ui.cine(false);

@@ -1,6 +1,6 @@
 # Simulasi Umroh 🕋
 
-Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah sedang berada di sana: dari hotel di Madinah, miqat Bir Ali, perjalanan ke Makkah, thawaf di Masjidil Haram, sa'i Shafa–Marwah, sampai tahallul. Semua langkah mengikuti materi **Manasik Umroh** rombongan.
+Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah sedang berada di sana: dari hotel di Makkah, miqat Qarnul Manazil di Taif, perjalanan kembali ke Makkah, thawaf di Masjidil Haram, sa'i Shafa–Marwah, sampai tahallul. Semua langkah mengikuti materi **Manasik Umroh** rombongan.
 
 **▶ Main:** https://radmahardika.github.io/simulasi/ *(aktif setelah GitHub Pages dinyalakan, lihat di bawah)*
 
@@ -17,9 +17,9 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 
 | Bab | Lokasi | Yang dilatih |
 |---|---|---|
-| 1 | Hotel Madinah | Syarat/rukun/wajib · mandi besar → wewangian di badan → pakaian ihram (ruang ganti) |
-| 2 | Masjid Bir Ali | Miqat yang benar · sholat sunnah ihram · niat *Labbaika Allahumma 'umratan* · talbiyah |
-| 3 | Perjalanan ke Makkah | Situasi larangan ihram (acak, beda pria/wanita) |
+| 1 | Hotel Makkah | Syarat/rukun/wajib (harus benar untuk lanjut) · mandi besar → wewangian di badan → pakaian ihram (ruang ganti) |
+| 2 | Miqat Qarnul Manazil (Taif) | Miqat yang benar · sholat sunnah ihram · niat *Labbaika Allahumma 'umratan* · talbiyah |
+| 3 | Perjalanan Taif → Makkah | Situasi larangan ihram (acak, beda pria/wanita) |
 | 4 | Masjidil Haram | Wudhu · masuk kaki kanan + doa · doa melihat Ka'bah · tertib · **thawaf 7 putaran** · Multazam · tutup pundak · sholat di Maqam Ibrahim · istilam · zamzam |
 | 5 | Mas'a | **Sa'i 7 kali** Shafa → Marwah · lari kecil di lampu hijau (pria) · dzikir di bukit · **tahallul** · doa keluar masjid |
 | — | Rapor | Kesalahan fatal, pelanggaran (Dam), urutan, sunnah — bisa disalin ke grup WA |
@@ -40,7 +40,7 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 index.html            # kerangka & HUD
 src/main.js           # alur bab → rapor
 src/engine.js         # renderer, kamera orang ketiga, kontrol, interaksi, peta mini
-src/models.js         # model low-poly (jamaah, Ka'bah, Masjidil Haram, Mas'a, Bir Ali, hotel, bus)
+src/models.js         # model low-poly (jamaah, Ka'bah, Masjidil Haram, Mas'a, masjid miqat, hotel, bus)
 src/ui.js             # HUD, soal, ruang ganti, rapor
 src/data.js           # bank soal dari materi manasik
 src/levels/*.js       # tiap bab

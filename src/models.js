@@ -1,4 +1,4 @@
-// Model low-poly: jamaah, Ka'bah, Masjidil Haram, Mas'a, Bir Ali, hotel, bus.
+// Model low-poly: jamaah, Ka'bah, Masjidil Haram, Mas'a, masjid miqat, hotel, bus.
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/three/utils/BufferGeometryUtils.js';
 
@@ -310,8 +310,8 @@ export function masa(scene) {
   });
 }
 
-/* ================= BIR ALI ================= */
-export function birAli(scene) {
+/* ================= MASJID MIQAT QARNUL MANAZIL (TAIF) ================= */
+export function masjidMiqat(scene) {
   skyGrad(scene, '#6fa6dc', '#f3e3c3'); scene.fog = new THREE.Fog('#efe0c4', 140, 380);
   dayLights(scene, [70, 55, 50], 1.1);
   const gnd = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), M('#d9c6a1', { r: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
@@ -330,7 +330,7 @@ export function birAli(scene) {
   add(scene, new THREE.ConeGeometry(1.8, 6, 10), M('#d8b56c', { m: .6, r: .35 }), mx, 76, mz);
   const trunk = M('#8a6a49'), leaf = M('#4f7d3a', { r: .8, flat: true });
   [[-30, 30], [-18, 36], [18, 36], [30, 30], [-42, 12], [40, 18], [-55, 30], [56, 34]].forEach(([x, z]) => palm(scene, x, z, trunk, leaf));
-  const sign = textPlane('MIQAT BIR ALI · ذو الحليفة', 14, 1.6, '#1E5B46'); sign.position.set(0, 11, -3.3); scene.add(sign);
+  const sign = textPlane('MIQAT QARNUL MANAZIL · TAIF', 14, 1.6, '#1E5B46'); sign.position.set(0, 11, -3.3); scene.add(sign);
 }
 export function palm(scene, x, z, trunk = M('#8a6a49'), leaf = M('#4f7d3a', { r: .8, flat: true })) {
   add(scene, Cyl(.35, .5, 9, 6), trunk, x, 4.5, z);
@@ -363,9 +363,12 @@ export function hotelRoom(scene) {
   add(scene, Box(.2, RH, RD), wl, RW / 2, RH / 2, 0, false);
   add(scene, Box(RW, .2, RD), M('#f3ece0'), 0, RH + .1, 0, false);
   const sky = add(scene, new THREE.PlaneGeometry(40, 20), M('#bfe0ff', { e: '#cfe6ff', ei: .9 }), -12, 4, 0, false); sky.rotation.y = Math.PI / 2;
-  add(scene, new THREE.SphereGeometry(1.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M('#3f9a5c', { e: '#1f5a33', ei: .4, flat: false }), -10, 1.4, .4, false);
-  add(scene, Cyl(1.6, 1.6, 1.4, 16), M('#e7dcc6', { e: '#6d6352', ei: .3 }), -10, .7, .4, false);
-  [-1.6, 2.4].forEach(z => add(scene, Cyl(.3, .35, 6, 8), M('#efe5d2', { e: '#6d6352', ei: .3 }), -10.5, 3, z, false));
+  // pemandangan Makkah: menara jam & gedung
+  const far = M('#d9cdb4', { e: '#6d6352', ei: .35 });
+  add(scene, Box(1.6, 7, 1.6), far, -11, 3.5, .3, false); add(scene, Box(1.1, 2.4, 1.1), far, -11, 8.2, .3, false);
+  add(scene, new THREE.CircleGeometry(.42, 24), M('#fff', { e: '#dff7e4', ei: 1.2 }), -10.4, 8.4, .3, false).rotation.y = Math.PI / 2;
+  add(scene, new THREE.ConeGeometry(.6, 2, 12), M('#d1b46a', { m: .6, r: .3, e: '#6d5a2a', ei: .3 }), -11, 10.4, .3, false);
+  [[-1.8, 4], [2.2, 5.5], [-3, 3]].forEach(([z, h]) => add(scene, Box(1.4, h, 1.4), M('#cfc4ad', { e: '#5e5646', ei: .3 }), -12, h / 2, z, false));
   [-1.55, 1.55].forEach(z => add(scene, Box(.12, RH - .2, .45), M('#b99868'), -RW / 2 + .2, RH / 2, z));
   // kasur + kain ihram terlipat
   add(scene, Box(2.4, .5, 3.2), M('#5d4a38'), 2.6, .25, -2.2); add(scene, Box(2.3, .3, 3.1), M('#ffffff', { r: .95 }), 2.6, .62, -2.2);

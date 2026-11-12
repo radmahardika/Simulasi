@@ -1,12 +1,12 @@
-// Bab 2 — Miqat Bir Ali: sholat sunnah ihram, niat, talbiyah.
-import { birAli, bus, makeCrowd, R } from '../models.js';
+// Bab 2 — Miqat Qarnul Manazil (Taif): sholat sunnah ihram, niat, talbiyah.
+import { masjidMiqat, bus, makeCrowd, R } from '../models.js';
 import { ui, S } from '../ui.js';
 import { Q, TALBIYAH } from '../data.js';
 import { Steps, deferred, pushOutBox, flash } from './common.js';
 
-export async function birali(E) {
+export async function miqat(E) {
   E.clear();
-  birAli(E.scene);
+  masjidMiqat(E.scene);
   const buses = [[-14, 46], [6, 48], [26, 46]];
   buses.forEach(([x, z]) => bus(E.scene, x, z, Math.PI / 2));
   const list = [];
@@ -17,7 +17,7 @@ export async function birali(E) {
   E.player.frozen = false;
   const fin = deferred();
   const st = new Steps([
-    { id: 'sholat', t: 'Sholat sunnah ihram', obj: 'Masuk <i>Masjid Bir Ali</i>: tahiyatul masjid & sholat sunnah ihram' },
+    { id: 'sholat', t: 'Sholat sunnah ihram', obj: 'Masuk <i>masjid miqat</i>: tahiyatul masjid & sholat sunnah ihram' },
     { id: 'niat', t: 'Niat umroh', obj: 'Ucapkan <i>niat umroh</i> di masjid miqat' },
     { id: 'bus', t: 'Kembali ke bus + talbiyah', obj: 'Kembali ke <i>bus</i> sambil memperbanyak talbiyah' },
   ]);
@@ -35,9 +35,9 @@ export async function birali(E) {
       buses.forEach(([x, z]) => pushOutBox(p, [x - 12, z - 1.6, x + 12, z + 1.6]));
     },
   };
-  ui.chip('Miqat', 'Masjid Bir Ali'); st.refresh();
+  ui.chip('Miqat · Taif', 'Qarnul Manazil'); st.refresh();
   await ui.fade(false); ui.loading(false);
-  await ui.card('Bab 2 · Miqat', 'Masjid Bir Ali', 'Bus berhenti di batas tempat memulai ihram bagi yang datang dari Madinah. Di sinilah niat umroh diucapkan.', 'Turun dari bus');
+  await ui.card('Bab 2 · Miqat', 'Qarnul Manazil, Taif', 'Dari Makkah, bus rombongan naik ke arah Taif menuju masjid miqat <b>Qarnul Manazil</b>. Di sinilah niat umroh diucapkan, lalu kembali ke Makkah dalam keadaan ihram.', 'Turun dari bus');
   await ui.ask(Q.miqat);
   await fin.promise;
   E.player.frozen = true; ui.sub();

@@ -24,16 +24,16 @@ export const DRESS = () => P() ? [
 ];
 
 export const Q = {
-  miqat: { tag: 'Miqat makani', title: 'Rombongan datang dari Madinah. Di mana miqatnya?', must: true, opts: [
-    { t: 'Bir Ali (Dzulhulaifah)', ok: true, fb: 'Betul. Bir Ali adalah miqat bagi yang datang dari arah Madinah.' },
+  miqat: { tag: 'Miqat makani', title: 'Rombongan mengambil miqat di arah Taif. Apa nama miqatnya?', must: true, opts: [
+    { t: 'Qarnul Manazil', ok: true, fb: 'Betul. Qarnul Manazil di arah Taif, miqat bagi yang datang dari arah Najd & negara teluk.' },
+    { t: 'Bir Ali (Dzulhulaifah)', ok: false, fb: 'Bir Ali adalah miqat bagi yang datang dari arah Madinah.' },
     { t: 'Yalamlam', ok: false, fb: 'Yalamlam miqat bagi yang datang dari arah Yaman.' },
-    { t: 'Qarnul Manazil', ok: false, fb: 'Qarnul Manazil miqat bagi penduduk Najd & negara teluk.' },
     { t: 'Juhfah', ok: false, fb: 'Juhfah miqat bagi penduduk Syam, Mesir dan sekitarnya.' }] },
   niat: { tag: 'Lafaz niat', title: 'Lafaz niat yang diucapkan?', opts: [
     { t: "<span class='lat'>Labbaika Allahumma 'umratan</span>", ok: true, fb: 'Aku penuhi panggilan-Mu ya Allah, untuk berumroh.' },
     { t: "<span class='lat'>Labbaika Allahumma hajjan</span>", ok: false, kind: 'fatal', fb: 'Itu niat haji. Kita sedang berniat umroh.' },
     { t: "<span class='lat'>Allohummaftahlii abwaaba rohmaatika</span>", ok: false, fb: 'Itu doa masuk masjid.' }] },
-  lewatMiqat: { tag: 'Uji pemahaman', title: 'Kalau seseorang baru berniat setelah bus melewati Bir Ali?', opts: [
+  lewatMiqat: { tag: 'Uji pemahaman', title: 'Kalau seseorang baru berniat setelah bus melewati Qarnul Manazil?', opts: [
     { t: 'Umroh tetap sah, tapi wajib membayar Dam', ok: true, fb: 'Betul. Niat ihram dari miqat adalah <b>wajib</b> umroh: dilanggar → sah, tapi kena Dam.' },
     { t: 'Umrohnya tidak sah', ok: false, fb: 'Niat dari miqat itu wajib, bukan rukun. Umroh tetap sah dengan membayar Dam.' },
     { t: 'Tidak apa-apa, tanpa konsekuensi', ok: false, fb: 'Ada konsekuensinya: membayar Dam.' }] },

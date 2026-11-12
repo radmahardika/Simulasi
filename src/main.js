@@ -3,7 +3,7 @@ import { Engine } from './engine.js';
 import { setDetail } from './models.js';
 import { ui, S, resetScore, rapor } from './ui.js';
 import { hotel } from './levels/hotel.js';
-import { birali } from './levels/birali.js';
+import { miqat } from './levels/miqat.js';
 import { perjalanan } from './levels/perjalanan.js';
 import { haram } from './levels/haram.js';
 import { sai } from './levels/sai.js';
@@ -11,7 +11,7 @@ import { sai } from './levels/sai.js';
 const $ = s => document.querySelector(s);
 const E = new Engine($('#c'));
 const CHAPTERS = [
-  ['Hotel Madinah', hotel], ['Miqat Bir Ali', birali], ['Perjalanan', perjalanan], ['Masjidil Haram & Thawaf', haram], ["Sa'i & Tahallul", sai],
+  ['Hotel Makkah', hotel], ['Miqat Qarnul Manazil', miqat], ['Perjalanan', perjalanan], ['Masjidil Haram & Thawaf', haram], ["Sa'i & Tahallul", sai],
 ];
 window.__sim = { E, S, ui };
 

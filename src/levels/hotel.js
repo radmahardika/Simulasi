@@ -1,4 +1,4 @@
-// Bab 1 — Hotel di Madinah: persiapan ihram.
+// Bab 1 — Hotel di Makkah: persiapan ihram.
 import { hotelRoom, ROOM } from '../models.js';
 import { ui, S, P } from '../ui.js';
 import { SORT_CARDS, DRESS, Q } from '../data.js';
@@ -16,7 +16,7 @@ export async function hotel(E) {
     { id: 'mandi', t: 'Mandi besar', obj: 'Masuk <i>kamar mandi</i> untuk mandi besar' },
     { id: 'parfum', t: 'Wewangian di badan', obj: 'Pakai <i>wewangian di badan</i> di meja rias' },
     { id: 'ihram', t: 'Pakai pakaian ihram', obj: 'Ambil <i>pakaian ihram</i> di atas kasur' },
-    { id: 'keluar', t: 'Turun ke bus', obj: 'Keluar kamar, rombongan menuju <i>Bir Ali</i>' },
+    { id: 'keluar', t: 'Turun ke bus', obj: 'Keluar kamar, rombongan menuju miqat <i>Qarnul Manazil</i> (Taif)' },
   ]);
   const { W: RW, D: RD, H: RH } = ROOM;
   const it = (id, x, z, label, icon, fn, r = 1.4) => E.add({ id, pos: { x, z }, r, label, icon, active: () => !st.done(id), marker: () => st.is(id), use: st.guard(id, fn) });
@@ -42,9 +42,9 @@ export async function hotel(E) {
     },
     camClamp(c, p) { const ox = c.x, oz = c.z; c.x = Math.max(-RW / 2 + .3, Math.min(RW / 2 - .3, c.x)); c.z = Math.max(-RD / 2 + .3, Math.min(RD / 2 - .3, c.z)); const lost = Math.hypot(ox - c.x, oz - c.z); c.y = Math.min(RH - .2, c.y + lost * .9); },
   };
-  ui.chip('Hotel · Madinah', 'Persiapan ihram'); st.refresh();
+  ui.chip('Hotel · Makkah', 'Persiapan ihram'); st.refresh();
   await ui.fade(false); ui.loading(false);
-  await ui.card('Bab 1 · Madinah', 'Pagi di hotel', 'Hari ini rombongan berangkat ke Makkah lewat miqat <b>Bir Ali</b>. Siapkan dirimu untuk ihram.<br><br><small>Ikuti tanda ◆ emas. Joystick untuk berjalan, tombol emas untuk beraksi.</small>', 'Mulai');
+  await ui.card('Bab 1 · Makkah', 'Pagi di hotel', 'Hari ini rombongan berangkat ke miqat <b>Qarnul Manazil</b> di Taif, lalu kembali ke Makkah untuk umroh. Siapkan dirimu untuk ihram.<br><br><small>Ikuti tanda ◆ emas. Joystick untuk berjalan, tombol emas untuk beraksi.</small>', 'Mulai');
   await fin.promise;
   E.player.frozen = true;
 }
