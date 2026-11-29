@@ -247,7 +247,7 @@ function vTitipan() {
     if (ui.filter === 'belum' && dibaca(i).length) return false;
     if (ui.filter === 'sudah' && !dibaca(i).length) return false;
     if (KAT[ui.filter] && !i.kat.includes(ui.filter)) return false;
-    return !q || (i.nama + ' ' + i.doa + ' ' + (i.dari || '')).toLowerCase().includes(q);
+    return !q || (i.nama + ' ' + (i.nasab || '') + ' ' + i.doa + ' ' + (i.dari || '')).toLowerCase().includes(q);
   });
   if (ui.urut === 'nama') list = [...list].sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
   else if (ui.urut === 'lama') list = [...list].sort((a, b) => a.dibuat - b.dibuat);
@@ -338,11 +338,9 @@ function hariRentang() {
 function vKabarList() {
   const siap = S.items.filter(i => dibaca(i).length);
   if (!siap.length) return '<p class="note">Belum ada doa yang dibacakan.</p>';
-  const belum = siap.filter(i => !i.kabar);
-  return `<p class="note"><b>${belum.length}</b> belum dikabari · ${siap.length - belum.length} sudah.</p>` +
-    siap.sort((a, b) => !!a.kabar - !!b.kabar).map(i => `<div class="mini-row">
-      ${av(i.nama, 's')}<div class="it"><b style="font-size:13.5px">${esc(i.nama)}</b><p style="font-size:11.5px">${esc(dibaca(i).map(id => tempatById(id).nama).join(', '))}</p></div>
-      <button class="btn ${i.kabar ? 'ghost' : 'wa'} sm" style="width:auto;padding:0 14px" data-kabar="${i.id}">${i.kabar ? '✓ Terkirim' : 'Kirim'}</button></div>`).join('');
+  const g = grupPenitip(siap).sort((a, b) => a.kabar - b.kabar);
+  const belum = g.filter(x => !x.kabar).length;
+  return `<p class="note"><b>${belum}</b> penitip belum dikabari · ${g.length - belum} sudah.</p>` + g.map(rowKabar).join('');
 }
 
 function vAtur() {
@@ -419,7 +417,8 @@ function renderDraft() {
 function autoGrow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 
 function formItem(i) {
-  return `<label class="f">Nama</label><input class="in" id="fNama" value="${esc(i.nama)}" placeholder="mis. Budi / Ibu Siti (almh)">
+  return `<label class="f">Nama panggilan</label><input class="in" id="fNama" value="${esc(i.nama)}" placeholder="mis. Budi / Ibu Siti (almh)">
+    <label class="f">Nama lengkap bin/binti <span style="font-weight:500">(opsional, dibaca saat berdoa)</span></label><textarea class="in" id="fNasab" rows="2" style="min-height:50px" placeholder="mis. Budi Santoso bin Ahmad">${esc(i.nasab || '')}</textarea>
     <label class="f">Doa yang dititipkan</label><textarea class="in" id="fDoa" placeholder="mis. Semoga lulus S2 dan dapat pekerjaan yang berkah">${esc(i.doa)}</textarea>
     <label class="f">Kategori <span style="font-weight:500">(boleh lebih dari satu)</span></label>
     <div class="kats" id="fKat">${KATEGORI.map(k => `<button type="button" data-k="${k.id}"${i.kat.includes(k.id) ? ' class="on"' : ''}>${k.em} ${k.label}</button>`).join('')}</div>
@@ -430,13 +429,13 @@ function bacaForm() {
   const nama = $('#fNama').value.trim(), doa = $('#fDoa').value.trim();
   let kat = [...document.querySelectorAll('#fKat .on')].map(b => b.dataset.k);
   if (!kat.length) kat = tebakKategori(nama + ' ' + doa);
-  return { nama, doa, kat, dari: $('#fDari').value.trim(), hp: $('#fHp').value.trim() };
+  return { nama, nasab: $('#fNasab').value.trim(), doa, kat, dari: $('#fDari').value.trim(), hp: $('#fHp').value.trim() };
 }
 
 function sheetItem(id) {
   const i = S.items.find(x => x.id === id); if (!i) return;
   openSheet(`<div class="shead">${av(i.nama)}<h2>${esc(i.nama)}</h2><button class="x" data-close>✕</button></div>
-    <div class="box"><p style="font-size:16px;line-height:1.55;white-space:pre-wrap">${esc(i.doa)}</p>
+    <div class="box">${i.nasab ? `<p class="note" style="margin:0 0 8px;white-space:pre-wrap;font-weight:700;color:var(--grn3)">${esc(i.nasab)}</p>` : ''}<p style="font-size:16px;line-height:1.55;white-space:pre-wrap">${esc(i.doa)}</p>
       <div class="tags">${i.kat.map(tagKat).join('')}${i.dari ? `<span class="tag">dari ${esc(i.dari)}</span>` : ''}<span class="tag">dicatat ${tgl(i.dibuat)}</span></div></div>
     <div class="box"><h3>Sudah dibacakan di</h3><p class="note" style="margin:0 0 4px">Ketuk untuk menandai / membatalkan.</p>
       ${S.tempat.map(t => { const r = i.reads && i.reads[t.id]; return `<button class="placeck" data-toggle="${i.id}|${t.id}">
@@ -505,9 +504,10 @@ function renderBaca() {
   const dots = n <= 40 ? `<div class="dots">${R.antrian.map((_, k) => `<i class="${k < R.pos ? 'd' : k === R.pos ? 'c' : ''}"></i>`).join('')}</div>` : '';
   el.innerHTML = `<div class="rwrap">${top}${dots}
     <div class="cnt">${R.pos + 1} dari ${n}${R.ulang ? ' · baca ulang' : ` · sisa ${n - R.pos} untuk ${esc(t.nama)}`}</div>
-    <div class="rcard" id="rcard" style="--fs:${R.fs}">
+    <div class="rcard" id="rcard" style="--fs:${R.fs * (i.doa.length > 450 ? 0.78 : i.doa.length > 250 ? 0.88 : 1)}">
       <div class="for">Doa untuk</div>
       <h2>${esc(i.nama)}</h2>
+      ${i.nasab ? `<div class="nasab">${esc(i.nasab)}</div>` : ''}
       <div class="meta">${i.kat.map(k => KAT[k] ? KAT[k].em + ' ' + KAT[k].label : '').join(' · ')}${i.dari ? ` · dititip lewat ${esc(i.dari)}` : ''}</div>
       <div class="doa">${esc(i.doa)}</div>
       <div class="amin">Aamiin, ya Rabbal ‘alamin</div>
@@ -549,19 +549,64 @@ function pesanKabar(i) {
   if (S.meta.pengirim) s += `\n\n— ${S.meta.pengirim}`;
   return s;
 }
+const kunciPenitip = i => (i.dari || i.nama).trim();
+function grupPenitip(items) {
+  const m = new Map();
+  for (const i of items) { const k = kunciPenitip(i); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }
+  return [...m.entries()].map(([nama, list]) => ({ nama, list, id: list[0].id, kabar: list.every(x => x.kabar) }));
+}
+function daftarTempat(ids) {
+  const t = ids.map(id => tempatById(id).nama);
+  return t.length > 1 ? t.slice(0, -1).join(', ') + ' dan ' + t[t.length - 1] : t[0] || '';
+}
+function pesanKabarGrup(nama, list) {
+  const bersih = i => i.nama.replace(/\s*\((alm|almh|almarhum|almarhumah)\.?\)/i, '');
+  const tempatSama = new Set(list.map(i => dibaca(i).join('|'))).size === 1;
+  if (tempatSama) {
+    let s = `Assalamu'alaikum ${nama} 🤍\nAlhamdulillah, ${list.length} titipan doamu sudah kubacakan di ${daftarTempat(dibaca(list[0]))}:\n` +
+      list.map(i => `• ${bersih(i)}`).join('\n') + `\nSemoga Allah ijabah semuanya, aamiin 🤲`;
+    if (S.meta.pengirim) s += `\n\n— ${S.meta.pengirim}`;
+    return s;
+  }
+  let s = `Assalamu'alaikum ${nama} 🤍\nAlhamdulillah, ${list.length} titipan doamu sudah kubacakan:\n` +
+    list.map(i => `• untuk ${i.nama.replace(/\s*\((alm|almh|almarhum|almarhumah)\.?\)/i, '')} — di ${daftarTempat(dibaca(i))}`).join('\n') +
+    `\nSemoga Allah ijabah semuanya, aamiin 🤲`;
+  if (S.meta.pengirim) s += `\n\n— ${S.meta.pengirim}`;
+  return s;
+}
 function kirimKabar(id) {
-  const i = S.items.find(x => x.id === id); if (!i || !dibaca(i).length) return;
+  const i0 = S.items.find(x => x.id === id); if (!i0) return;
+  const list = S.items.filter(x => kunciPenitip(x) === kunciPenitip(i0) && dibaca(x).length);
+  if (!list.length) return;
+  const i = list.find(x => x.hp) || i0;
+  const teks = list.length > 1 ? pesanKabarGrup(kunciPenitip(i0), list) : pesanKabar(list[0]);
   let hp = (i.hp || '').replace(/[^\d+]/g, '');
   if (hp.startsWith('+')) hp = hp.slice(1); else if (hp.startsWith('0')) hp = '62' + hp.slice(1);
-  window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesanKabar(i))}`, '_blank');
-  i.kabar = Date.now(); save();
+  window.open(`https://wa.me/${hp}?text=${encodeURIComponent(teks)}`, '_blank');
+  const now = Date.now(); list.forEach(x => { x.kabar = now; }); save();
 }
 function sheetKabariSesi(ids) {
   const list = ids.map(id => S.items.find(x => x.id === id)).filter(Boolean);
   openSheet(`<div class="shead"><h2>Kabari teman</h2><button class="x" data-close>✕</button></div>
-    <p class="note" style="margin:-4px 2px 10px">Ketuk “Kirim” untuk membuka WhatsApp dengan pesan yang sudah jadi.</p>
-    <div class="box">${list.map(i => `<div class="mini-row">${av(i.nama, 's')}<div class="it"><b style="font-size:13.5px">${esc(i.nama)}</b><p style="font-size:11.5px">${esc(i.dari ? 'lewat ' + i.dari : i.doa)}</p></div>
-      <button class="btn ${i.kabar ? 'ghost' : 'wa'} sm" style="width:auto;padding:0 14px" data-kabar="${i.id}">${i.kabar ? '✓ Terkirim' : 'Kirim'}</button></div>`).join('')}</div>`);
+    <p class="note" style="margin:-4px 2px 10px">Satu pesan per penitip. Ketuk “Kirim” untuk membuka WhatsApp dengan pesan yang sudah jadi.</p>
+    <div class="box">${grupPenitip(list).map(rowKabar).join('')}</div>`);
+}
+function rowKabar(g) {
+  return `<div class="mini-row">${av(g.nama, 's')}<div class="it"><b style="font-size:13.5px">${esc(g.nama)}</b><p style="font-size:11.5px">${g.list.length > 1 ? g.list.length + ' doa · ' : ''}${esc(daftarTempat([...new Set(g.list.flatMap(dibaca))]))}</p></div>
+    <button class="btn ${g.kabar ? 'ghost' : 'wa'} sm" style="width:auto;padding:0 14px" data-kabar="${g.id}">${g.kabar ? '✓ Terkirim' : 'Kirim'}</button></div>`;
+}
+
+function imporData(s) {
+  if (!S.items.length) {
+    if (confirm(`Masukkan ${s.items.length} titipan dari file ini?`)) { if (!s.tempat) s.tempat = S.tempat; if (!s.pengingat) s.pengingat = S.pengingat; if (!s.meta) s.meta = S.meta; S = s; save(); render(); toast(`${s.items.length} titipan masuk 🤲`); }
+    return;
+  }
+  const ada = new Set(S.items.map(i => i.id));
+  const baru = s.items.filter(i => !ada.has(i.id));
+  if (!baru.length) return toast('Semua titipan di file ini sudah ada.');
+  if (confirm(`Tambahkan ${baru.length} titipan baru ke ${S.items.length} titipan yang sudah ada?`)) {
+    S.items.push(...baru); save(); render(); toast(`${baru.length} titipan ditambahkan 🤲`);
+  }
 }
 
 /* ---------------- kalender (.ics) ---------------- */
@@ -660,7 +705,11 @@ document.addEventListener('click', async e => {
     case 'tempelClip':
       try { $('#tempelan').value = await navigator.clipboard.readText(); } catch (err) { toast('Tekan lama kotak di atas lalu pilih Tempel.'); }
       return;
-    case 'urai': draft = parseWA($('#tempelan').value); return renderDraft();
+    case 'urai': {
+      const v = $('#tempelan').value.trim();
+      if (v.startsWith('{')) { try { const s = JSON.parse(v); if (s.v === 1 && Array.isArray(s.items)) { closeSheet(); return imporData(s); } } catch (err) { /* bukan JSON */ } }
+      draft = parseWA(v); return renderDraft();
+    }
     case 'simpanDraft': {
       const ok = draft.filter(x => x.nama.trim() && x.doa.trim());
       if (ok.length < draft.length) return toast('Masih ada nama atau doa yang kosong.');
@@ -720,7 +769,7 @@ document.addEventListener('change', e => {
       try {
         const s = JSON.parse(r.result);
         if (!s || s.v !== 1 || !Array.isArray(s.items)) throw 0;
-        if (confirm(`Pulihkan ${s.items.length} titipan dari cadangan? Data di HP ini akan diganti.`)) { S = s; save(); render(); toast('Cadangan dipulihkan'); }
+        imporData(s);
       } catch (err) { toast('File cadangan tidak dikenali.'); }
       t.value = '';
     };

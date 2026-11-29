@@ -147,7 +147,8 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.5}
 .rcard{margin:14px 18px 0;flex:1;min-height:0;overflow-y:auto;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);padding:26px 24px;display:flex;flex-direction:column;transition:transform .2s,opacity .2s}
 .rcard.out{transform:translateX(-30px);opacity:0}
 .rcard .for{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.rcard h2{font-size:34px;line-height:1.15;margin:4px 0 6px}
+.rcard h2{font-size:clamp(24px,8vw,34px);line-height:1.15;margin:4px 0 6px}
+.rcard .nasab{font-size:14px;line-height:1.45;color:#F3E6C4;opacity:.9;white-space:pre-wrap;margin-bottom:6px;font-weight:600}
 .rcard .meta{font-size:12.5px;opacity:.65}
 .rcard .doa{font-size:calc(23px * var(--fs,1));line-height:1.5;margin-top:22px;font-weight:500;color:#FBF4E3;white-space:pre-wrap}
 .rcard .amin{margin-top:auto;padding-top:18px;font-size:13px;opacity:.6;text-align:center;font-style:italic}
