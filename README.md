@@ -48,6 +48,20 @@ concept/              # sumber render referensi visual
 docs/referensi-visual # papan referensi visual (arah kamera A dipilih)
 ```
 
+## 📿 Titip Doa (aplikasi pengingat doa titipan)
+
+**▶ Buka:** https://radmahardika.github.io/simulasi/doa/ — lalu *Tambahkan ke Layar Utama* agar bisa dipakai tanpa sinyal.
+
+Mencatat titipan doa teman untuk dibacakan saat umroh: tempel pesan dari WhatsApp (nama, doa & kategori dipisah otomatis), mode baca huruf besar per tempat mustajab (Multazam, Hijir Ismail, Shafa–Marwah, dll), tanda sudah dibacakan, pengingat lewat Kalender HP (.ics), dan pesan kabar WhatsApp ke penitip.
+
+**Privasi:** semua titipan hanya tersimpan di HP (localStorage), tidak ada server dan tidak masuk repo. Gunakan *Atur → Simpan cadangan* sebelum berangkat.
+
+```
+doa/index.html  doa/app.js  doa/style.css   # aplikasi
+doa/sw.js  doa/manifest.webmanifest         # bisa offline & dipasang di layar utama
+concept/titip-doa/                          # mockup visual (data contoh fiktif)
+```
+
 ### Menjalankan di komputer
 
 ```bash
