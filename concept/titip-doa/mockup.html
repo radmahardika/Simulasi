@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Titip Doa — mockup visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grn:#1E5B46;--grn2:#2F7A5E;--grn3:#0F3B2D;--gold:#E5C477;--gold2:#B7852E;
+  --sand:#F6F0E4;--card:#FFFDF8;--ink:#1d1b18;--mute:#6f675b;--line:#E7DDCB;--wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E2D3;font:14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);padding:44px 40px 40px}
+.board-h{display:flex;align-items:baseline;gap:16px;margin:0 6px 26px}
+.board-h h1{font:600 30px Fraunces,serif;color:var(--grn3)}
+.board-h p{color:var(--mute);font-size:14px}
+.row{display:flex;gap:34px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.cap{font-weight:700;font-size:13px;color:var(--grn3);text-align:center;max-width:390px}
+.cap span{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:2px}
+
+.phone{width:390px;height:844px;border-radius:46px;background:#111;padding:11px;box-shadow:0 30px 60px -20px rgba(40,30,10,.45)}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:var(--sand);display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:700;font-size:13.5px}
+.sb i{font-style:normal;letter-spacing:1px;font-size:11px}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#111}
+
+/* ---------- beranda ---------- */
+.hero{background:linear-gradient(160deg,var(--grn) 0%,var(--grn3) 100%);color:#fff;padding:6px 20px 22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(229,196,119,.10) 0 15deg,transparent 15deg 30deg)}
+.sb.light{color:#fff;background:var(--grn)}
+.hero small{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;font-weight:700}
+.hero h2{font:600 26px Fraunces,serif;margin:2px 0 14px}
+.prog{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.ring{width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--gold) 0 43%,rgba(255,255,255,.16) 43% 100%)}
+.ring div{width:68px;height:68px;border-radius:50%;background:var(--grn3);display:grid;place-items:center;text-align:center;line-height:1}
+.ring b{font:600 22px Fraunces,serif}.ring em{font-style:normal;font-size:10px;opacity:.7;display:block;margin-top:2px}
+.prog p{font-size:13px;opacity:.9}
+.prog p b{color:var(--gold)}
+.pill{display:inline-flex;gap:6px;align-items:center;margin-top:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
+.body{flex:1;overflow:hidden;padding:16px 16px 0}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}
+.sec h3{font-size:14px;font-weight:800}
+.sec a{font-size:12px;color:var(--grn2);font-weight:700}
+.chips{display:flex;gap:7px;margin-bottom:14px;overflow:hidden}
+.chip{padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--grn);color:#fff;border-color:var(--grn)}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:9px}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.it{flex:1;min-width:0}
+.it b{font-size:14px;display:block}
+.it p{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.t-jodoh{background:#FBE3EA;color:#A3385A}.t-ket{background:#FFF0D9;color:#9A5B10}.t-rez{background:#E2F2E6;color:#24704A}
+.t-sehat{background:#E1EEFA;color:#2B5F8E}.t-alm{background:#ECE7F6;color:#5B4A8C}.t-ilmu{background:#E6F4F4;color:#22706F}
+.done{font-size:10.5px;font-weight:700;color:var(--grn2)}
+.ck{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff;margin-top:6px}
+.ck.y{background:var(--grn2);border-color:var(--grn2)}
+.tab{height:78px;flex:none;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;position:relative}
+.tab div{text-align:center;font-size:10.5px;font-weight:700;color:#a49a89;width:62px}
+.tab div span{display:block;font-size:20px;margin-bottom:2px;filter:grayscale(1);opacity:.6}
+.tab div.on{color:var(--grn)}.tab div.on span{filter:none;opacity:1}
+.tab .fab{position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F0D58C,var(--gold2));display:grid;place-items:center;font-size:30px;color:#2a1d05;font-weight:400;
+  box-shadow:0 0 0 5px var(--sand),0 8px 18px rgba(120,80,10,.35)}
+
+/* ---------- tambah ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:8px 18px 12px}
+.top .bk{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.top h2{font:600 20px Fraunces,serif}
+.seg{display:flex;background:#EADFCB;border-radius:12px;padding:4px;margin:0 16px 14px}
+.seg div{flex:1;text-align:center;padding:8px 0;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.seg div.on{background:var(--card);color:var(--grn3);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.paste{margin:0 16px;background:#E4F3E7;border:1.5px dashed #8CC59F;border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.55;color:#28513b;position:relative}
+.paste .lb{position:absolute;top:-9px;left:12px;background:var(--wa);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px}
+.paste .wa{background:#fff;border-radius:10px 10px 10px 2px;padding:8px 10px;margin-top:6px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.paste .wa b{color:#1f8f63;font-size:11.5px;display:block}
+.arrow{text-align:center;font-size:12px;font-weight:700;color:var(--grn2);margin:10px 0 8px}
+.parsed{padding:0 16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.pc .it p{white-space:normal}
+.edit{font-size:15px;color:#b5aa96}
+.btn{margin:auto 16px 26px;height:52px;border-radius:16px;background:var(--grn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 8px 18px -6px rgba(30,91,70,.6)}
+.privacy{display:flex;gap:8px;align-items:center;margin:4px 20px 10px;font-size:11.5px;color:var(--mute)}
+
+/* ---------- mode baca ---------- */
+.read{background:radial-gradient(120% 70% at 50% 0%,#24563F 0%,#0B2219 60%,#07160F 100%);color:#fff}
+.read .sb{color:#fff}
+.rtop{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 0}
+.loc{display:flex;gap:6px;align-items:center;background:rgba(229,196,119,.14);border:1px solid rgba(229,196,119,.4);color:var(--gold);padding:7px 13px;border-radius:99px;font-weight:700;font-size:13px}
+.x{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.dots{display:flex;gap:4px;padding:16px 22px 0}
+.dots i{flex:1;height:3.5px;border-radius:9px;background:rgba(255,255,255,.18)}
+.dots i.d{background:var(--gold)}.dots i.c{background:#fff}
+.cnt{padding:8px 22px 0;font-size:12px;opacity:.65;font-weight:600}
+.rcard{margin:14px 18px 0;flex:1;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);padding:26px 24px;display:flex;flex-direction:column;position:relative}
+.rcard .for{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.rcard h2{font:600 34px Fraunces,serif;margin:4px 0 4px}
+.rcard .meta{font-size:12.5px;opacity:.65}
+.rcard .doa{font-size:23px;line-height:1.5;margin-top:22px;font-weight:500;color:#FBF4E3}
+.rcard .doa em{color:var(--gold);font-style:normal}
+.amin{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.amin .ar{font:400 22px/1.9 Amiri,serif;direction:rtl;text-align:center;color:#F3E6C4}
+.amin .id{font-size:11.5px;opacity:.6;text-align:center}
+.ractions{display:flex;gap:10px;padding:16px 18px 30px;align-items:center}
+.rb{height:58px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.rb.sk{width:58px;background:rgba(255,255,255,.1);font-size:20px}
+.rb.ok{flex:1;background:radial-gradient(circle at 35% 30%,#F0D58C,var(--gold2));color:#2a1d05}
+.swipe{position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:16px;height:80px;border-radius:12px 0 0 12px;background:rgba(255,255,255,.08)}
+
+/* ---------- tempat ---------- */
+.places{padding:0 16px;flex:1;overflow:hidden}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:9px;display:flex;gap:12px;align-items:center}
+.pl .ic{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:22px;background:#EEF5F0}
+.pl .it b{font-size:14.5px}
+.pl .it p{white-space:normal}
+.bar{height:6px;border-radius:9px;background:#EDE5D6;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--grn2)}
+.pl .n{font:600 15px Fraunces,serif;color:var(--grn3);text-align:right;min-width:44px}
+.pl .n small{display:block;font:600 10px "Plus Jakarta Sans";color:var(--mute)}
+.pl.now{border:2px solid var(--gold);background:#FFF9EA}
+.pl.now .ic{background:#FBEFCF}
+.go{font-size:11px;font-weight:800;background:var(--gold2);color:#fff;padding:4px 9px;border-radius:99px;margin-top:6px;display:inline-block}
+.full{background:var(--grn2)!important}
+.summary{display:flex;gap:8px;margin:0 16px 14px}
+.summary div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.summary b{font:600 22px Fraunces,serif;color:var(--grn3);display:block}
+.summary span{font-size:11px;color:var(--mute);font-weight:600}
+
+/* ---------- pengingat & kabar ---------- */
+.lock{background:linear-gradient(180deg,#0E2A22 0%,#1B4637 45%,#C79A4E 120%);color:#fff}
+.lock .sb{color:#fff}
+.clock{text-align:center;margin-top:20px}
+.clock p{font-size:14px;opacity:.85;font-weight:600}
+.clock h1{font:300 76px/1 "Plus Jakarta Sans";letter-spacing:-2px;margin-top:4px}
+.clock .hij{font-size:12px;opacity:.7;margin-top:4px}
+.notif{margin:22px 12px 0;background:rgba(255,253,248,.88);color:var(--ink);border-radius:20px;padding:12px 14px;backdrop-filter:blur(20px)}
+.notif .h{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mute);font-weight:600}
+.notif .h .ap{width:20px;height:20px;border-radius:6px;background:var(--grn);display:grid;place-items:center;font-size:11px}
+.notif .h span{margin-left:auto}
+.notif b{display:block;font-size:14px;margin-top:5px}
+.notif p{font-size:13px;color:#4c463c}
+.notif .act{display:flex;gap:8px;margin-top:10px}
+.notif .act div{flex:1;text-align:center;padding:8px;border-radius:11px;background:#EFE7D8;font-size:12.5px;font-weight:700}
+.notif .act div.p{background:var(--grn);color:#fff}
+.notif.sm{opacity:.92;transform:scale(.97);margin-top:10px}
+.share{margin:auto 12px 18px;background:#ECE5DD;border-radius:22px;padding:12px;color:var(--ink)}
+.share .wh{display:flex;align-items:center;gap:10px;padding:2px 4px 10px}
+.share .wh .av{width:34px;height:34px;font-size:12px}
+.share .wh b{font-size:13.5px}.share .wh small{display:block;font-size:11px;color:var(--mute)}
+.bub{background:#D9FDD3;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:12.8px;line-height:1.5;margin-left:28px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub .tm{display:block;text-align:right;font-size:10px;color:#6c8a6c;margin-top:2px}
+.sendbar{display:flex;gap:8px;margin-top:10px;align-items:center}
+.sendbar div:first-child{flex:1;background:#fff;border-radius:99px;padding:9px 14px;font-size:12px;color:#999}
+.sendbar .sd{width:40px;height:40px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-size:16px}
+.tagline{font-size:11px;text-align:center;color:rgba(255,255,255,.8);margin:0 0 8px}
+</style>
+</head>
+<body>
+
+<div class="board-h">
+  <h1>Titip Doa</h1>
+  <p>Mockup visual · data contoh (nama &amp; doa fiktif) · semua titipan hanya tersimpan di HP</p>
+</div>
+
+<div class="row">
+
+<!-- 1. BERANDA -->
+<div class="col">
+<div class="phone"><div class="scr">
+  <div class="notch"></div>
+  <div class="sb light"><span>9:41</span><i>●●● 5G ▮</i></div>
+  <div class="hero">
+    <small>Umroh · Desember 2026</small>
+    <h2>Titipan Doa</h2>
+    <div class="prog">
+      <div class="ring"><div><span><b>18</b><em>dari 42</em></span></div></div>
+      <div>
+        <p><b>24 doa</b> belum dibacakan dari <b>31 teman</b></p>
+        <div class="pill">🕋 Berangkat 12 hari lagi</div>
+      </div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="sec"><h3>Semua titipan</h3><a>Urutkan ▾</a></div>
+    <div class="chips">
+      <div class="chip on">Semua 42</div><div class="chip">Belum 24</div><div class="chip">💍 Jodoh</div><div class="chip">👶 Keturunan</div>
+    </div>
+    <div class="item">
+      <div class="av" style="background:#C2733E">BS</div>
+      <div class="it"><b>Budi Santoso</b><p>Semoga lulus S2 tahun depan dan dapat kerja…</p>
+        <div class="tags"><span class="tag t-ilmu">📚 Ilmu</span><span class="tag t-rez">💰 Rezeki</span></div></div>
+      <div class="ck"></div>
+    </div>
+    <div class="item">
+      <div class="av" style="background:#6B5AA6">IS</div>
+      <div class="it"><b>Ibu Siti (almh)</b><p>Diampuni dosanya, dilapangkan kuburnya…</p>
+        <div class="tags"><span class="tag t-alm">🤲 Almarhum</span><span class="done">✓ Multazam · Hijir Ismail</span></div></div>
+      <div class="ck y">✓</div>
+    </div>
+    <div class="item">
+      <div class="av" style="background:#B8466B">RA</div>
+      <div class="it"><b>Rina &amp; Arif</b><p>Segera diberi keturunan yang sholeh/sholehah…</p>
+        <div class="tags"><span class="tag t-ket">👶 Keturunan</span></div></div>
+      <div class="ck"></div>
+    </div>
+    <div class="item">
+      <div class="av" style="background:#2F7A9E">PH</div>
+      <div class="it"><b>Pak Hasan</b><p>Kesembuhan dari sakit jantung, dimudahkan…</p>
+        <div class="tags"><span class="tag t-sehat">💊 Kesehatan</span></div></div>
+      <div class="ck"></div>
+    </div>
+  </div>
+  <div class="tab">
+    <div class="on"><span>📿</span>Titipan</div>
+    <div><span>🕋</span>Tempat</div>
+    <div style="width:58px"></div>
+    <div><span>🔔</span>Pengingat</div>
+    <div><span>⚙️</span>Atur</div>
+    <div class="fab">+</div>
+  </div>
+</div></div>
+<div class="cap">1 · Beranda<span>Progres total, filter kategori, tanda tempat doa dibacakan</span></div>
+</div>
+
+<!-- 2. TAMBAH -->
+<div class="col">
+<div class="phone"><div class="scr">
+  <div class="notch"></div>
+  <div class="sb"><span>9:41</span><i>●●● 5G ▮</i></div>
+  <div class="top"><div class="bk">←</div><h2>Tambah titipan</h2></div>
+  <div class="seg"><div>✍️ Ketik satu-satu</div><div class="on">📋 Tempel dari WA</div></div>
+  <div class="paste">
+    <span class="lb">DARI WHATSAPP</span>
+    <div class="wa"><b>Grup Alumni SMA</b>Titip doa ya: Dimas — semoga usahanya lancar dan bisa lunasi utang 🙏</div>
+    <div class="wa"><b>Mama</b>Doakan Tante Lia cepat sembuh dari operasi. Sama Nadia biar dapat jodoh yang baik</div>
+  </div>
+  <div class="arrow">✨ Terbaca otomatis jadi 3 titipan</div>
+  <div class="parsed">
+    <div class="pc">
+      <div class="av" style="background:#3E8C6B;width:34px;height:34px;font-size:12px">DM</div>
+      <div class="it"><b>Dimas</b><p>Usahanya lancar dan bisa melunasi utang</p>
+        <div class="tags"><span class="tag t-rez">💰 Rezeki</span></div></div><span class="edit">✎</span>
+    </div>
+    <div class="pc">
+      <div class="av" style="background:#2F7A9E;width:34px;height:34px;font-size:12px">TL</div>
+      <div class="it"><b>Tante Lia</b><p>Cepat sembuh dari operasi</p>
+        <div class="tags"><span class="tag t-sehat">💊 Kesehatan</span><span class="tag" style="background:#F1ECE2;color:#7a6f5d">dari Mama</span></div></div><span class="edit">✎</span>
+    </div>
+    <div class="pc">
+      <div class="av" style="background:#B8466B;width:34px;height:34px;font-size:12px">NA</div>
+      <div class="it"><b>Nadia</b><p>Dapat jodoh yang baik</p>
+        <div class="tags"><span class="tag t-jodoh">💍 Jodoh</span><span class="tag" style="background:#F1ECE2;color:#7a6f5d">dari Mama</span></div></div><span class="edit">✎</span>
+    </div>
+  </div>
+  <div class="privacy" style="margin-top:auto">🔒 Tersimpan di HP ini saja · tidak diunggah ke mana pun</div>
+  <div class="btn" style="margin-top:0">Simpan 3 titipan</div>
+</div></div>
+<div class="cap">2 · Tambah titipan<span>Tempel pesan WA → nama, doa &amp; kategori dipisah otomatis, tinggal cek</span></div>
+</div>
+
+<!-- 3. MODE BACA -->
+<div class="col">
+<div class="phone"><div class="scr read">
+  <div class="notch"></div>
+  <div class="sb"><span>02:47</span><i>●●● 4G ▮</i></div>
+  <div class="rtop"><div class="loc">📍 Multazam</div><div class="x">✕</div></div>
+  <div class="dots"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cnt">5 dari 12 · sisa 7 untuk Multazam</div>
+  <div class="rcard">
+    <div class="for">Doa untuk</div>
+    <h2>Rina &amp; Arif</h2>
+    <div class="meta">👶 Keturunan · dititip 3 Nov lewat WA</div>
+    <div class="doa">Ya Allah, karuniakanlah kepada Rina dan Arif <em>keturunan yang sholeh dan sholehah</em>, sehat, dan menjadi penyejuk mata bagi keduanya.</div>
+    <div class="amin">
+      <div class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+      <div class="id">Rabbanaa aatinaa fid-dunyaa hasanah… · penutup tiap doa</div>
+    </div>
+    <div class="swipe"></div>
+  </div>
+  <div class="ractions"><div class="rb sk">⏭</div><div class="rb ok">✓ Sudah kubacakan</div></div>
+</div></div>
+<div class="cap">3 · Mode baca<span>Layar gelap, huruf besar, satu teman satu kartu, geser untuk berikutnya</span></div>
+</div>
+
+<!-- 4. TEMPAT -->
+<div class="col">
+<div class="phone"><div class="scr">
+  <div class="notch"></div>
+  <div class="sb"><span>9:41</span><i>●●● 5G ▮</i></div>
+  <div class="top"><h2 style="font-size:24px;padding-left:4px">Tempat mustajab</h2></div>
+  <div class="summary">
+    <div><b>5</b><span>tempat dikunjungi</span></div>
+    <div><b>63</b><span>kali dibacakan</span></div>
+    <div><b>7</b><span>teman belum</span></div>
+  </div>
+  <div class="places">
+    <div class="pl now">
+      <div class="ic">🕋</div>
+      <div class="it"><b>Multazam</b><p>Antara Hajar Aswad &amp; pintu Ka'bah</p>
+        <div class="bar"><i style="width:42%;background:var(--gold2)"></i></div><span class="go">▶ Lanjut baca · 7 lagi</span></div>
+      <div class="n">5<small>/ 12</small></div>
+    </div>
+    <div class="pl">
+      <div class="ic">🔄</div>
+      <div class="it"><b>Saat thawaf</b><p>Di antara Rukun Yamani – Hajar Aswad</p><div class="bar"><i class="full" style="width:100%"></i></div></div>
+      <div class="n">42<small>✓ semua</small></div>
+    </div>
+    <div class="pl">
+      <div class="ic">🌙</div>
+      <div class="it"><b>Hijir Ismail</b><p>Sholat sunnah lalu berdoa</p><div class="bar"><i style="width:70%"></i></div></div>
+      <div class="n">29<small>/ 42</small></div>
+    </div>
+    <div class="pl">
+      <div class="ic">⛰️</div>
+      <div class="it"><b>Bukit Shafa &amp; Marwah</b><p>Menghadap Ka'bah saat sa'i</p><div class="bar"><i style="width:28%"></i></div></div>
+      <div class="n">12<small>/ 42</small></div>
+    </div>
+    <div class="pl">
+      <div class="ic">💧</div>
+      <div class="it"><b>Saat minum zamzam</b><p>Doa dengan niat masing-masing</p><div class="bar"><i style="width:0"></i></div></div>
+      <div class="n">0<small>/ 42</small></div>
+    </div>
+    <div class="pl">
+      <div class="ic">🕌</div>
+      <div class="it"><b>Raudhah (Madinah)</b><p>Perlu tasreh Nusuk</p><div class="bar"><i style="width:0"></i></div></div>
+      <div class="n">0<small>/ 42</small></div>
+    </div>
+  </div>
+  <div class="tab">
+    <div><span>📿</span>Titipan</div>
+    <div class="on"><span>🕋</span>Tempat</div>
+    <div style="width:58px"></div>
+    <div><span>🔔</span>Pengingat</div>
+    <div><span>⚙️</span>Atur</div>
+    <div class="fab">+</div>
+  </div>
+</div></div>
+<div class="cap">4 · Tempat mustajab<span>Progres per tempat, langsung lanjut baca yang tersisa</span></div>
+</div>
+
+<!-- 5. PENGINGAT & KABAR -->
+<div class="col">
+<div class="phone"><div class="scr lock">
+  <div class="notch"></div>
+  <div class="sb"><span>🔒</span><i>●●● 4G ▮</i></div>
+  <div class="clock">
+    <p>Sabtu, 12 Desember</p>
+    <h1>03:10</h1>
+    <div class="hij">Makkah · waktu setempat</div>
+  </div>
+  <div class="notif">
+    <div class="h"><div class="ap">📿</div>TITIP DOA<span>sekarang</span></div>
+    <b>Sepertiga malam terakhir 🌙</b>
+    <p>Waktu mustajab. Masih ada 7 teman yang doanya belum kamu bacakan.</p>
+    <div class="act"><div>Nanti</div><div class="p">Buka mode baca</div></div>
+  </div>
+  <div class="notif sm">
+    <div class="h"><div class="ap">📿</div>TITIP DOA<span>kemarin</span></div>
+    <b>Kabari teman ✉️</b>
+    <p>12 doa sudah dibacakan di Multazam. Kirim kabar ke mereka?</p>
+  </div>
+  <div class="share">
+    <div class="wh"><div class="av" style="background:#B8466B">RA</div><div><b>Rina</b><small>pesan siap kirim</small></div></div>
+    <div class="bub">Assalamu'alaikum Rina 🤍<br>Alhamdulillah, doamu untuk <b>keturunan yang sholeh/sholehah</b> sudah kubacakan di <b>Multazam</b> dan <b>Hijir Ismail</b>. Semoga Allah ijabah, aamiin 🤲<span class="tm">03:12 ✓✓</span></div>
+    <div class="sendbar"><div>Kirim lewat WhatsApp</div><div class="sd">➤</div></div>
+  </div>
+</div></div>
+<div class="cap">5 · Pengingat &amp; kabar<span>Notifikasi waktu mustajab + pesan WA siap kirim ke penitip</span></div>
+</div>
+
+</div>
+</body>
+</html>
