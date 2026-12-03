@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+body{margin:0;background:#1a1830;color:#fff;font:15px/1.35 "DotGothic16",monospace;padding:26px}
+h1{margin:0;font-size:30px;font-weight:400}.sub{color:#b9b4d8;margin:4px 0 20px}
+.row{display:flex;gap:26px}
+.ph{width:372px;background:#0b0a14;border:6px solid #3a3658;border-radius:30px;padding:16px 13px 20px}
+canvas{display:block;width:346px;height:259px;image-rendering:pixelated;border:3px solid #000;border-radius:4px}
+.hinge{height:12px}
+.bot{position:relative;width:346px;height:259px;background:#2a5a3a;border:3px solid #000;border-radius:4px;overflow:hidden;
+background-image:linear-gradient(45deg,#1f4a2e 25%,transparent 25%,transparent 75%,#1f4a2e 75%),linear-gradient(45deg,#1f4a2e 25%,transparent 25%,transparent 75%,#1f4a2e 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.win{position:absolute;background:#141a3c;border:3px solid #f3e6c0;outline:3px solid #141a3c;border-radius:6px;padding:6px 9px;box-shadow:inset 0 0 0 2px #5a4a2a}
+.win b{color:#ffd65a;font-weight:400}
+.cmd div{padding:1px 0 1px 16px;position:relative}.cmd .on::before{content:"▶";position:absolute;left:0;color:#ffd65a;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.hp{display:flex;justify-content:space-between}.bar{height:8px;background:#000;border:1px solid #f3e6c0;margin-top:2px}.bar i{display:block;height:100%;background:#5ad06a}
+.cap{margin-top:10px;font-size:15px}.cap small{display:block;color:#b9b4d8;font-size:13px}
+.chk div{padding:3px 0}.chk .ok{color:#7ae08a}.chk .now{color:#ffd65a}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.pad span{border:2px solid #f3e6c0;border-radius:4px;text-align:center;padding:2px 0}
+.ring{width:70px;height:70px;border-radius:50%;background:conic-gradient(#ffd65a 0 65%,#3a3658 0);display:grid;place-items:center;margin:4px auto}.ring i{width:54px;height:54px;border-radius:50%;background:#141a3c;display:grid;place-items:center;font-style:normal;font-size:12px;text-align:center;line-height:1.1}
+</style></head><body>
+<h1>Konsep: Misi Lapangan — temukan di dunia nyata</h1>
+<div class="sub">Setelah teka-teki, anak harus benar-benar MELIHAT tempatnya: soal pengamatan di lokasi, foto/gambar bukti, lalu stempel dari ayah/ibu.</div>
+<div class="row">
+
+<div><div class="ph"><canvas id="c1" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win chk" style="left:8px;right:8px;top:8px;bottom:8px"><b>MISI LAPANGAN: HAJAR ASWAD</b>
+  <div class="ok">✓ 1. Dengarkan saksi</div>
+  <div class="now">▶ 2. CARI di dunia nyata bersama ayah/ibu</div>
+  <div>□ 3. AMATI: jawab soal pengamatan</div>
+  <div>□ 4. BUKTI: foto atau gambar</div>
+  <div>□ 5. STEMPEL dari ayah/ibu</div>
+  <div style="margin-top:6px;color:#b9b4d8;font-size:13px">Tidak bisa dijawab dari layar saja!</div></div>
+</div></div><div class="cap">1. Daftar misi lapangan<small>Setiap misteri jadi 5 langkah. Langkah 3–5 hanya bisa diselesaikan di lokasi asli.</small></div></div>
+
+<div><div class="ph"><canvas id="c2" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win" style="left:8px;right:8px;top:8px;height:100px"><b>AMATI:</b> Lihat dinding di seberang Hajar Aswad. Ada lampu. Warnanya apa?</div>
+ <div class="win cmd" style="left:8px;right:8px;bottom:8px"><div class="on">HIJAU</div><div>MERAH</div><div>BIRU</div><div>BELUM KELIHATAN</div></div>
+</div></div><div class="cap">2. Soal pengamatan<small>Contoh lain: "Hitung kubah kecil", "Baca nomor pintu" (tombol angka), "Ada berapa sudut?". Jawaban dicek atau dicatat.</small></div></div>
+
+<div><div class="ph"><canvas id="c3" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win" style="left:8px;right:8px;top:8px;height:96px"><b>BUKTI:</b> Simpan buktimu! Foto dari jauh, jangan menghalangi jamaah, jangan saat sholat.</div>
+ <div class="win cmd" style="left:8px;right:8px;bottom:8px"><div class="on">AMBIL FOTO 📷</div><div>GAMBAR SENDIRI ✏</div><div>LEWATI</div></div>
+</div></div><div class="cap">3. Foto atau gambar bukti<small>Kamera HP terbuka. Kalau tidak boleh/ingin memotret, anak menggambar apa yang ia lihat. Tersimpan di HP saja.</small></div></div>
+
+<div><div class="ph"><canvas id="c4" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win" style="left:8px;right:8px;top:8px;height:92px"><b>UNTUK AYAH/IBU:</b> Sudah melihat langsung bersama anak? Tahan tombol 2 detik untuk memberi stempel.</div>
+ <div class="win" style="left:8px;right:8px;bottom:8px;text-align:center"><div class="ring"><i>TAHAN<br>2 detik</i></div></div>
+</div></div><div class="cap">4. Stempel ayah/ibu<small>Ditahan 2 detik supaya anak tidak asal ketuk. Bukti yang lengkap mendapat stempel emas BUKTI ASLI.</small></div></div>
+
+</div>
+<div class="sub" style="margin-top:18px">Hadiah: misteri yang selesai lewat lapangan dapat ★ bonus + stempel BUKTI ASLI, dan CATATAN berubah jadi album foto/gambar kenang-kenangan umroh.</div>
+<script>
+const P={k:'#101018',w:'#ffffff',g:'#a8a8b8',d:'#686878',s:'#f2c08a',b:'#8a5a2a',B:'#3a6ad8',y:'#f8c830',Y:'#b88a10',r:'#e83a3a',G:'#3ac060',p:'#f08aa0',n:'#c8a070',m:'#e8d8b0',o:'#f08a30'};
+const SPR={
+hero:["....kkkkkkk.....","...kbbbbbbbk....","..kbbbnbbbbbk...","..kkkkkkkkkkk...","...kssssssk.....","...kskssksk.....","...kssssssk.....","....kssppk......","...kBBBBBBk.....","..ksBBBBBBsk.y..","..ksBBBBBBskkyk.","...kBBBBBBk.kk..","...kkkkkkkk.....","...kBBk.kBBk....","...kddk.kddk....","...kkkk.kkkk...."],
+mimi:["......kkk...",".....kgggk..",".....kgkgoo.","..kkkkGGgk..",".kggggppgk..","kggggggggk..",".kgggggggk..","..kkkkkkk...","....o..o...."],
+pil:["...kkkk...","..kssssk..","..ksksk...","..kssssk..",".kwwwwssk.","kwwwwwwssk","kwwwwwwwwk","kwwwwwwwwk",".kwwwwwwk.",".kwwwwwwk.","..ks..sk..","..kk..kk.."],
+gem:["...kkkkk...","..kryyyrk..",".krrwrrrrk.","krrrrrrrrrk",".krrrrrrrk.","..krrrrrk..","...krrrk...","....krk....",".....k....."],
+spark:["...w...","...w...","..www..","wwwywww","..www..","...w...","...w..."]
+};
+function spr(x,c,ox,oy,sc=1,sil){for(let j=0;j<c.length;j++)for(let i=0;i<c[j].length;i++){const ch=c[j][i];if(ch==='.')continue;x.fillStyle=sil?'#000':P[ch];x.fillRect(ox+i*sc,oy+j*sc,sc,sc)}}
+function floor(x,c1='#f4f4f8',c2='#e2e2ec'){for(let j=0;j<12;j++)for(let i=0;i<16;i++){x.fillStyle=(i+j)%2?c1:c2;x.fillRect(i*16,j*16,16,16);x.fillStyle='#cfcfdc';x.fillRect(i*16,j*16,16,1);x.fillRect(i*16,j*16,1,16)}}
+function arches(x,y){x.fillStyle='#d8c090';x.fillRect(0,y,256,30);for(let i=0;i<9;i++){x.fillStyle='#6a4a2a';x.fillRect(8+i*30,y+12,16,18);x.beginPath();x.arc(16+i*30,y+12,8,Math.PI,0);x.fill();x.fillStyle='#e8d8b0';x.beginPath();x.arc(16+i*30,y,9,Math.PI,0);x.fill();x.fillStyle='#000';x.fillRect(7+i*30,y,18,1);x.fillStyle='#f8c830';x.fillRect(15+i*30,y-12,2,4)}x.fillStyle='#000';x.fillRect(0,y+29,256,1)}
+function kabah(x,cx,cy){x.fillStyle='#000';x.fillRect(cx-25,cy-31,50,58);x.fillStyle='#202028';x.fillRect(cx-23,cy-29,46,26);x.fillStyle='#141418';x.fillRect(cx-23,cy-3,46,28);x.fillStyle='#f8c830';x.fillRect(cx-23,cy-1,46,5);x.fillStyle='#b88a10';for(let i=0;i<46;i+=4)x.fillRect(cx-23+i,cy+1,2,1);x.fillStyle='#f8c830';x.fillRect(cx+6,cy+8,9,15);x.fillStyle='#b88a10';x.fillRect(cx+10,cy+8,1,15)}
+function bang(x,X,Y){x.fillStyle='#fff';x.fillRect(X,Y,9,12);x.fillStyle='#000';x.strokeRect(X+.5,Y+.5,9,12);x.fillStyle='#e83a3a';x.fillRect(X+3,Y+2,3,5);x.fillRect(X+3,Y+8,3,2)}
+function txt(x,t,X,Y,c='#fff',s=10){x.font=s+'px DotGothic16';x.fillStyle='#000';x.fillText(t,X+1,Y+1);x.fillStyle=c;x.fillText(t,X,Y)}
+
+function hero2(x,X,Y){spr(x,SPR.hero,X,Y,2)}
+document.fonts.ready.then(()=>{
+ let x=c1.getContext('2d');floor(x);arches(x,0);
+ x.fillStyle='#141a3c';x.fillRect(20,40,216,120);x.strokeStyle='#f3e6c0';x.lineWidth=2;x.strokeRect(21,41,214,118);
+ txt(x,'MISI LAPANGAN',80,60,'#ffd65a',13);
+ hero2(x,50,80);spr(x,SPR.mimi,96,120,2);
+ x.fillStyle='#fff';x.fillRect(140,74,80,70);x.fillStyle='#000';x.strokeRect(140.5,74.5,79,69);
+ x.fillStyle='#6a9ae8';x.fillRect(146,80,68,46);kabah(x,180,112);txt(x,'dunia nyata',150,140,'#101018',9);
+ // 2 observe
+ x=c2.getContext('2d');floor(x);arches(x,0);
+ x.fillStyle='#101018';x.fillRect(20,50,70,90);x.fillStyle='#c8ccd4';x.beginPath();x.ellipse(55,105,18,22,0,0,7);x.fill();x.fillStyle='#3a2f2b';x.beginPath();x.ellipse(55,105,11,14,0,0,7);x.fill();
+ x.fillStyle='#d8c090';x.fillRect(200,40,56,110);x.fillStyle='#3ac060';x.fillRect(206,70,16,16);x.fillStyle='#8ae8a8';x.fillRect(208,72,6,6);
+ x.strokeStyle='#ffd65a';x.setLineDash([4,4]);x.lineWidth=2;x.beginPath();x.moveTo(90,100);x.lineTo(200,78);x.stroke();x.setLineDash([]);
+ hero2(x,110,110);txt(x,'?',150,104,'#ffd65a',18);
+ // 3 photo
+ x=c3.getContext('2d');floor(x,'#fff4d8','#f2e2b8');
+ x.save();x.translate(128,96);x.rotate(-.06);x.fillStyle='#fff';x.fillRect(-70,-70,140,150);x.strokeStyle='#000';x.lineWidth=2;x.strokeRect(-70,-70,140,150);
+ const g=x.createLinearGradient(0,-62,0,50);g.addColorStop(0,'#7aa8e8');g.addColorStop(1,'#f4f0e8');x.fillStyle=g;x.fillRect(-62,-62,124,112);
+ for(let i=0;i<8;i++){x.fillStyle='#e8e0d0';x.fillRect(-62+i*16,10,12,40)}
+ x.fillStyle='#101018';x.fillRect(-26,-30,52,64);x.fillStyle='#f8c830';x.fillRect(-26,-14,52,6);
+ for(let i=0;i<9;i++){x.fillStyle=i%3?'#fff':'#6a5a4a';x.fillRect(-60+i*14,38+(i%2)*4,6,10)}
+ txt(x,'Foto: Ka\'bah, hari ke-2',-58,72,'#101018',10);x.restore();
+ // 4 stamp
+ x=c4.getContext('2d');floor(x,'#fff4d8','#f2e2b8');
+ x.fillStyle='#fff';x.fillRect(30,20,196,150);x.strokeStyle='#000';x.strokeRect(30.5,20.5,195,149);
+ txt(x,'CATATAN #4  HAJAR ASWAD',40,38,'#101018',11);
+ x.fillStyle='#7aa8e8';x.fillRect(40,46,80,60);x.fillStyle='#101018';x.fillRect(62,58,36,48);x.fillStyle='#c8ccd4';x.fillRect(86,92,10,10);
+ txt(x,'Lampu: HIJAU ✓',128,62,'#101018',10);txt(x,'★★★ +1',128,80,'#b88a10',12);
+ x.save();x.translate(150,130);x.rotate(-.18);x.strokeStyle='#d8282f';x.lineWidth=3;x.strokeRect(-56,-16,112,32);txt(x,'BUKTI ASLI ✓',-48,6,'#d8282f',14);x.restore();
+});
+</script></body></html>
