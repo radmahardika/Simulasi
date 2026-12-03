@@ -6,9 +6,9 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 
 ![Thawaf](docs/referensi-visual/thawaf-third-1280x720.png)
 
-## Game anak: Berburu Harta Karun Masjidil Haram
+## Game anak: Detektif Cilik Masjidil Haram
 
-`jelajah/index.html` adalah game berburu harta karun untuk anak 6–7 tahun setelah thawaf. Peta bergambar Masjidil Haram dibagi 3 bab (Lantai Thawaf, Gedung Masjid, Halaman Luar) berisi 18 harta: Ka'bah, Hajar Aswad, Talang Emas (Mizab), Hijir Ismail, Maqam Ibrahim, Zamzam, serambi tua berkubah, menara bulan sabit, Pintu Umrah, Pintu Raja Abdullah, Pintu Raja Fahd, Bab As-Salam, Pintu Raja Abdul Aziz, menara jam, merpati Haram, dan nomor pintu. Mimi si merpati memberi teka-teki bertingkat (makin sedikit petunjuk, makin banyak bintang), ada tombol *Dengarkan*, peti harta, dan Kartu Aman.
+`jelajah/index.html` adalah RPG piksel dua layar untuk anak 6–7 tahun setelah thawaf. Layar atas: dunia piksel (Lantai Thawaf, Gedung Masjid, Halaman Luar) yang dijelajahi dengan mengetuk layar; layar bawah: jendela dialog dan menu (Selidiki, Tanya Mimi, Catatan, Peta, Kartu Aman, Suara). Ada 18 misteri tempat asli: dengarkan saksi, cari tempatnya di dunia nyata, jawab pertanyaan detektif, lalu naik level. Mockup konsep ada di `docs/konsep-rpg/`.
 
 ## Cara main
 
