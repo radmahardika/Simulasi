@@ -6,9 +6,9 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 
 ![Thawaf](docs/referensi-visual/thawaf-third-1280x720.png)
 
-## Game anak: Penjelajah Cilik Masjidil Haram
+## Game anak: Berburu Harta Karun Masjidil Haram
 
-`jelajah/index.html` adalah game berburu stiker untuk anak 6–7 tahun: peta sederhana Masjidil Haram dengan 12 misi (Ka'bah, Hajar Aswad, Maqam Ibrahim, Zamzam, Shafa–Marwah, dll.), teka-teki bergambar, tombol *Dengarkan*, album stiker, dan Kartu Aman bila terpisah dari orang tua.
+`jelajah/index.html` adalah game berburu harta karun untuk anak 6–7 tahun setelah thawaf. Peta bergambar Masjidil Haram dibagi 3 bab (Lantai Thawaf, Gedung Masjid, Halaman Luar) berisi 18 harta: Ka'bah, Hajar Aswad, Talang Emas (Mizab), Hijir Ismail, Maqam Ibrahim, Zamzam, serambi tua berkubah, menara bulan sabit, Pintu Umrah, Pintu Raja Abdullah, Pintu Raja Fahd, Bab As-Salam, Pintu Raja Abdul Aziz, menara jam, merpati Haram, dan nomor pintu. Mimi si merpati memberi teka-teki bertingkat (makin sedikit petunjuk, makin banyak bintang), ada tombol *Dengarkan*, peti harta, dan Kartu Aman.
 
 ## Cara main
 
