@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+body{margin:0;background:#1a1830;color:#fff;font:15px/1.35 "DotGothic16",monospace;padding:26px}
+h1{margin:0;font-size:30px;font-weight:400}.sub{color:#b9b4d8;margin:4px 0 20px}
+.row{display:flex;gap:26px}
+.ph{width:372px;background:#0b0a14;border:6px solid #3a3658;border-radius:30px;padding:16px 13px 20px}
+canvas{display:block;width:346px;height:259px;image-rendering:pixelated;border:3px solid #000;border-radius:4px}
+.hinge{height:12px}
+.bot{position:relative;width:346px;height:259px;background:#2a5a3a;border:3px solid #000;border-radius:4px;overflow:hidden;
+background-image:linear-gradient(45deg,#1f4a2e 25%,transparent 25%,transparent 75%,#1f4a2e 75%),linear-gradient(45deg,#1f4a2e 25%,transparent 25%,transparent 75%,#1f4a2e 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.win{position:absolute;background:#141a3c;border:3px solid #f3e6c0;outline:3px solid #141a3c;border-radius:6px;padding:6px 9px;box-shadow:inset 0 0 0 2px #5a4a2a}
+.win b{color:#ffd65a;font-weight:400}
+.cmd div{padding:1px 0 1px 16px;position:relative}.cmd .on::before{content:"▶";position:absolute;left:0;color:#ffd65a;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.hp{display:flex;justify-content:space-between}.bar{height:8px;background:#000;border:1px solid #f3e6c0;margin-top:2px}.bar i{display:block;height:100%;background:#5ad06a}
+.cap{margin-top:10px;font-size:15px}.cap small{display:block;color:#b9b4d8;font-size:13px}
+</style></head><body>
+<h1>Konsep: Detektif Cilik — RPG Piksel Dua Layar</h1>
+<div class="sub">Di HP (tegak): layar atas = dunia piksel yang dijelajahi, layar bawah = jendela dialog & menu perintah. Ketuk peta untuk berjalan.</div>
+<div class="row">
+
+<div><div class="ph"><canvas id="c1" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win" style="left:8px;top:8px;width:146px"><div class="hp"><span>DETEKTIF</span><span>Lv 3</span></div><div style="font-size:12px">BUKTI 4/18 · ★ 10</div><div class="bar"><i style="width:55%"></i></div></div>
+ <div class="win cmd" style="left:170px;top:8px;right:8px"><div class="on">SELIDIKI</div><div>TANYA MIMI</div><div>CATATAN</div><div>KARTU AMAN</div></div>
+ <div class="win" style="left:8px;right:8px;bottom:8px;height:110px"><b>MIMI:</b> Kruu! Ada yang berkilau di pojok Ka'bah, dekat lampu hijau. Ayo selidiki, Detektif! ▼</div>
+</div></div><div class="cap">1. Menjelajah<small>Pahlawan kecil bertopi detektif berjalan di lantai thawaf, Mimi si merpati mengikuti. Tanda "!" = ada bukti.</small></div></div>
+
+<div><div class="ph"><canvas id="c2" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win" style="left:8px;right:8px;top:8px;height:118px"><b>SAKSI 1:</b> "Aku batu hitam di pojok Ka'bah, berbingkai perak. Thawaf dimulai dariku!"<div style="margin-top:6px;color:#b9b4d8;font-size:13px">Siapakah aku? Cari di dunia nyata!</div></div>
+ <div class="win cmd" style="left:8px;right:8px;bottom:8px"><div class="on">AKU MENEMUKANNYA!</div><div>SAKSI LAIN (sisa 2)</div><div>DENGARKAN 🔊</div><div>KEMBALI</div></div>
+</div></div><div class="cap">2. Misteri muncul!<small>Seperti "pertemuan" di game RPG, tapi lawannya teka-teki. Gambar bukti masih bayangan "?".</small></div></div>
+
+<div><div class="ph"><canvas id="c3" width="256" height="192"></canvas><div class="hinge"></div>
+<div class="bot">
+ <div class="win" style="left:8px;right:8px;top:8px;height:122px">Bukti <b>HAJAR ASWAD</b> masuk ke catatan!<br>Detektif naik ke <b>Lv 4</b>! ★★★<div style="margin-top:6px;font-size:13px;color:#d8e8ff">Tahukah kamu? Dulu Nabi Muhammad meletakkan batu ini di atas kain, lalu semua kepala suku mengangkatnya bersama.</div></div>
+ <div class="win" style="left:8px;right:8px;bottom:8px;font-size:13px"><b>CATATAN</b> ◆Ka'bah ◆Rukun Yamani ◆Zamzam ◆Hajar Aswad ◇??? ◇??? ◇???</div>
+</div></div><div class="cap">3. Terpecahkan & naik level<small>Musik kemenangan pendek, kilau permata, fakta seru dibacakan, level detektif naik.</small></div></div>
+
+</div>
+<script>
+const P={k:'#101018',w:'#ffffff',g:'#a8a8b8',d:'#686878',s:'#f2c08a',b:'#8a5a2a',B:'#3a6ad8',y:'#f8c830',Y:'#b88a10',r:'#e83a3a',G:'#3ac060',p:'#f08aa0',n:'#c8a070',m:'#e8d8b0',o:'#f08a30'};
+const SPR={
+hero:["....kkkkkkk.....","...kbbbbbbbk....","..kbbbnbbbbbk...","..kkkkkkkkkkk...","...kssssssk.....","...kskssksk.....","...kssssssk.....","....kssppk......","...kBBBBBBk.....","..ksBBBBBBsk.y..","..ksBBBBBBskkyk.","...kBBBBBBk.kk..","...kkkkkkkk.....","...kBBk.kBBk....","...kddk.kddk....","...kkkk.kkkk...."],
+mimi:["......kkk...",".....kgggk..",".....kgkgoo.","..kkkkGGgk..",".kggggppgk..","kggggggggk..",".kgggggggk..","..kkkkkkk...","....o..o...."],
+pil:["...kkkk...","..kssssk..","..ksksk...","..kssssk..",".kwwwwssk.","kwwwwwwssk","kwwwwwwwwk","kwwwwwwwwk",".kwwwwwwk.",".kwwwwwwk.","..ks..sk..","..kk..kk.."],
+gem:["...kkkkk...","..kryyyrk..",".krrwrrrrk.","krrrrrrrrrk",".krrrrrrrk.","..krrrrrk..","...krrrk...","....krk....",".....k....."],
+spark:["...w...","...w...","..www..","wwwywww","..www..","...w...","...w..."]
+};
+function spr(x,c,ox,oy,sc=1,sil){for(let j=0;j<c.length;j++)for(let i=0;i<c[j].length;i++){const ch=c[j][i];if(ch==='.')continue;x.fillStyle=sil?'#000':P[ch];x.fillRect(ox+i*sc,oy+j*sc,sc,sc)}}
+function floor(x,c1='#f4f4f8',c2='#e2e2ec'){for(let j=0;j<12;j++)for(let i=0;i<16;i++){x.fillStyle=(i+j)%2?c1:c2;x.fillRect(i*16,j*16,16,16);x.fillStyle='#cfcfdc';x.fillRect(i*16,j*16,16,1);x.fillRect(i*16,j*16,1,16)}}
+function arches(x,y){x.fillStyle='#d8c090';x.fillRect(0,y,256,30);for(let i=0;i<9;i++){x.fillStyle='#6a4a2a';x.fillRect(8+i*30,y+12,16,18);x.beginPath();x.arc(16+i*30,y+12,8,Math.PI,0);x.fill();x.fillStyle='#e8d8b0';x.beginPath();x.arc(16+i*30,y,9,Math.PI,0);x.fill();x.fillStyle='#000';x.fillRect(7+i*30,y,18,1);x.fillStyle='#f8c830';x.fillRect(15+i*30,y-12,2,4)}x.fillStyle='#000';x.fillRect(0,y+29,256,1)}
+function kabah(x,cx,cy){x.fillStyle='#000';x.fillRect(cx-25,cy-31,50,58);x.fillStyle='#202028';x.fillRect(cx-23,cy-29,46,26);x.fillStyle='#141418';x.fillRect(cx-23,cy-3,46,28);x.fillStyle='#f8c830';x.fillRect(cx-23,cy-1,46,5);x.fillStyle='#b88a10';for(let i=0;i<46;i+=4)x.fillRect(cx-23+i,cy+1,2,1);x.fillStyle='#f8c830';x.fillRect(cx+6,cy+8,9,15);x.fillStyle='#b88a10';x.fillRect(cx+10,cy+8,1,15)}
+function bang(x,X,Y){x.fillStyle='#fff';x.fillRect(X,Y,9,12);x.fillStyle='#000';x.strokeRect(X+.5,Y+.5,9,12);x.fillStyle='#e83a3a';x.fillRect(X+3,Y+2,3,5);x.fillRect(X+3,Y+8,3,2)}
+function txt(x,t,X,Y,c='#fff',s=10){x.font=s+'px DotGothic16';x.fillStyle='#000';x.fillText(t,X+1,Y+1);x.fillStyle=c;x.fillText(t,X,Y)}
+document.fonts.ready.then(()=>{
+ // 1 explore
+ let x=c1.getContext('2d');floor(x);arches(x,0);
+ x.fillStyle='#3ac060';x.fillRect(150,112,106,4);
+ x.save();x.translate(-64,-48);x.scale(1.5,1.5);kabah(x,96,104);x.restore();
+ x.strokeStyle='#bdbdc8';x.lineWidth=5;x.beginPath();x.arc(80,66,20,Math.PI*.9,Math.PI*1.6);x.stroke();
+ x.fillStyle='#f8c830';x.fillRect(150,50,10,10);x.fillStyle='#000';x.strokeRect(149.5,49.5,11,11);
+ [[20,44],[6,112],[80,150],[140,150],[210,142],[214,40],[176,60]].forEach(([a,b])=>spr(x,SPR.pil,a,b,2));
+ x.fillStyle='#8ac8f0';x.fillRect(230,150,8,11);x.fillStyle='#000';x.strokeRect(229.5,149.5,9,12);
+ spr(x,SPR.hero,170,118,2);spr(x,SPR.mimi,206,134,2);bang(x,150,94);
+ x.globalAlpha=.85;x.fillStyle='#141a3c';x.fillRect(4,170,120,18);x.globalAlpha=1;txt(x,'LANTAI THAWAF',10,183,'#ffd65a');
+ // 2 encounter
+ x=c2.getContext('2d');let g=x.createLinearGradient(0,0,0,192);g.addColorStop(0,'#6a9ae8');g.addColorStop(.5,'#c8e0ff');x.fillStyle=g;x.fillRect(0,0,256,192);
+ arches(x,64);floor(x);x.fillStyle=g;x.fillRect(0,0,256,94);arches(x,64);
+ x.fillStyle='#000';x.globalAlpha=.25;x.beginPath();x.ellipse(128,150,46,8,0,0,7);x.fill();x.globalAlpha=1;
+ x.fillStyle='#000';x.fillRect(98,92,60,58);x.beginPath();x.ellipse(128,124,18,22,0,0,7);x.fillStyle='#202028';x.fill();
+ txt(x,'?',121,130,'#ffd65a',22);
+ for(let i=0;i<3;i++)spr(x,SPR.spark,70+i*55,100+((i*37)%30),1);
+ x.fillStyle='#141a3c';x.fillRect(28,10,200,26);x.fillStyle='#f3e6c0';x.strokeStyle='#f3e6c0';x.lineWidth=2;x.strokeRect(29,11,198,24);txt(x,'Sebuah MISTERI muncul!',44,28,'#fff',12);
+ // 3 victory
+ x=c3.getContext('2d');floor(x,'#fff4d8','#f2e2b8');arches(x,0);
+ x.fillStyle='#ffe890';x.globalAlpha=.5;x.beginPath();x.arc(128,96,60,0,7);x.fill();x.globalAlpha=1;
+ spr(x,SPR.hero,112,104,2);spr(x,SPR.gem,117,70,2);spr(x,SPR.mimi,160,130,2);
+ [[80,70],[170,62],[96,130],[186,104],[60,110]].forEach(([a,b])=>spr(x,SPR.spark,a,b));
+ x.fillStyle='#141a3c';x.fillRect(48,150,160,28);x.strokeStyle='#f3e6c0';x.lineWidth=2;x.strokeRect(49,151,158,26);txt(x,'TERPECAHKAN!',82,169,'#ffd65a',13);
+});
+</script></body></html>
