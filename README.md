@@ -6,6 +6,10 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 
 ![Thawaf](docs/referensi-visual/thawaf-third-1280x720.png)
 
+## Game anak: Penjelajah Cilik Masjidil Haram
+
+`jelajah/index.html` adalah game berburu stiker untuk anak 6–7 tahun: peta sederhana Masjidil Haram dengan 12 misi (Ka'bah, Hajar Aswad, Maqam Ibrahim, Zamzam, Shafa–Marwah, dll.), teka-teki bergambar, tombol *Dengarkan*, album stiker, dan Kartu Aman bila terpisah dari orang tua.
+
 ## Cara main
 
 - **HP:** joystick kiri untuk berjalan, geser layar untuk memutar kamera, tombol emas di kanan untuk beraksi.

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penjelajah Cilik Masjidil Haram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+/* VOICE: hangat, ceria, pendek-pendek; dibacakan untuk anak 6–7 tahun bersama ayah/ibu.
+   IDEA: buku stiker petualangan + peta harta karun Masjidil Haram (dilihat dari atas).
+   PICTURE: peta skematis: Ka'bah hitam bersabuk emas di tengah mataf putih, Mas'a di timur, menara jam di selatan.
+   COLOUR and TYPE: marmer putih, kiswah hitam, emas kiswah sebagai aksen, hijau lampu Hajar Aswad/Mas'a; Baloo 2.
+   LAYOUT: judul kecil + bintang, peta besar, daftar misi tombol besar; kartu misi muncul dari bawah. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0e1418);--ink:light-dark(#1d1a16,#f3efe6);--soft:light-dark(#6b6357,#b9b2a4);
+--card:light-dark(#ffffff,#18212a);--line:light-dark(#e6dfd0,#2b3743);
+--gold:#c8961e;--goldd:light-dark(#9a700f,#e7b840);--green:#1f9d55;--kiswah:#121212;
+--city:light-dark(#e3d6bb,#1a232c);--mosque:light-dark(#efe9dc,#26313c);--riwaq:light-dark(#e2d8c4,#33404d);
+--mataf:light-dark(#fffefb,#e9e4d6);--masa:light-dark(#f7f3ea,#3a4652);--wall:light-dark(#c9bb9c,#4c5a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:12px max(3vw,12px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:6px 0 10px}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;flex:1 1 260px}
+.stars{display:flex;align-items:center;gap:8px;background:var(--kiswah);color:#f6d77a;border-radius:999px;padding:6px 16px 6px 10px;font-weight:800;font-size:20px;white-space:nowrap}
+.stars svg{width:26px;height:26px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+nav button{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1a16}
+.hint{color:var(--soft);font-size:15px;margin:4px 2px 10px}
+.mapbox{overflow-x:auto;border-radius:22px;border:2px solid var(--line);background:var(--city)}
+#map{display:block;width:100%;min-width:620px;height:auto}
+.mk{cursor:pointer}.mk circle.b{fill:var(--card);stroke:var(--kiswah);stroke-width:4}
+.mk text{font:800 28px "Baloo 2",sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+:root[data-theme=dark] .mk circle.b{stroke:#f3efe6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mk circle.b{stroke:#f3efe6}}
+.mk.done circle.b{fill:var(--gold);stroke:var(--kiswah)}.mk.done text{fill:#1d1a16}
+.mk:not(.done) circle.p{fill:none;stroke:var(--gold);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.lbl{font:700 22px "Baloo 2",sans-serif;fill:var(--soft);text-anchor:middle}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.mi{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:start;font-weight:700}
+.mi .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--ink);font-weight:800}
+.mi.done .n{background:var(--gold);border-color:var(--gold);color:#1d1a16}
+.mi small{display:block;font-weight:500;color:var(--soft);font-size:14px;line-height:1.2}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:12px}
+.st{border-radius:20px;border:2px dashed var(--line);background:var(--card);padding:12px;text-align:center;font-weight:700;min-height:180px}
+.st svg{width:100%;height:110px}.st.lock svg{filter:grayscale(1);opacity:.18}
+.st.got{border:3px solid var(--gold);box-shadow:0 6px 0 var(--goldd)}
+.sheetbg{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheetbg.on{display:flex}
+.sheet{background:var(--card);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 20px 28px;position:relative}
+.sheet h2{font-size:clamp(26px,6vw,34px);line-height:1.05;margin:4px 0 6px;font-weight:800}
+.art{background:var(--bg);border-radius:18px;height:170px;display:grid;place-items:center}.art svg{height:150px;width:100%}
+.sec{margin:12px 0}.sec b{color:var(--goldd)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.big{min-height:56px;padding:0 22px;border-radius:16px;border:0;font-weight:800;font-size:19px}
+.go{background:var(--green);color:#fff}.say{background:var(--kiswah);color:#f6d77a}.ghost{background:transparent;border:2px solid var(--line)}
+.x{position:absolute;top:10px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);font-size:26px;font-weight:800}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts button{min-height:58px;border-radius:16px;border:3px solid var(--line);background:var(--bg);font-weight:700;font-size:19px;text-align:start;padding:6px 16px}
+.opts button.no{border-color:#d9534f;animation:shake .3s}.opts button.yes{border-color:var(--green);background:var(--green);color:#fff}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:28px;font-weight:700;margin-top:8px}
+.safe{display:grid;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.safe label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.safe input{font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:10px 12px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:10;pointer-events:none;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.mk circle.p,.cf,.opts button.no{animation:none}.cf{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Penjelajah Cilik Masjidil Haram</h1>
+  <div class="stars" aria-live="polite"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><span id="score">0 / 12</span></div>
+</header>
+<nav>
+  <button id="tPeta" aria-pressed="true">Peta</button>
+  <button id="tAlbum" aria-pressed="false">Album stiker</button>
+  <button id="tAman" aria-pressed="false">Kartu aman</button>
+</nav>
+
+<section id="vPeta">
+  <p class="hint">Ketuk angka di peta. Cari tempatnya bersama ayah atau ibu, lalu jawab teka-tekinya untuk dapat stiker!</p>
+  <div class="mapbox"><svg id="map" viewBox="60 20 880 1060" role="img" aria-label="Peta sederhana Masjidil Haram"></svg></div>
+  <p class="note">Peta sederhana, bukan ukuran asli. Utara di atas. Letak pintu kira-kira saja; selalu ikuti papan petunjuk dan petugas.</p>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="vAlbum" hidden>
+  <p class="hint">Stiker yang sudah kamu kumpulkan. Yang abu-abu masih menunggu ditemukan!</p>
+  <div class="album" id="album"></div>
+  <div class="row"><button class="big ghost" id="reset">Mulai ulang petualangan</button></div>
+</section>
+
+<section id="vAman" hidden>
+  <p class="hint">Isi bersama ayah/ibu. Tersimpan hanya di HP ini.</p>
+  <div class="safe">
+    <label>Nama anak<input id="fNama" autocomplete="off"></label>
+    <label>Nama ayah / ibu<input id="fOrtu" autocomplete="off"></label>
+    <label>Nomor HP ayah / ibu<input id="fHp" inputmode="tel" autocomplete="off"></label>
+    <label>Nama hotel<input id="fHotel" autocomplete="off"></label>
+    <label>Pintu masuk kita (nama &amp; nomor)<input id="fPintu" autocomplete="off"></label>
+    <label>Titik kumpul kalau terpisah<input id="fKumpul" autocomplete="off"></label>
+  </div>
+  <h2 style="font-size:28px;margin:22px 0 0">Kalau terpisah dari ayah/ibu</h2>
+  <ol class="steps">
+    <li>Berhenti. Jangan lari ke mana-mana. Tetap di tempat.</li>
+    <li>Cari petugas masjid berseragam atau bapak/ibu penjaga, bilang "Aku terpisah".</li>
+    <li>Tunjukkan kartu ini atau gelang nama. Sebut nama ayah/ibu dan nomor HP.</li>
+    <li>Ayah/ibu akan datang ke tempatmu atau ke titik kumpul.</li>
+  </ol>
+  <div class="row"><button class="big say" id="sayAman">Dengarkan</button></div>
+</section>
+</div>
+
+<div class="sheetbg" id="bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT">
+  <button class="x" id="close" aria-label="Tutup">×</button>
+  <div id="sBody"></div>
+</div></div>
+
+<script>
+{
+const M=[
+ {id:'kabah',t:"Ka'bah",fx:432,fy:520,x:335,y:520,cari:"Bangunan kotak besar berkain hitam dengan sabuk tulisan emas, tepat di tengah.",fakta:"Ka'bah adalah kiblat. Semua orang Islam di seluruh dunia sholat menghadap ke sini! Dulu Nabi Ibrahim dan Nabi Ismail membangunnya bersama.",tugas:"Hitung ada berapa sudut Ka'bah.",q:"Ka'bah ditutupi kain warna apa?",a:["Hitam","Merah","Biru"]},
+ {id:'hajar',t:"Hajar Aswad",fx:525,fy:520,x:605,y:585,cari:"Batu hitam berbingkai perak di salah satu sudut Ka'bah. Ada lampu hijau di dinding seberangnya.",fakta:"Thawaf dimulai dan diakhiri di garis Hajar Aswad. Dulu Nabi Muhammad mengajak semua kepala suku mengangkat batu ini bersama di atas kain, supaya tidak ada yang bertengkar.",tugas:"Cari lampu hijau penanda Hajar Aswad.",q:"Thawaf dimulai dari mana?",a:["Hajar Aswad","Pintu Raja Fahd","Bukit Marwah"]},
+ {id:'pintu',t:"Pintu Ka'bah",fx:507,fy:502,x:612,y:455,cari:"Pintu berwarna emas yang letaknya tinggi, di atas kepala orang dewasa.",fakta:"Di antara pintu Ka'bah dan Hajar Aswad ada Multazam, tempat berdoa yang mustajab. Kalau ramai, berdoa dari jauh juga boleh.",tugas:"Tunjuk pintu emas, lalu doakan ayah, ibu, dan keluarga.",q:"Pintu Ka'bah berwarna apa?",a:["Emas","Hijau","Putih"]},
+ {id:'maqam',t:"Maqam Ibrahim",fx:552,fy:478,x:548,y:390,cari:"Kubah kecil dari kaca dan emas di depan pintu Ka'bah.",fakta:"Di dalamnya ada batu dengan jejak kaki Nabi Ibrahim. Beliau berdiri di batu itu saat membangun Ka'bah yang tinggi. Setelah thawaf kita sholat dua rakaat di belakangnya.",tugas:"Bayangkan: kakimu sebesar apa dibanding jejak kaki Nabi Ibrahim?",q:"Di Maqam Ibrahim ada jejak apa?",a:["Jejak kaki","Jejak tangan","Jejak unta"]},
+ {id:'hijir',t:"Hijir Ismail",fx:428,fy:478,x:378,y:405,cari:"Tembok putih rendah berbentuk setengah lingkaran di samping Ka'bah.",fakta:"Hijir Ismail masih bagian dari Ka'bah! Karena itu, saat thawaf kita berjalan di luar tembok ini, bukan di dalamnya.",tugas:"Cari tembok yang melengkung seperti pelangi.",q:"Bentuk tembok Hijir Ismail seperti apa?",a:["Setengah lingkaran","Segitiga","Kotak"]},
+ {id:'yamani',t:"Rukun Yamani",fx:470,fy:575,x:470,y:665,cari:"Sudut Ka'bah tepat sebelum Hajar Aswad saat kita thawaf.",fakta:"Namanya Yamani karena sudut ini menghadap ke negeri Yaman. Dari sini sampai Hajar Aswad kita membaca doa Rabbana atina fid-dunya hasanah.",tugas:"Baca doa Rabbana atina bersama ayah atau ibu.",q:"Doa apa yang dibaca setelah Rukun Yamani?",a:["Rabbana atina","Doa makan","Doa tidur"]},
+ {id:'zamzam',t:"Air Zamzam",fx:372,fy:628,x:325,y:668,cari:"Galon-galon air di pinggir lantai thawaf dan di banyak tempat di masjid.",fakta:"Dulu Nabi Ismail kecil kehausan. Allah memancarkan air Zamzam untuknya dan ibunya, Siti Hajar. Sampai sekarang airnya tidak pernah habis!",tugas:"Minum air Zamzam, baca bismillah, lalu berdoa.",q:"Air Zamzam muncul untuk menolong siapa?",a:["Nabi Ismail kecil","Nabi Nuh","Raja Fahd"]},
+ {id:'lampu',t:"Lampu hijau Mas'a",fx:745,fy:520,x:745,y:520,cari:"Lampu hijau di langit-langit tempat sa'i, di tengah jalan antara Shafa dan Marwah.",fakta:"Di sini dulu Siti Hajar berlari di lembah mencari air. Sekarang para ayah berlari kecil di antara lampu hijau untuk mengingat beliau.",tugas:"Lihat ayah berlari kecil di antara lampu hijau!",q:"Di antara lampu hijau, ayah berbuat apa?",a:["Lari kecil","Tidur","Duduk"]},
+ {id:'shafa',t:"Bukit Shafa",fx:745,fy:770,x:745,y:770,cari:"Batu bukit asli berwarna cokelat, dijaga pagar kaca, di ujung tempat sa'i.",fakta:"Sa'i dimulai dari Bukit Shafa. Siti Hajar naik ke bukit ini untuk melihat apakah ada air atau orang yang bisa menolong.",tugas:"Cari batu bukit yang asli. Warnanya apa?",q:"Sa'i dimulai dari bukit apa?",a:["Shafa","Marwah","Uhud"]},
+ {id:'marwah',t:"Bukit Marwah",fx:745,fy:270,x:745,y:270,cari:"Bukit di ujung lain tempat sa'i, berhadapan dengan Shafa.",fakta:"Siti Hajar bolak-balik antara Shafa dan Marwah tujuh kali. Sa'i kita juga tujuh kali dan selesai di Marwah.",tugas:"Hitung sampai tujuh dengan jarimu.",q:"Berapa kali Siti Hajar bolak-balik?",a:["7 kali","3 kali","10 kali"]},
+ {id:'jam',t:"Menara Jam",fx:430,fy:1030,x:530,y:1030,cari:"Gedung sangat tinggi dengan jam raksasa, di seberang Pintu Raja Abdul Aziz. Kelihatan dari halaman masjid.",fakta:"Jamnya termasuk yang terbesar di dunia dan menyala di malam hari. Di puncaknya ada bulan sabit emas. Kalau melihat menara ini, berarti kamu sedang melihat ke arah selatan.",tugas:"Baca jam di menara: sekarang jam berapa?",q:"Apa yang ada di puncak menara jam?",a:["Bulan sabit","Bintang","Bendera"]},
+ {id:'nomor',t:"Nomor pintu",fx:112,fy:560,x:150,y:560,cari:"Papan nama di atas setiap pintu masjid. Ada nama dan nomornya.",fakta:"Masjidil Haram punya banyak sekali pintu, dan setiap pintu punya nomor. Pintu besar misalnya Pintu Raja Abdul Aziz, Pintu Raja Fahd, dan Pintu Umrah.",tugas:"Baca nomor pintu tempat kita masuk, lalu tulis di Kartu Aman.",q:"Kalau terpisah dari ayah/ibu, apa yang dilakukan?",a:["Diam dan cari petugas","Lari mencari sendiri","Ikut orang asing"]}
+];
+const $=s=>document.querySelector(s);
+const S=(()=>{try{return JSON.parse(localStorage.getItem('jelajahHaram'))||{}}catch(e){return {}}})();
+S.got=S.got||[];S.f=S.f||{};
+const save=()=>{try{localStorage.setItem('jelajahHaram',JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ART={
+ kabah:`<path d="M60 60 L120 40 L180 60 L180 140 L120 160 L60 140Z" fill="#121212"/><path d="M60 60 L120 80 L180 60" fill="none" stroke="#2a2a2a" stroke-width="3"/><path d="M120 80 V160" stroke="#2a2a2a" stroke-width="3"/><path d="M60 80 L120 100 L180 80" fill="none" stroke="#c8961e" stroke-width="7"/>`,
+ hajar:`<path d="M80 50 L160 50 L160 150 L80 150Z" fill="#121212"/><ellipse cx="120" cy="100" rx="34" ry="40" fill="#cfd3d6"/><ellipse cx="120" cy="100" rx="24" ry="29" fill="#2b2523"/><circle cx="112" cy="92" r="5" fill="#4a403c"/><circle cx="200" cy="40" r="12" fill="#1f9d55"/>`,
+ pintu:`<rect x="40" y="20" width="160" height="150" fill="#121212"/><rect x="88" y="40" width="64" height="100" rx="4" fill="#c8961e"/><path d="M120 40 V140" stroke="#9a700f" stroke-width="3"/><circle cx="112" cy="92" r="4" fill="#9a700f"/><circle cx="128" cy="92" r="4" fill="#9a700f"/>`,
+ maqam:`<rect x="88" y="120" width="64" height="30" fill="#9a700f"/><path d="M88 120 V80 Q120 30 152 80 V120Z" fill="#c8961e" opacity=".35" stroke="#c8961e" stroke-width="5"/><ellipse cx="108" cy="108" rx="8" ry="14" fill="#5a4a3a"/><ellipse cx="132" cy="108" rx="8" ry="14" fill="#5a4a3a"/><circle cx="120" cy="34" r="6" fill="#c8961e"/>`,
+ hijir:`<rect x="60" y="30" width="120" height="50" fill="#121212"/><path d="M60 80 Q120 180 180 80" fill="none" stroke="#e8e2d2" stroke-width="16"/><path d="M60 80 Q120 180 180 80" fill="none" stroke="#bdb5a3" stroke-width="3"/>`,
+ yamani:`<path d="M70 40 L120 60 L120 160 L70 140Z" fill="#121212"/><path d="M120 60 L170 40 L170 140 L120 160Z" fill="#1d1d1d"/><path d="M70 62 L120 82 L170 62" fill="none" stroke="#c8961e" stroke-width="6"/><circle cx="120" cy="120" r="8" fill="#c8961e"/>`,
+ zamzam:`<rect x="70" y="40" width="64" height="110" rx="12" fill="#cfe6f5"/><rect x="70" y="40" width="64" height="30" rx="10" fill="#9ccbe8"/><rect x="78" y="100" width="48" height="12" fill="#fff" opacity=".7"/><path d="M150 110 h40 l-6 50 h-28z" fill="#fff" stroke="#9aa" stroke-width="3"/><path d="M155 125 h30" stroke="#79b8e0" stroke-width="10"/>`,
+ lampu:`<rect x="20" y="40" width="200" height="16" fill="#cfc6b4"/><rect x="40" y="56" width="50" height="12" rx="6" fill="#1f9d55"/><rect x="150" y="56" width="50" height="12" rx="6" fill="#1f9d55"/><circle cx="120" cy="120" r="14" fill="#6b6357"/><path d="M120 134 l-16 30 M120 134 l18 26 M120 140 l-22 -6 M120 140 l24 -10" stroke="#6b6357" stroke-width="7" stroke-linecap="round"/>`,
+ shafa:`<path d="M30 160 Q70 60 120 70 Q170 60 210 160Z" fill="#9b7b55"/><path d="M60 140 Q90 100 120 110" stroke="#7a5d3e" stroke-width="5" fill="none"/><rect x="30" y="58" width="180" height="104" fill="#bfe3f5" opacity=".25" stroke="#8fb8cc" stroke-width="3"/>`,
+ marwah:`<path d="M40 160 Q80 80 120 90 Q160 80 200 160Z" fill="#a88a63"/><path d="M80 150 Q110 120 140 130" stroke="#7a5d3e" stroke-width="5" fill="none"/><text x="120" y="50" font-size="28" text-anchor="middle" font-weight="800" fill="#c8961e">7×</text>`,
+ jam:`<rect x="96" y="60" width="48" height="110" fill="#bfb6a3"/><rect x="104" y="30" width="32" height="34" fill="#cfc6b4"/><circle cx="120" cy="84" r="18" fill="#fff" stroke="#1f9d55" stroke-width="5"/><path d="M120 84 V72 M120 84 h9" stroke="#121212" stroke-width="3"/><path d="M120 4 V30" stroke="#c8961e" stroke-width="4"/><path d="M114 6 a9 9 0 1 0 12 0 a7 7 0 1 1 -12 0" fill="#c8961e"/>`,
+ nomor:`<rect x="50" y="40" width="140" height="130" rx="10" fill="#efe9dc" stroke="#c9bb9c" stroke-width="4"/><path d="M80 170 V100 Q120 60 160 100 V170" fill="#6b6357"/><rect x="70" y="20" width="100" height="40" rx="8" fill="#1f9d55"/><text x="120" y="50" font-size="26" font-weight="800" text-anchor="middle" fill="#fff">79</text>`
+};
+const art=(id)=>`<svg viewBox="0 0 240 180" aria-hidden="true">${ART[id]}</svg>`;
+
+function drawMap(){
+  let domes='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2;domes+=`<circle cx="${470+Math.cos(a)*222}" cy="${520+Math.sin(a)*222}" r="13" fill="var(--wall)"/>`}
+  let mins=[[245,195],[755,195],[118,232],[880,228],[330,915],[610,915]].map(([x,y])=>`<g><circle cx="${x}" cy="${y}" r="15" fill="var(--wall)"/><circle cx="${x}" cy="${y}" r="6" fill="var(--gold)"/></g>`).join('');
+  const marks=M.map((m,i)=>{const d=S.got.includes(m.id);
+    const leader=(m.x!==m.fx||m.y!==m.fy)?`<path d="M${m.fx} ${m.fy}L${m.x} ${m.y}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5" opacity=".55"/>`:'';
+    return `${leader}<g class="mk${d?' done':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(m.t)}${d?', sudah ditemukan':''}"><circle cx="${m.x}" cy="${m.y}" r="46" fill="transparent"/><circle class="p" cx="${m.x}" cy="${m.y}" r="30"/><circle class="b" cx="${m.x}" cy="${m.y}" r="30"/><text x="${m.x}" y="${m.y+2}">${d?'★':i+1}</text></g>`}).join('');
+  $('#map').innerHTML=`
+  <rect x="60" y="20" width="880" height="1060" fill="var(--city)"/>
+  <path d="M250 40 H750 L762 190 L880 220 V880 L620 925 H330 L110 865 V232 L240 190Z" fill="var(--mosque)" stroke="var(--wall)" stroke-width="6"/>
+  <text class="lbl" x="500" y="120">Perluasan Raja Abdullah</text>
+  <rect x="248" y="298" width="444" height="444" rx="70" fill="var(--riwaq)"/>${domes}
+  <circle cx="470" cy="520" r="178" fill="var(--mataf)"/>
+  <circle cx="470" cy="520" r="120" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 10"/>
+  <path d="M525 520H648" stroke="var(--green)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M466 469A44 44 0 0 0 419 516" fill="none" stroke="#d8d0bf" stroke-width="10" stroke-linecap="round"/>
+  <path d="M470 465L525 520L470 575L415 520Z" fill="var(--kiswah)"/>
+  <path d="M470 482L508 520L470 558L432 520Z" fill="none" stroke="var(--gold)" stroke-width="4"/>
+  <path d="M500 495l10 10" stroke="var(--gold)" stroke-width="9"/>
+  <circle cx="552" cy="478" r="9" fill="var(--gold)"/>
+  <rect x="700" y="238" width="90" height="564" rx="22" fill="var(--masa)" stroke="var(--wall)" stroke-width="4"/>
+  <path d="M704 470H786M704 570H786" stroke="var(--green)" stroke-width="8"/>
+  <ellipse cx="745" cy="770" rx="38" ry="22" fill="#9b7b55"/><ellipse cx="745" cy="270" rx="38" ry="22" fill="#a88a63"/>
+  <text class="lbl" x="840" y="525" transform="rotate(90 840 525)">Mas'a (tempat sa'i)</text>
+  <rect x="440" y="900" width="60" height="30" rx="6" fill="var(--wall)"/><text class="lbl" x="470" y="960">Pintu Raja Abdul Aziz</text>
+  <rect x="92" y="535" width="30" height="50" rx="6" fill="var(--wall)"/><text class="lbl" x="150" y="630">Pintu Raja Fahd</text>
+  <rect x="165" y="200" width="40" height="30" rx="6" fill="var(--wall)" transform="rotate(-30 185 215)"/><text class="lbl" x="235" y="275">Pintu Umrah</text>
+  <rect x="470" y="30" width="60" height="22" rx="6" fill="var(--wall)"/><text class="lbl" x="500" y="78">Pintu Raja Abdullah</text>
+  ${mins}
+  <rect x="395" y="990" width="70" height="80" rx="6" fill="#bfb6a3"/><circle cx="430" cy="1030" r="20" fill="#fff" stroke="var(--green)" stroke-width="5"/>
+  <g transform="translate(110 90)"><circle r="34" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><path d="M0 -24L10 6H-10Z" fill="var(--gold)"/><text y="22" text-anchor="middle" font-weight="800" font-size="18" fill="var(--ink)">U</text></g>
+  ${marks}`;
+}
+function drawList(){
+  $('#list').innerHTML=M.map((m,i)=>{const d=S.got.includes(m.id);return `<button class="mi${d?' done':''}" data-i="${i}"><span class="n">${d?'★':i+1}</span><span>${esc(m.t)}<small>${d?'Stiker didapat!':'Belum ditemukan'}</small></span></button>`}).join('');
+  $('#album').innerHTML=M.map(m=>{const d=S.got.includes(m.id);return `<div class="st ${d?'got':'lock'}">${art(m.id)}<div>${d?esc(m.t):'?'}</div></div>`}).join('');
+  $('#score').textContent=`${S.got.length} / ${M.length}`;
+}
+function render(){drawMap();drawList()}
+
+let cur=null;
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function open(i){
+  cur=M[i];const d=S.got.includes(cur.id);
+  $('#sBody').innerHTML=`<div class="art">${art(cur.id)}</div>
+  <h2 id="sT">${i+1}. ${esc(cur.t)}</h2>
+  <div class="sec"><b>Cari:</b> ${esc(cur.cari)}</div>
+  <div class="sec"><b>Tahukah kamu?</b> ${esc(cur.fakta)}</div>
+  <div class="sec"><b>Tugasmu:</b> ${esc(cur.tugas)}</div>
+  <div class="row"><button class="big say" id="bSay">Dengarkan</button>${d?'<span class="fb" style="align-self:center">★ Stiker sudah didapat</span>':'<button class="big go" id="bFound">Aku menemukannya!</button>'}</div>`;
+  $('#bg').classList.add('on');$('#close').focus();
+  $('#bSay').onclick=()=>speak(`${cur.t}. Cari: ${cur.cari} Tahukah kamu? ${cur.fakta} Tugasmu: ${cur.tugas}`);
+  if(!d)$('#bFound').onclick=quiz;
+}
+function quiz(){
+  const opts=cur.a.map((t,k)=>({t,ok:k===0})).sort(()=>Math.random()-.5);
+  $('#sBody').innerHTML=`<div class="art">${art(cur.id)}</div><h2 id="sT">Teka-teki!</h2>
+  <div class="sec" style="font-size:20px;font-weight:700">${esc(cur.q)}</div>
+  <div class="opts">${opts.map((o,k)=>`<button data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="row"><button class="big say" id="bSay">Dengarkan</button></div>`;
+  $('#bSay').onclick=()=>speak(cur.q+' '+opts.map(o=>o.t).join(', atau ')+'?');
+  $('.opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=opts[b.dataset.k];
+    if(o.ok){b.classList.add('yes');win()}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#fb').textContent='Hampir! Coba lagi ya.';speak('Hampir! Coba lagi ya.')}};
+}
+function win(){
+  if(!S.got.includes(cur.id))S.got.push(cur.id);save();render();confetti();
+  const all=S.got.length===M.length;const nm=S.f.fNama?esc(S.f.fNama):'Penjelajah';
+  setTimeout(()=>{
+    $('#sBody').innerHTML=all?`<div class="art">${art('kabah')}</div><h2 id="sT">MasyaAllah, ${nm}!</h2>
+    <div class="sec" style="font-size:20px">Kamu sudah menemukan semua ${M.length} tempat. Kamu resmi menjadi <b>Penjelajah Cilik Masjidil Haram</b>!</div>
+    <div class="sec">Ceritakan tempat favoritmu kepada ayah dan ibu.</div>
+    <div class="row"><button class="big go" id="bOk">Alhamdulillah!</button></div>`
+    :`<div class="art">${art(cur.id)}</div><h2 id="sT">Benar! Dapat stiker!</h2>
+    <div class="sec" style="font-size:20px">Stiker <b>${esc(cur.t)}</b> masuk ke albummu. Tinggal ${M.length-S.got.length} lagi!</div>
+    <div class="row"><button class="big go" id="bOk">Lanjut menjelajah</button></div>`;
+    speak(all?`MasyaAllah! Kamu sudah menemukan semua tempat. Kamu Penjelajah Cilik Masjidil Haram!`:`Benar! Kamu dapat stiker ${cur.t}.`);
+    $('#bOk').onclick=close;
+  },500);
+}
+function close(){$('#bg').classList.remove('on');stopSpeak()}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#c8961e','#1f9d55','#121212','#f6d77a','#fff'];
+  for(let i=0;i<40;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%5];s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.mk');if(g)open(+g.dataset.i)});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.mk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+g.dataset.i)}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.mi');if(b)open(+b.dataset.i)});
+$('#close').onclick=close;
+$('#bg').addEventListener('click',e=>{if(e.target.id==='bg')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const tabs={tPeta:'vPeta',tAlbum:'vAlbum',tAman:'vAman'};
+for(const t in tabs)$('#'+t).onclick=()=>{for(const u in tabs){$('#'+u).setAttribute('aria-pressed',u===t);$('#'+tabs[u]).hidden=u!==t}};
+for(const k of ['fNama','fOrtu','fHp','fHotel','fPintu','fKumpul']){const el=$('#'+k);el.value=S.f[k]||'';el.oninput=()=>{S.f[k]=el.value;save()}}
+$('#sayAman').onclick=()=>speak('Kalau terpisah dari ayah atau ibu: '+[...document.querySelectorAll('.steps li')].map(l=>l.textContent).join(' '));
+let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk sekali lagi';setTimeout(()=>{armed=false;e.target.textContent='Mulai ulang petualangan'},3000);return}S.got=[];save();render();armed=false;e.target.textContent='Mulai ulang petualangan'};
+render();
+}
+</script>
+</body>
+</html>
