@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pencari Jejak Nabawi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap">
+<style>
+/* VOICE: hangat, bercerita, kalimat pendek; dibacakan ayah/ibu untuk anak 6–7 tahun di Masjid Nabawi.
+   IDEA: paspor stempel + kartu petunjuk: HP hanya alat bantu, pencariannya di dunia nyata.
+   PICTURE: lingkaran stempel; kartu teka-teki besar; siluet tempat yang berubah berwarna saat ketemu.
+   COLOUR and TYPE: putih, hijau Nabawi #1f7a52, emas #f2c14e; Baloo 2.
+   LAYOUT: satu kolom ≤560px: kepala hijau, isi, tombol besar penuh lebar. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a16);--ink:light-dark(#1d2a24,#eef5f1);--soft:light-dark(#5d6f66,#a9bdb3);
+--g:#1f7a52;--gold:#f2c14e;--pale:light-dark(#f1f7f4,#17271f);--cream:light-dark(#fff6de,#2a2516);--line:light-dark(#d7e6de,#2b3d34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100vh}
+.hd{background:var(--g);color:#fff;padding:18px 18px 16px;position:relative}
+.hd.win{background:var(--gold);color:#1d2a24}
+.hd:has(.back){padding-right:96px}
+.hd small{display:block;opacity:.9;font-size:15px;font-weight:600}
+.hd h1,.hd h2{margin:0;font-size:clamp(26px,7vw,32px);line-height:1.08;font-weight:800;text-wrap:balance}
+.back{position:absolute;top:12px;right:12px;min-width:48px;height:48px;border-radius:14px;border:2px solid #fff8;background:#fff2;color:inherit;font-weight:800;padding:0 12px}
+.hd.win .back{border-color:#1d2a2440;background:#fff6}
+.pad{padding:16px 18px 32px}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border:0;border-radius:18px;font-weight:800;font-size:20px;padding:10px 16px;margin-top:12px}
+.go{background:var(--g);color:#fff}.gold{background:var(--gold);color:#1d2a24}.line{background:transparent;border:3px solid var(--g);color:var(--g)}
+:root[data-theme=dark] .line{color:#7fd1a7;border-color:#7fd1a7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .line{color:#7fd1a7;border-color:#7fd1a7}}
+.big:active{transform:translateY(2px)}
+.name{display:flex;gap:8px;align-items:center;margin-top:10px}
+.name input{flex:1;font:inherit;font-size:17px;min-height:46px;border-radius:12px;border:2px solid #fff6;background:#fff2;color:#fff;padding:0 12px}
+.name input::placeholder{color:#ffffffb0}
+.zone{margin:18px 0 6px;font-weight:800;font-size:19px;display:flex;justify-content:space-between;align-items:baseline}
+.zone span{font-size:14px;color:var(--soft);font-weight:600}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);background:transparent;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.1;color:var(--soft);padding:8px;font-weight:700;position:relative}
+.st.ok{border:4px solid var(--g);background:var(--pale);color:var(--g);font-weight:800;transform:rotate(-7deg)}
+:root[data-theme=dark] .st.ok{color:#7fd1a7}
+.st.ok svg{width:58%;height:auto}
+.st .stars{position:absolute;bottom:6%;left:0;right:0;font-size:12px;color:#b8860b;letter-spacing:1px}
+.st b{font-size:22px}
+.clue{background:var(--pale);border-radius:18px;padding:14px 16px;font-size:clamp(19px,5.4vw,22px);line-height:1.38;font-weight:600;margin-top:12px}
+.clue.old{font-size:17px;opacity:.85}
+.clue small{display:block;color:var(--g);font-size:14px;font-weight:800;margin-bottom:2px;letter-spacing:.3px}
+:root[data-theme=dark] .clue small{color:#7fd1a7}
+.clue svg{display:block;width:100%;height:140px}
+.sil svg *{fill:#24332c!important;stroke:none!important}
+:root[data-theme=dark] .sil svg *{fill:#cfe3d9!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sil svg *{fill:#cfe3d9!important}}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:30px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--gold)}
+.tip{display:flex;gap:12px;align-items:center;background:var(--cream);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:16px;line-height:1.35}
+.tip svg{flex:none;width:34px;height:34px}
+.art{display:grid;place-items:center;margin:4px 0}.art svg{width:min(260px,80%);height:auto}
+.fact{background:var(--pale);border-radius:18px;padding:14px 16px;font-size:18px;line-height:1.5;margin-top:12px}
+.fact p{margin:0 0 8px}.fact p:last-child{margin:0}
+.fact b{color:var(--g)}:root[data-theme=dark] .fact b{color:#7fd1a7}
+.fact.ch{background:var(--cream)}.fact.ch b{color:#9a6a00}:root[data-theme=dark] .fact.ch b{color:var(--gold)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.done{text-align:center;padding:10px 0}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+ <section id="vPas">
+  <div class="hd"><small>Paspor Pencari Jejak Nabawi</small><h1 id="hello">Halo, Penjelajah!</h1>
+   <div class="name"><input id="nm" placeholder="Tulis namamu di sini" autocomplete="off" aria-label="Nama anak"></div></div>
+  <div class="pad">
+   <div class="tip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f2c14e"/><path d="M12 6v7M12 16.5v1" stroke="#1d2a24" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span>Ayah/ibu memegang HP dan membacakan petunjuk. Anak mencari tempatnya sendiri dengan mata dan kaki. Selalu bergandengan tangan!</span></div>
+   <div id="zones"></div>
+   <button class="big go" id="next">Mulai misi berikutnya</button>
+   <p class="note">Fakta disusun dari sumber resmi Saudi, ensiklopedia, dan hadits shahih; angka bisa berubah seiring renovasi. Ikuti selalu arahan petugas masjid. Raudhah dimasuki sesuai jadwal izin.</p>
+   <button class="big line" id="reset" style="margin-top:20px">Mulai ulang paspor</button>
+  </div>
+ </section>
+
+ <section id="vMis" hidden>
+  <div class="hd"><small id="mSub"></small><h2>Siapakah aku?</h2><button class="back" id="mBack" aria-label="Kembali ke paspor">Paspor</button></div>
+  <div class="pad">
+   <div id="clues" aria-live="polite"></div>
+   <div class="dots" id="dots"></div>
+   <button class="big line" id="say">🔊 Bacakan</button>
+   <div class="tip"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="#1f7a52"/><rect x="8" y="5" width="8" height="12" fill="#fff"/></svg>
+    <span><b>Simpan HP dulu!</b> Lihat ke sekelilingmu. Sudah ketemu? Tunjuk tempatnya ke ayah/ibu.</span></div>
+   <button class="big gold" id="more">Butuh petunjuk lagi</button>
+   <button class="big go" id="found">Ketemu!</button>
+  </div>
+ </section>
+
+ <section id="vWin" hidden>
+  <div class="hd win"><small id="wSub"></small><h2 id="wT"></h2><button class="back" id="wBack" aria-label="Kembali ke paspor">Paspor</button></div>
+  <div class="pad">
+   <div class="art" id="wArt"></div>
+   <div class="fact" id="wFact"></div>
+   <div class="fact ch" id="wCh"></div>
+   <button class="big line" id="wSay">🔊 Bacakan</button>
+   <button class="big go" id="stamp">Cap stempel & lanjut</button>
+  </div>
+ </section>
+</div>
+
+<script>
+{
+const ZONES=['Halaman masjid','Di dalam masjid','Raudhah'];
+const G='#1f7a52',Y='#f2c14e',D='#1d2a24',S='#e9dcc0',W='#ffffff';
+const ART={
+payung:`<rect x="96" y="40" width="8" height="90" fill="${S}"/><path d="M20 46 Q60 18 100 14 Q140 18 180 46 Q140 38 100 40 Q60 38 20 46Z" fill="${W}" stroke="#c9bfa8" stroke-width="3"/><path d="M100 14 L100 40 M60 22 L50 44 M140 22 L150 44" stroke="#c9bfa8" stroke-width="2"/><circle cx="100" cy="12" r="5" fill="${Y}"/><rect x="70" y="128" width="60" height="6" rx="3" fill="#d8ceb8"/>`,
+kipas:`<rect x="94" y="30" width="12" height="104" fill="${S}"/><circle cx="100" cy="44" r="26" fill="#cfe7f5" stroke="#7aa6c2" stroke-width="4"/><path d="M100 44 l0-20 M100 44 l18 10 M100 44 l-18 10" stroke="#4a7fa2" stroke-width="6" stroke-linecap="round"/><g fill="#9fd3f0">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${132+i*8}" cy="${34+(i%3)*10}" r="${4-i*.4}"/>`).join('')}</g>`,
+lantai:`${[0,1,2,3,4].map(i=>[0,1,2].map(j=>`<rect x="${10+i*38}" y="${60+j*26}" width="36" height="24" fill="${(i+j)%2?'#f4f1ea':W}" stroke="#d8ceb8" stroke-width="2"/>`).join('')).join('')}<circle cx="160" cy="28" r="18" fill="${Y}"/><path d="M160 4v6M160 46v6M136 28h6M178 28h6" stroke="${Y}" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="96" rx="9" ry="14" fill="#c9a27a"/><ellipse cx="98" cy="110" rx="9" ry="14" fill="#c9a27a"/>`,
+merpati:`<ellipse cx="96" cy="88" rx="52" ry="34" fill="#a9b3bf" stroke="${D}" stroke-width="4"/><path d="M54 84 q-30 4 -34 22 q24 6 44 -8z" fill="#7f8a97" stroke="${D}" stroke-width="4"/><path d="M118 70 q8 -18 24 -22 l10 26 q-16 10 -34 -4z" fill="#3fae7e" stroke="${D}" stroke-width="3"/><circle cx="144" cy="40" r="22" fill="#a9b3bf" stroke="${D}" stroke-width="4"/><path d="M164 40 l16 5 -16 5z" fill="${Y}" stroke="${D}" stroke-width="3"/><circle cx="150" cy="35" r="5" fill="${D}"/><path d="M86 122 l-4 12 M104 122 l4 12" stroke="#e5737f" stroke-width="5" stroke-linecap="round"/>`,
+menara:`<path d="M88 136 V44 L94 32 H106 L112 44 V136Z" fill="${S}" stroke="#bfae88" stroke-width="3"/><rect x="82" y="76" width="36" height="8" fill="#d9c69c"/><rect x="84" y="52" width="32" height="6" fill="#d9c69c"/><path d="M94 32 L100 16 L106 32Z" fill="${G}"/><path d="M100 16 V8" stroke="${Y}" stroke-width="3"/><path d="M96 0 a6 6 0 1 0 6 8 a4.5 4.5 0 1 1 -6 -8" fill="${Y}"/>`,
+kubah:`<rect x="40" y="96" width="120" height="38" fill="${S}"/><rect x="58" y="82" width="84" height="16" fill="#2a8a55"/><path d="M60 84 Q60 30 100 24 Q140 30 140 84Z" fill="#2a9a62"/><path d="M80 80 Q80 44 100 38" stroke="#5cc28a" stroke-width="5" fill="none"/><rect x="98" y="6" width="4" height="20" fill="${Y}"/><circle cx="100" cy="6" r="5" fill="${Y}"/>`,
+salam:`<rect x="30" y="30" width="140" height="106" fill="${S}"/><path d="M66 136 V78 Q100 40 134 78 V136Z" fill="#8a6a45"/><path d="M100 54 V136" stroke="${Y}" stroke-width="3"/><rect x="74" y="8" width="52" height="30" rx="8" fill="${G}"/><text x="100" y="31" font-size="24" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif">1</text>`,
+fahd:`<rect x="16" y="20" width="16" height="116" fill="${S}"/><rect x="168" y="20" width="16" height="116" fill="${S}"/><path d="M20 20 l4 -14 4 14z M172 20 l4 -14 4 14z" fill="${G}"/><rect x="40" y="62" width="120" height="74" fill="${S}"/>${[0,1,2,3,4].map(i=>`<path d="M${46+i*22} 62 a11 11 0 0 1 22 0Z" fill="#e2d2ac"/>`).join('')}${[0,1,2,3,4,5,6].map(i=>`<rect x="${46+i*16}" y="92" width="12" height="44" rx="6" fill="#8a6a45"/>`).join('')}`,
+zamzam:`<rect x="60" y="24" width="80" height="112" rx="16" fill="#d9f0ff" stroke="#7aa6c2" stroke-width="4"/><rect x="60" y="24" width="80" height="30" rx="14" fill="#7cc6f5"/><text x="100" y="96" font-size="17" font-weight="800" text-anchor="middle" fill="#1d6fae" font-family="Baloo 2,sans-serif">ZAMZAM</text><rect x="94" y="112" width="12" height="14" fill="#1d6fae"/>`,
+quran:`<rect x="24" y="30" width="152" height="104" fill="#b8865a" stroke="#7a5230" stroke-width="4"/><rect x="24" y="80" width="152" height="6" fill="#7a5230"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${32+i*18}" y="${38+(i%2)*4}" width="14" height="${40-(i%2)*4}" fill="${i%3?G:'#8a2a2a'}"/><rect x="${32+i*18}" y="${44+(i%2)*4}" width="14" height="3" fill="${Y}"/>`).join('')}${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${32+i*18}" y="${92+(i%2)*4}" width="14" height="${38-(i%2)*4}" fill="${i%3?'#2a5a8a':G}"/>`).join('')}`,
+kubahgeser:`<rect x="10" y="70" width="180" height="16" fill="${S}"/><rect x="10" y="86" width="180" height="50" fill="#e8dcc4"/><path d="M60 72 Q60 30 100 26 Q140 30 140 72Z" fill="#d8c8a0" stroke="#a89060" stroke-width="3" transform="translate(30 0)"/><path d="M60 72 Q60 46 100 40" stroke="#a89060" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="M40 52 h40 m-10 -8 l10 8 -10 8" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="24" r="10" fill="${Y}"/>`,
+raudhah:`<rect x="10" y="112" width="180" height="24" fill="#3a9a6a"/>${[0,1,2,3].map(i=>`<rect x="${26+i*46}" y="30" width="14" height="84" fill="${W}" stroke="#c9bfa8" stroke-width="2"/><rect x="${23+i*46}" y="26" width="20" height="8" fill="${Y}"/><rect x="${23+i*46}" y="64" width="20" height="5" fill="${Y}"/>`).join('')}<path d="M10 26 Q100 0 190 26" stroke="${Y}" stroke-width="4" fill="none"/>`,
+mimbar:`<path d="M40 136 L120 136 L120 56 L104 56 L104 72 L88 72 L88 88 L72 88 L72 104 L56 104 L56 120 L40 120Z" fill="${W}" stroke="#c9bfa8" stroke-width="3"/><rect x="120" y="40" width="40" height="96" fill="${W}" stroke="#c9bfa8" stroke-width="3"/><path d="M118 40 L140 6 L162 40Z" fill="${Y}"/><rect x="128" y="60" width="24" height="40" rx="12" fill="#e8dcc4"/>`,
+mihrab:`<rect x="30" y="14" width="140" height="122" fill="#e8dcc4"/><path d="M64 136 V70 Q64 30 100 24 Q136 30 136 70 V136Z" fill="#f4ecd8" stroke="${Y}" stroke-width="6"/><path d="M78 136 V76 Q78 46 100 42 Q122 46 122 76 V136Z" fill="#d9c69c"/><circle cx="100" cy="62" r="6" fill="${Y}"/>`,
+tiang:`<rect x="10" y="122" width="180" height="14" fill="#3a9a6a"/><rect x="36" y="20" width="22" height="104" fill="${W}" stroke="#c9bfa8" stroke-width="2"/><rect x="142" y="20" width="22" height="104" fill="${W}" stroke="#c9bfa8" stroke-width="2"/><rect x="33" y="16" width="28" height="8" fill="${Y}"/><rect x="139" y="16" width="28" height="8" fill="${Y}"/><path d="M92 124 L96 40 L104 40 L108 124Z" fill="#8a6a45"/><path d="M96 56 h12 M95 76 h14 M94 96 h16" stroke="#6a4a2a" stroke-width="3"/><path d="M100 40 Q80 20 64 26 M100 40 Q120 18 138 26 M100 40 Q96 14 104 6" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 70 q6 6 0 12 M126 64 q10 12 0 24" stroke="#7aa6c2" stroke-width="3" fill="none"/>`
+};
+const art=id=>`<svg viewBox="0 0 200 140" aria-hidden="true">${ART[id]}</svg>`;
+
+/* t: nama, z: zona, c: 3 petunjuk (1 teka-teki, 2 arah/benda dekat; 3 = siluet + teks), f: narasi fakta (paragraf), x: tantangan */
+const M=[
+{id:'payung',t:'Payung Raksasa',z:0,
+ c:['Aku berdiri tinggi seperti pohon raksasa, tapi aku tidak punya daun. Aku bisa membuka dan menutup sendiri seperti bunga. Siapakah aku?','Cari di halaman luar masjid. Teman-temanku banyak sekali, berbaris rapi memberi keteduhan.','Bentukku seperti payung yang sangat besar, dengan tiang tinggi di tengah.'],
+ f:['Di halaman Masjid Nabawi ada <b>250 payung raksasa</b>! Setiap payung tingginya kira-kira <b>22 meter</b>, setinggi gedung tujuh lantai.','Beratnya sekitar <b>40 ton</b>, kira-kira seberat delapan ekor gajah! Payung ini digerakkan mesin, jadi bisa membuka dan menutup sendiri. Saat matahari Madinah terik, payung terbuka supaya jamaah sholat dengan teduh.'],
+ x:'Hitung berapa payung yang bisa kamu lihat dari tempatmu berdiri!'},
+{id:'kipas',t:'Kipas Kabut',z:0,
+ c:['Aku tidak bisa terbang, tapi aku menyemburkan awan kecil yang sejuk. Wuuussh! Siapakah aku?','Cari di halaman, dekat tiang-tiang payung raksasa. Dengarkan suara angin dan rasakan embun dingin di wajahmu.','Bentukku bulat seperti kipas angin, dipasang tinggi di tiang.'],
+ f:['Ada <b>436 kipas kabut</b> di halaman Masjid Nabawi! Kipas ini menyemburkan butiran air yang sangat halus, lebih kecil dari tetes hujan.','Saat butiran air itu menguap di udara panas, udara di sekitarnya jadi lebih sejuk. Itu sebabnya wajahmu terasa adem walau cuaca panas!'],
+ x:'Berdiri sebentar di dekat kipas kabut. Wajahmu terasa basah, atau hanya sejuk?'},
+{id:'lantai',t:'Lantai Marmer Sejuk',z:0,
+ c:['Aku putih bersih dan diinjak ribuan orang setiap hari. Walau matahari terik, aku tidak terlalu panas. Siapakah aku?','Lihat ke bawah kakimu, di halaman masjid.','Aku tersusun dari kotak-kotak batu putih yang mengilap.'],
+ f:['Lantai halaman Masjid Nabawi terbuat dari marmer istimewa bernama <b>marmer Thassos</b>, dari sebuah pulau di negeri Yunani.','Warnanya sangat putih sehingga <b>memantulkan sinar matahari</b>, jadi tidak menyimpan panas seperti batu biasa. Luas marmer ini sekitar <b>117.000 meter persegi</b>, kira-kira seluas 16 lapangan sepak bola!'],
+ x:'Sentuh lantai di bawah payung dengan tanganmu, lalu lantai yang terkena matahari. Mana yang lebih dingin?'},
+{id:'merpati',t:'Merpati Madinah',z:0,
+ c:['Aku burung abu-abu. Leherku berkilau hijau dan ungu kalau kena cahaya. Aku suka berjalan-jalan sambil mematuk. Siapakah aku?','Cari di halaman terbuka di sekitar masjid, terutama di pagi hari.','Kalau kamu melihat banyak burung terbang bersama, mungkin itu aku dan teman-temanku!'],
+ f:['Madinah adalah <b>kota suci</b>. Nabi Muhammad ﷺ bersabda bahwa di Madinah pohonnya tidak boleh ditebang dan hewan buruannya tidak boleh diganggu (HR Muslim).','Karena itu, burung-burung di sini bisa hidup dengan tenang. Kita juga harus menjaga mereka.'],
+ x:'Hitung merpati yang kamu lihat. Ingat, jangan dikejar ya!'},
+{id:'menara',t:'Menara Masjid',z:0,
+ c:['Aku tinggi dan langsing, di puncakku ada bulan sabit emas. Siapakah aku?','Dari halaman, lihat ke langit. Aku berdiri di beberapa sudut dan pintu masjid.','Bentukku seperti pensil raksasa dengan beberapa cincin balkon.'],
+ f:['Masjid Nabawi punya <b>10 menara</b>. Yang paling tinggi sekitar <b>104 meter</b>, kira-kira setinggi 30 rumah yang ditumpuk!','Di zaman Nabi belum ada menara. Bilal bin Rabah mengumandangkan azan Subuh dari atap rumah tertinggi di dekat masjid, milik seorang perempuan dari Bani Najjar (HR Abu Dawud).'],
+ x:'Berapa menara yang bisa kamu lihat dari tempatmu? Hitung bersama ayah/ibu!'},
+{id:'kubah',t:'Kubah Hijau',z:0,
+ c:['Aku bulat seperti mangkuk terbalik dan berwarna hijau. Aku berada tinggi di atas atap masjid. Siapakah aku?','Aku berada di bagian depan masjid, di atas sebuah kamar yang sangat istimewa. Lihat ke atas atap!','Bentukku kubah bulat dengan tiang emas kecil di puncaknya.'],
+ f:['Di bawah Kubah Hijau ada <b>kamar Aisyah</b>, tempat Nabi Muhammad ﷺ dimakamkan bersama dua sahabat beliau, <b>Abu Bakar dan Umar</b>.','Kubah pertama di tempat ini dibuat dari kayu lebih dari 700 tahun lalu, pada tahun 1279. Warnanya dulu pernah putih dan biru. Sejak tahun <b>1837</b> kubah ini dicat hijau, sehingga semua orang menyebutnya Kubah Hijau.'],
+ x:'Ucapkan shalawat untuk Nabi bersama ayah/ibu: Allahumma shalli \'ala Muhammad.'},
+{id:'salam',t:'Bab As-Salam',z:0,
+ c:['Namaku artinya kedamaian. Aku adalah pintu nomor satu. Siapakah aku?','Aku ada di sisi barat masjid. Cari papan pintu bertuliskan angka 1.','Aku pintu dengan papan hijau bertuliskan angka 1.'],
+ f:['Bab As-Salam adalah <b>pintu nomor 1</b>. Banyak jamaah masuk lewat pintu ini lalu berjalan pelan untuk <b>mengucapkan salam kepada Nabi Muhammad ﷺ</b> dan dua sahabatnya, kemudian keluar dari pintu di sisi timur.','Salam artinya damai. Saat kita berkata Assalamu\'alaikum, kita mendoakan: semoga kedamaian untukmu!'],
+ x:'Ucapkan Assalamu\'alaikum kepada ayah dan ibu, lalu cari angka 1 di papan pintunya.'},
+{id:'fahd',t:'Pintu Raja Fahd',z:0,
+ c:['Aku pintu paling besar di Masjid Nabawi. Dua menara tinggi menjagaku di kanan dan kiri. Siapakah aku?','Aku ada di sisi utara masjid. Di atasku ada beberapa kubah kecil.','Aku gerbang lebar dengan banyak daun pintu berjajar.'],
+ f:['Pintu Raja Fahd adalah <b>pintu terbesar</b> di Masjid Nabawi. Pintu ini punya <b>tujuh daun pintu</b> sekaligus dan di atasnya ada <b>lima kubah kecil</b>.','Di kanan-kirinya berdiri dua menara setinggi sekitar <b>104 meter</b>, termasuk menara tertinggi di masjid ini. Pintu ini dibangun saat perluasan besar di zaman Raja Fahd.'],
+ x:'Hitung kubah kecil di atas pintu. Benarkah ada lima?'},
+{id:'zamzam',t:'Air Zamzam',z:1,
+ c:['Aku air istimewa yang datang dari jauh, dari kota Makkah. Kamu bisa meminumku di dalam masjid. Siapakah aku?','Cari tong-tong air di dekat tiang dan pintu di dalam masjid.','Aku tong air dengan keran kecil, ada tulisan Zamzam.'],
+ f:['Air Zamzam berasal dari sumur dekat Ka\'bah di Makkah. Setiap hari air ini dibawa dengan <b>truk tangki</b> sejauh lebih dari 400 kilometer ke Madinah, lalu <b>diperiksa dulu</b> kebersihannya sebelum dibagikan.','Di Masjid Nabawi dan halamannya ada <b>lebih dari 10.000 tempat minum Zamzam</b>!'],
+ x:'Minum Zamzam sambil membaca bismillah, lalu berdoa untuk keluargamu.'},
+{id:'quran',t:'Rak Al-Qur\'an',z:1,
+ c:['Aku tersusun rapi di rak kayu. Isiku firman Allah. Banyak orang duduk membacaku. Siapakah aku?','Cari rak-rak kayu di dekat tiang-tiang di dalam masjid.','Aku deretan buku bersampul gelap dengan hiasan emas.'],
+ f:['Di kota Madinah ada <b>percetakan Al-Qur\'an</b> yang sangat besar, namanya Kompleks Percetakan Al-Qur\'an Raja Fahd.','Percetakan ini bisa membuat sekitar <b>18 juta Al-Qur\'an setiap tahun</b>, lalu mengirimnya ke banyak negara di dunia. Bisa jadi Al-Qur\'an di rak ini dicetak tidak jauh dari tempatmu berdiri!'],
+ x:'Ambil satu Al-Qur\'an dengan tangan kanan, baca satu ayat bersama ayah/ibu, lalu kembalikan dengan rapi.'},
+{id:'kubahgeser',t:'Kubah Geser',z:1,
+ c:['Aku atap yang bisa berjalan! Aku bergeser supaya langit terlihat. Siapakah aku?','Masuklah ke dalam masjid dan lihat ke langit-langit. Cari bagian atap yang berbentuk kubah.','Bentukku kubah besar di atas rel, bisa pindah ke samping.'],
+ f:['Masjid Nabawi punya <b>27 kubah yang bisa bergeser</b> di atas rel. Setiap kubah beratnya sekitar <b>80 ton</b>!','Walau sangat berat, kubah ini bisa membuka atau menutup dalam waktu <b>sekitar satu menit</b>. Saat terbuka, cahaya matahari dan udara segar masuk ke dalam masjid.'],
+ x:'Lihat ke atas: kubah di atasmu sedang terbuka atau tertutup?'},
+{id:'raudhah',t:'Raudhah',z:2,
+ c:['Aku disebut taman dari taman-taman surga. Letakku di antara rumah Nabi dan mimbarnya. Siapakah aku?','Aku ada di bagian depan masjid lama, dekat Kubah Hijau. Masuk sesuai jadwal bersama ayah/ibu.','Aku ruangan dengan tiang-tiang putih berhias emas.'],
+ f:['Nabi Muhammad ﷺ bersabda: <b>"Di antara rumahku dan mimbarku adalah taman dari taman-taman surga."</b> (HR Bukhari dan Muslim). Karena itu tempat ini disebut Raudhah, artinya taman.','Dulu, di zaman Nabi, masjid ini kecil sekali. Dindingnya dari <b>bata lumpur</b>, tiangnya dari <b>batang pohon kurma</b>, dan atapnya dari pelepah kurma. Nabi sendiri ikut bekerja membangunnya bersama para sahabat.'],
+ x:'Duduk dengan tenang dan berdoalah untuk ayah, ibu, dan keluargamu.'},
+{id:'mimbar',t:'Mimbar Nabi',z:2,
+ c:['Aku punya anak tangga. Dari atasku, khatib berbicara kepada jamaah setiap hari Jumat. Siapakah aku?','Cari di Raudhah. Aku berwarna putih dan puncakku runcing.','Bentukku tangga tinggi dengan atap kecil runcing di puncaknya.'],
+ f:['Mimbar pertama Nabi dibuat dari <b>kayu pohon tamarisk</b> dan hanya punya <b>3 anak tangga</b>. Seorang tukang kayu di Madinah membuatnya untuk Nabi.','Setelah itu mimbar diganti beberapa kali dan dibuat lebih tinggi. Mimbar yang kamu lihat sekarang sudah berumur ratusan tahun.'],
+ x:'Hitung anak tangga mimbar yang bisa kamu lihat. Lebih dari 3?'},
+{id:'mihrab',t:'Mihrab Nabi',z:2,
+ c:['Aku ceruk melengkung di dinding yang menunjukkan arah kiblat. Siapakah aku?','Aku ada di Raudhah, dekat mimbar. Di sinilah Nabi dulu berdiri memimpin sholat.','Bentukku seperti pintu melengkung yang menempel di dinding.'],
+ f:['Mihrab Nabi menandai <b>tempat Nabi Muhammad ﷺ berdiri</b> saat menjadi imam sholat.','Di zaman Nabi belum ada ceruk seperti ini. Ceruk mihrab dibuat kemudian, supaya semua orang tahu tempat istimewa itu. Mihrab selalu menghadap <b>kiblat</b>, ke arah Ka\'bah di Makkah.'],
+ x:'Ke arah mana Ka\'bah? Tunjuk arah kiblat dengan jarimu!'},
+{id:'tiang',t:'Tiang yang Bercerita',z:2,
+ c:['Kami berdiri tegak di Raudhah, putih dan berhias. Beberapa dari kami punya nama dan cerita. Siapakah kami?','Di Raudhah, lihat tiang-tiang di dekat mimbar dan mihrab.','Bentuk kami tiang putih tinggi dengan hiasan di atasnya.'],
+ f:['Dulu Nabi berkhutbah sambil bersandar pada <b>sebatang pohon kurma</b>. Ketika mimbar baru dibuat, batang kurma itu <b>menangis seperti anak kecil</b> karena rindu kepada Nabi!','Nabi pun turun dan mengusapnya sampai tenang (HR Bukhari). Sebuah tiang di Raudhah diberi nama <b>Al-Hannanah</b>, artinya "yang merindu", untuk mengingat kisah itu.'],
+ x:'Peluk ayah atau ibu, lalu ceritakan lagi kisah batang kurma yang rindu.'}
+];
+
+const $=s=>document.querySelector(s);
+const ST=(()=>{try{return JSON.parse(localStorage.getItem('jejakNabawi'))||{}}catch(e){return {}}})();ST.got=ST.got||{};ST.name=ST.name||'';
+const save=()=>{try{localStorage.setItem('jejakNabawi',JSON.stringify(ST))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>h.replace(/<[^>]+>/g,'').replace(/ﷺ/g,'shallallahu alaihi wasallam');
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='id-ID';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+function show(v){for(const s of['vPas','vMis','vWin'])$('#'+s).hidden=s!==v;hush();scrollTo(0,0)}
+
+/* paspor */
+function drawPas(){
+ const n=Object.keys(ST.got).length;
+ $('#hello').textContent=`Halo, ${ST.name.trim()||'Penjelajah'}! ${n} dari ${M.length} stempel`;
+ $('#zones').innerHTML=ZONES.map((z,k)=>{const ms=M.map((m,i)=>[m,i]).filter(([m])=>m.z===k);
+  return `<div class="zone">${z}<span>${ms.filter(([m])=>ST.got[m.id]).length}/${ms.length}</span></div><div class="stamps">${ms.map(([m,i])=>{const g=ST.got[m.id];
+   return `<button class="st${g?' ok':''}" data-i="${i}" aria-label="${g?esc(m.t):'Misi '+(i+1)}">${g?art(m.id)+`<span class="stars">${'★'.repeat(g)}</span>`:`<span><b>${i+1}</b><br>???</span>`}</button>`}).join('')}</div>`}).join('');
+ const nx=M.findIndex(m=>!ST.got[m.id]);
+ $('#next').textContent=nx<0?'Semua stempel terkumpul! MasyaAllah':`Mulai misi ${nx+1}`;$('#next').disabled=nx<0;
+}
+$('#zones').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;ST.got[M[i].id]?showWin(i,true):openMis(i)});
+$('#next').onclick=()=>{const nx=M.findIndex(m=>!ST.got[m.id]);if(nx>=0)openMis(nx)};
+$('#nm').value=ST.name;$('#nm').oninput=e=>{ST.name=e.target.value;save();drawPas()};
+
+/* misi */
+let cur=0,lvl=1;
+const LBL=['PETUNJUK 1','PETUNJUK 2 · ARAH','PETUNJUK 3 · BENTUK'];
+function openMis(i){cur=i;lvl=1;drawMis();show('vMis')}
+function drawMis(){const m=M[cur];
+ $('#mSub').textContent=`Misi ${cur+1} · ${ZONES[m.z]} · dibacakan ayah/ibu`;
+ $('#clues').innerHTML=m.c.slice(0,lvl).map((c,j)=>`<div class="clue${j<lvl-1?' old':''}"><small>${LBL[j]}</small>${j===2?`<div class="sil">${art(m.id)}</div>`:''}${esc(c)}</div>`).join('');
+ $('#dots').innerHTML=[0,1,2].map(j=>`<i class="${j<lvl?'on':''}"></i>`).join('');
+ $('#more').hidden=lvl>=3;$('#more').textContent=`Butuh petunjuk lagi (sisa ${3-lvl})`;
+}
+$('#say').onclick=()=>speak(M[cur].c[lvl-1]);
+$('#more').onclick=()=>{if(lvl<3){lvl++;drawMis();speak(M[cur].c[lvl-1]);$('#clues').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}};
+$('#found').onclick=()=>{const m=M[cur],st=4-lvl;ST.got[m.id]=Math.max(ST.got[m.id]||0,st);save();confetti();showWin(cur,false)};
+$('#mBack').onclick=()=>{drawPas();show('vPas')};
+
+/* ketemu */
+function showWin(i,again){cur=i;const m=M[i],g=ST.got[m.id];
+ $('#wSub').textContent=`Misi ${i+1} · ${'★'.repeat(g)}${'☆'.repeat(3-g)}`;
+ $('#wT').textContent=again?m.t:`Hebat! Itu ${m.t.toUpperCase()}`;
+ $('#wArt').innerHTML=art(m.id);
+ $('#wFact').innerHTML=`<p><b>Tahukah kamu?</b></p>${m.f.map(p=>`<p>${p}</p>`).join('')}`;
+ $('#wCh').innerHTML=`<b>Tantangan kecil:</b> ${esc(m.x)}`;
+ const nx=M.findIndex(x=>!ST.got[x.id]);
+ $('#stamp').textContent=again?'Kembali ke paspor':nx<0?'Lihat paspor penuhku!':'Cap stempel & lanjut';
+ show('vWin');
+}
+$('#wSay').onclick=()=>{const m=M[cur];speak('Tahukah kamu? '+m.f.join(' ')+' Tantangan kecil: '+m.x)};
+$('#stamp').onclick=()=>{drawPas();show('vPas')};
+$('#wBack').onclick=()=>{drawPas();show('vPas')};
+
+let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk sekali lagi';setTimeout(()=>{armed=false;e.target.textContent='Mulai ulang paspor'},3000);return}ST.got={};save();drawPas();armed=false;e.target.textContent='Mulai ulang paspor'};
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#1f7a52','#f2c14e','#7fd1a7','#ffffff'];
+ for(let i=0;i<36;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+drawPas();
+}
+</script>
+</body>
+</html>

@@ -6,9 +6,16 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 
 ![Thawaf](docs/referensi-visual/thawaf-third-1280x720.png)
 
-## Game anak: Detektif Cilik Masjidil Haram
+## Game anak: Pencari Jejak Nabawi
 
-`jelajah/index.html` adalah RPG piksel dua layar untuk anak 6–7 tahun setelah thawaf. Layar atas: dunia piksel (Lantai Thawaf, Gedung Masjid, Halaman Luar) yang dijelajahi dengan mengetuk layar; layar bawah: jendela dialog dan menu (Selidiki, Tanya Mimi, Catatan, Peta, Kartu Aman, Suara). Ada 18 misteri tempat asli: dengarkan saksi, cari tempatnya di dunia nyata, jawab pertanyaan detektif, lalu naik level. Mockup konsep ada di `docs/konsep-rpg/`.
+`nabawi/index.html` adalah kartu petunjuk untuk berburu tempat di Masjid Nabawi secara langsung (anak 6–7 tahun). HP dipegang ayah/ibu dan tidak menampilkan peta atau tokoh. Setiap misi punya 3 petunjuk: teka-teki, arah, lalu siluet. Tombol 🔊 membacakan petunjuk. Anak mencari dan menunjuk tempatnya, lalu mendapat bintang (lebih sedikit petunjuk berarti lebih banyak bintang), cerita fakta, tantangan kecil, dan stempel paspor.
+
+Ada 15 misi dalam tiga zona:
+- Halaman: payung raksasa, kipas kabut, lantai marmer, merpati, menara, Kubah Hijau, Bab As-Salam, Pintu Raja Fahd
+- Dalam masjid: Zamzam, rak Al-Qur'an, kubah geser
+- Raudhah: Raudhah, mimbar, mihrab, tiang Hannanah
+
+Kemajuan disimpan di perangkat. Mockup yang disetujui ada di `docs/konsep-nabawi-nyata/`. Versi lama (`jelajah/`, Masjidil Haram) masih disimpan sebagai arsip.
 
 ## Cara main
 
