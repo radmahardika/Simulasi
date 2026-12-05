@@ -66,6 +66,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cf{position:fixed;top:-20px;width:10px;height:14px;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){.cf{display:none}}
+.bar{height:12px;border-radius:6px;background:#ffffff40;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+.ttl{margin-top:8px;font-size:17px}.togo{display:block;margin-top:4px;font-size:14px;opacity:.9}
+.stamps{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.st{font-size:13px;padding:2px;border-width:3px}.st b{font-size:17px}.st.ok{border-width:3px}.st .stars{font-size:9px;bottom:3%}
+.emo{font-size:96px;line-height:1.1;display:block;text-align:center}.st .emo{font-size:24px}.clue .emo{font-size:84px;margin:6px 0}
+.sil .emo{filter:brightness(0)}:root[data-theme=dark] .sil .emo{filter:brightness(0) invert(.88)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sil .emo{filter:brightness(0) invert(.88)}}
+.zone.lock{color:var(--soft)}.lockmsg{margin:0;font-size:15px;color:var(--soft);background:var(--pale);border-radius:12px;padding:8px 12px}
+.badge{width:160px;height:160px;margin:10px auto 6px;border-radius:50%;background:radial-gradient(#ffe7a3,#f2c14e);display:grid;place-items:center;border:6px solid var(--g);font-size:72px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.badge{animation:none}}
+.gname{text-align:center;font-size:clamp(28px,8vw,34px);font-weight:800;color:var(--g);line-height:1.1}:root[data-theme=dark] .gname{color:#7fd1a7}
+.lv{display:flex;gap:8px;justify-content:center;margin-top:14px}.lv i{width:48px;height:48px;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:22px;opacity:.45}.lv i.on{border:3px solid var(--g);background:var(--pale);opacity:1}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -73,19 +85,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <div class="app">
  <section id="vPas">
   <div class="hd"><small>Paspor Pencari Jejak Nabawi</small><h1 id="hello">Halo, Penjelajah!</h1>
+   <div class="ttl" id="title"></div><div class="bar"><i id="bar"></i></div><span class="togo" id="togo"></span>
    <div class="name"><input id="nm" placeholder="Tulis namamu di sini" autocomplete="off" aria-label="Nama anak"></div></div>
   <div class="pad">
    <div class="tip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f2c14e"/><path d="M12 6v7M12 16.5v1" stroke="#1d2a24" stroke-width="2.4" stroke-linecap="round"/></svg>
     <span>Ayah/ibu memegang HP dan membacakan petunjuk. Anak mencari tempatnya sendiri dengan mata dan kaki. Selalu bergandengan tangan!</span></div>
    <div id="zones"></div>
    <button class="big go" id="next">Mulai misi berikutnya</button>
-   <p class="note">Fakta disusun dari sumber resmi Saudi, ensiklopedia, dan hadits shahih; angka bisa berubah seiring renovasi. Ikuti selalu arahan petugas masjid. Raudhah dimasuki sesuai jadwal izin.</p>
+   <p class="note">Fakta disusun dari sumber resmi Saudi, ensiklopedia, dan hadits shahih; angka bisa berubah seiring renovasi. Ikuti selalu arahan petugas masjid. Waktu payung membuka dan menutup bisa berubah sesuai musim.</p>
    <button class="big line" id="reset" style="margin-top:20px">Mulai ulang paspor</button>
   </div>
  </section>
 
  <section id="vMis" hidden>
-  <div class="hd"><small id="mSub"></small><h2>Siapakah aku?</h2><button class="back" id="mBack" aria-label="Kembali ke paspor">Paspor</button></div>
+  <div class="hd"><small id="mSub"></small><h2 id="mT">Siapakah aku?</h2><button class="back" id="mBack" aria-label="Kembali ke paspor">Paspor</button></div>
   <div class="pad">
    <div id="clues" aria-live="polite"></div>
    <div class="dots" id="dots"></div>
@@ -107,11 +120,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
    <button class="big go" id="stamp">Cap stempel & lanjut</button>
   </div>
  </section>
+ <section id="vGel" hidden>
+  <div class="hd win"><small id="gSub"></small><h2>Gelar baru!</h2></div>
+  <div class="pad">
+   <div class="badge" id="gBadge"></div>
+   <div class="gname" id="gName"></div>
+   <div class="fact" id="gMsg"></div>
+   <div class="lv" id="gLv"></div>
+   <button class="big line" id="gSay">🔊 Bacakan</button>
+   <button class="big go" id="gGo"></button>
+  </div>
+ </section>
 </div>
 
 <script>
 {
-const ZONES=['Halaman masjid','Di dalam masjid','Raudhah'];
 const G='#1f7a52',Y='#f2c14e',D='#1d2a24',S='#e9dcc0',W='#ffffff';
 const ART={
 payung:`<rect x="96" y="40" width="8" height="90" fill="${S}"/><path d="M20 46 Q60 18 100 14 Q140 18 180 46 Q140 38 100 40 Q60 38 20 46Z" fill="${W}" stroke="#c9bfa8" stroke-width="3"/><path d="M100 14 L100 40 M60 22 L50 44 M140 22 L150 44" stroke="#c9bfa8" stroke-width="2"/><circle cx="100" cy="12" r="5" fill="${Y}"/><rect x="70" y="128" width="60" height="6" rx="3" fill="#d8ceb8"/>`,
@@ -123,135 +146,311 @@ kubah:`<rect x="40" y="96" width="120" height="38" fill="${S}"/><rect x="58" y="
 salam:`<rect x="30" y="30" width="140" height="106" fill="${S}"/><path d="M66 136 V78 Q100 40 134 78 V136Z" fill="#8a6a45"/><path d="M100 54 V136" stroke="${Y}" stroke-width="3"/><rect x="74" y="8" width="52" height="30" rx="8" fill="${G}"/><text x="100" y="31" font-size="24" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif">1</text>`,
 fahd:`<rect x="16" y="20" width="16" height="116" fill="${S}"/><rect x="168" y="20" width="16" height="116" fill="${S}"/><path d="M20 20 l4 -14 4 14z M172 20 l4 -14 4 14z" fill="${G}"/><rect x="40" y="62" width="120" height="74" fill="${S}"/>${[0,1,2,3,4].map(i=>`<path d="M${46+i*22} 62 a11 11 0 0 1 22 0Z" fill="#e2d2ac"/>`).join('')}${[0,1,2,3,4,5,6].map(i=>`<rect x="${46+i*16}" y="92" width="12" height="44" rx="6" fill="#8a6a45"/>`).join('')}`,
 zamzam:`<rect x="60" y="24" width="80" height="112" rx="16" fill="#d9f0ff" stroke="#7aa6c2" stroke-width="4"/><rect x="60" y="24" width="80" height="30" rx="14" fill="#7cc6f5"/><text x="100" y="96" font-size="17" font-weight="800" text-anchor="middle" fill="#1d6fae" font-family="Baloo 2,sans-serif">ZAMZAM</text><rect x="94" y="112" width="12" height="14" fill="#1d6fae"/>`,
-quran:`<rect x="24" y="30" width="152" height="104" fill="#b8865a" stroke="#7a5230" stroke-width="4"/><rect x="24" y="80" width="152" height="6" fill="#7a5230"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${32+i*18}" y="${38+(i%2)*4}" width="14" height="${40-(i%2)*4}" fill="${i%3?G:'#8a2a2a'}"/><rect x="${32+i*18}" y="${44+(i%2)*4}" width="14" height="3" fill="${Y}"/>`).join('')}${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${32+i*18}" y="${92+(i%2)*4}" width="14" height="${38-(i%2)*4}" fill="${i%3?'#2a5a8a':G}"/>`).join('')}`,
-kubahgeser:`<rect x="10" y="70" width="180" height="16" fill="${S}"/><rect x="10" y="86" width="180" height="50" fill="#e8dcc4"/><path d="M60 72 Q60 30 100 26 Q140 30 140 72Z" fill="#d8c8a0" stroke="#a89060" stroke-width="3" transform="translate(30 0)"/><path d="M60 72 Q60 46 100 40" stroke="#a89060" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="M40 52 h40 m-10 -8 l10 8 -10 8" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="24" r="10" fill="${Y}"/>`,
-raudhah:`<rect x="10" y="112" width="180" height="24" fill="#3a9a6a"/>${[0,1,2,3].map(i=>`<rect x="${26+i*46}" y="30" width="14" height="84" fill="${W}" stroke="#c9bfa8" stroke-width="2"/><rect x="${23+i*46}" y="26" width="20" height="8" fill="${Y}"/><rect x="${23+i*46}" y="64" width="20" height="5" fill="${Y}"/>`).join('')}<path d="M10 26 Q100 0 190 26" stroke="${Y}" stroke-width="4" fill="none"/>`,
-mimbar:`<path d="M40 136 L120 136 L120 56 L104 56 L104 72 L88 72 L88 88 L72 88 L72 104 L56 104 L56 120 L40 120Z" fill="${W}" stroke="#c9bfa8" stroke-width="3"/><rect x="120" y="40" width="40" height="96" fill="${W}" stroke="#c9bfa8" stroke-width="3"/><path d="M118 40 L140 6 L162 40Z" fill="${Y}"/><rect x="128" y="60" width="24" height="40" rx="12" fill="#e8dcc4"/>`,
-mihrab:`<rect x="30" y="14" width="140" height="122" fill="#e8dcc4"/><path d="M64 136 V70 Q64 30 100 24 Q136 30 136 70 V136Z" fill="#f4ecd8" stroke="${Y}" stroke-width="6"/><path d="M78 136 V76 Q78 46 100 42 Q122 46 122 76 V136Z" fill="#d9c69c"/><circle cx="100" cy="62" r="6" fill="${Y}"/>`,
-tiang:`<rect x="10" y="122" width="180" height="14" fill="#3a9a6a"/><rect x="36" y="20" width="22" height="104" fill="${W}" stroke="#c9bfa8" stroke-width="2"/><rect x="142" y="20" width="22" height="104" fill="${W}" stroke="#c9bfa8" stroke-width="2"/><rect x="33" y="16" width="28" height="8" fill="${Y}"/><rect x="139" y="16" width="28" height="8" fill="${Y}"/><path d="M92 124 L96 40 L104 40 L108 124Z" fill="#8a6a45"/><path d="M96 56 h12 M95 76 h14 M94 96 h16" stroke="#6a4a2a" stroke-width="3"/><path d="M100 40 Q80 20 64 26 M100 40 Q120 18 138 26 M100 40 Q96 14 104 6" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 70 q6 6 0 12 M126 64 q10 12 0 24" stroke="#7aa6c2" stroke-width="3" fill="none"/>`
+perak:`<rect x="20" y="96" width="160" height="38" fill="${S}"/><path d="M34 98 Q34 58 66 52 Q98 58 98 98Z" fill="#2a9a62"/><path d="M104 98 Q104 40 146 34 Q188 40 188 98Z" fill="#c7ced6" stroke="#8d97a3" stroke-width="3"/><path d="M124 92 Q124 56 146 48" stroke="#eef2f6" stroke-width="5" fill="none"/><rect x="144" y="16" width="4" height="20" fill="${Y}"/><rect x="64" y="38" width="4" height="16" fill="${Y}"/>`,
+eskalator:`<path d="M20 126 H60 L140 40 H182" stroke="#8d97a3" stroke-width="16" fill="none" stroke-linejoin="round"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${58+i*12}" y="${116-i*12.8}" width="14" height="5" fill="#5d6f66"/>`).join('')}<path d="M20 100 H56 L136 14 H182" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="60" r="9" fill="#c9a27a"/><rect x="93" y="69" width="14" height="24" rx="6" fill="${Y}"/>`,
+angka:`<rect x="18" y="26" width="164" height="90" rx="14" fill="${G}"/><text x="100" y="90" font-size="54" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">١ ٢ ٣</text>`
 };
-const art=id=>`<svg viewBox="0 0 200 140" aria-hidden="true">${ART[id]}</svg>`;
-
-/* t: nama, z: zona, c: 3 petunjuk (1 teka-teki, 2 arah/benda dekat; 3 = siluet + teks), f: narasi fakta (paragraf), x: tantangan */
+/* b: bab (0–4), a: gambar (kunci ART atau emoji), t: nama, c: 3 petunjuk (teka-teki, arah/benda dekat, bentuk), f: cerita fakta, x: tantangan kecil */
 const M=[
-{id:'payung',t:'Payung Raksasa',z:0,
- c:['Aku berdiri tinggi seperti pohon raksasa, tapi aku tidak punya daun. Aku bisa membuka dan menutup sendiri seperti bunga. Siapakah aku?','Cari di halaman luar masjid. Teman-temanku banyak sekali, berbaris rapi memberi keteduhan.','Bentukku seperti payung yang sangat besar, dengan tiang tinggi di tengah.'],
- f:['Di halaman Masjid Nabawi ada <b>250 payung raksasa</b>! Setiap payung tingginya kira-kira <b>22 meter</b>, setinggi gedung tujuh lantai.','Beratnya sekitar <b>40 ton</b>, kira-kira seberat delapan ekor gajah! Payung ini digerakkan mesin, jadi bisa membuka dan menutup sendiri. Saat matahari Madinah terik, payung terbuka supaya jamaah sholat dengan teduh.'],
- x:'Hitung berapa payung yang bisa kamu lihat dari tempatmu berdiri!'},
-{id:'kipas',t:'Kipas Kabut',z:0,
- c:['Aku tidak bisa terbang, tapi aku menyemburkan awan kecil yang sejuk. Wuuussh! Siapakah aku?','Cari di halaman, dekat tiang-tiang payung raksasa. Dengarkan suara angin dan rasakan embun dingin di wajahmu.','Bentukku bulat seperti kipas angin, dipasang tinggi di tiang.'],
- f:['Ada <b>436 kipas kabut</b> di halaman Masjid Nabawi! Kipas ini menyemburkan butiran air yang sangat halus, lebih kecil dari tetes hujan.','Saat butiran air itu menguap di udara panas, udara di sekitarnya jadi lebih sejuk. Itu sebabnya wajahmu terasa adem walau cuaca panas!'],
- x:'Berdiri sebentar di dekat kipas kabut. Wajahmu terasa basah, atau hanya sejuk?'},
-{id:'lantai',t:'Lantai Marmer Sejuk',z:0,
- c:['Aku putih bersih dan diinjak ribuan orang setiap hari. Walau matahari terik, aku tidak terlalu panas. Siapakah aku?','Lihat ke bawah kakimu, di halaman masjid.','Aku tersusun dari kotak-kotak batu putih yang mengilap.'],
- f:['Lantai halaman Masjid Nabawi terbuat dari marmer istimewa bernama <b>marmer Thassos</b>, dari sebuah pulau di negeri Yunani.','Warnanya sangat putih sehingga <b>memantulkan sinar matahari</b>, jadi tidak menyimpan panas seperti batu biasa. Luas marmer ini sekitar <b>117.000 meter persegi</b>, kira-kira seluas 16 lapangan sepak bola!'],
- x:'Sentuh lantai di bawah payung dengan tanganmu, lalu lantai yang terkena matahari. Mana yang lebih dingin?'},
-{id:'merpati',t:'Merpati Madinah',z:0,
- c:['Aku burung abu-abu. Leherku berkilau hijau dan ungu kalau kena cahaya. Aku suka berjalan-jalan sambil mematuk. Siapakah aku?','Cari di halaman terbuka di sekitar masjid, terutama di pagi hari.','Kalau kamu melihat banyak burung terbang bersama, mungkin itu aku dan teman-temanku!'],
- f:['Madinah adalah <b>kota suci</b>. Nabi Muhammad ﷺ bersabda bahwa di Madinah pohonnya tidak boleh ditebang dan hewan buruannya tidak boleh diganggu (HR Muslim).','Karena itu, burung-burung di sini bisa hidup dengan tenang. Kita juga harus menjaga mereka.'],
- x:'Hitung merpati yang kamu lihat. Ingat, jangan dikejar ya!'},
-{id:'menara',t:'Menara Masjid',z:0,
- c:['Aku tinggi dan langsing, di puncakku ada bulan sabit emas. Siapakah aku?','Dari halaman, lihat ke langit. Aku berdiri di beberapa sudut dan pintu masjid.','Bentukku seperti pensil raksasa dengan beberapa cincin balkon.'],
- f:['Masjid Nabawi punya <b>10 menara</b>. Yang paling tinggi sekitar <b>104 meter</b>, kira-kira setinggi 30 rumah yang ditumpuk!','Di zaman Nabi belum ada menara. Bilal bin Rabah mengumandangkan azan Subuh dari atap rumah tertinggi di dekat masjid, milik seorang perempuan dari Bani Najjar (HR Abu Dawud).'],
- x:'Berapa menara yang bisa kamu lihat dari tempatmu? Hitung bersama ayah/ibu!'},
-{id:'kubah',t:'Kubah Hijau',z:0,
- c:['Aku bulat seperti mangkuk terbalik dan berwarna hijau. Aku berada tinggi di atas atap masjid. Siapakah aku?','Aku berada di bagian depan masjid, di atas sebuah kamar yang sangat istimewa. Lihat ke atas atap!','Bentukku kubah bulat dengan tiang emas kecil di puncaknya.'],
- f:['Di bawah Kubah Hijau ada <b>kamar Aisyah</b>, tempat Nabi Muhammad ﷺ dimakamkan bersama dua sahabat beliau, <b>Abu Bakar dan Umar</b>.','Kubah pertama di tempat ini dibuat dari kayu lebih dari 700 tahun lalu, pada tahun 1279. Warnanya dulu pernah putih dan biru. Sejak tahun <b>1837</b> kubah ini dicat hijau, sehingga semua orang menyebutnya Kubah Hijau.'],
- x:'Ucapkan shalawat untuk Nabi bersama ayah/ibu: Allahumma shalli \'ala Muhammad.'},
-{id:'salam',t:'Bab As-Salam',z:0,
- c:['Namaku artinya kedamaian. Aku adalah pintu nomor satu. Siapakah aku?','Aku ada di sisi barat masjid. Cari papan pintu bertuliskan angka 1.','Aku pintu dengan papan hijau bertuliskan angka 1.'],
- f:['Bab As-Salam adalah <b>pintu nomor 1</b>. Banyak jamaah masuk lewat pintu ini lalu berjalan pelan untuk <b>mengucapkan salam kepada Nabi Muhammad ﷺ</b> dan dua sahabatnya, kemudian keluar dari pintu di sisi timur.','Salam artinya damai. Saat kita berkata Assalamu\'alaikum, kita mendoakan: semoga kedamaian untukmu!'],
- x:'Ucapkan Assalamu\'alaikum kepada ayah dan ibu, lalu cari angka 1 di papan pintunya.'},
-{id:'fahd',t:'Pintu Raja Fahd',z:0,
- c:['Aku pintu paling besar di Masjid Nabawi. Dua menara tinggi menjagaku di kanan dan kiri. Siapakah aku?','Aku ada di sisi utara masjid. Di atasku ada beberapa kubah kecil.','Aku gerbang lebar dengan banyak daun pintu berjajar.'],
- f:['Pintu Raja Fahd adalah <b>pintu terbesar</b> di Masjid Nabawi. Pintu ini punya <b>tujuh daun pintu</b> sekaligus dan di atasnya ada <b>lima kubah kecil</b>.','Di kanan-kirinya berdiri dua menara setinggi sekitar <b>104 meter</b>, termasuk menara tertinggi di masjid ini. Pintu ini dibangun saat perluasan besar di zaman Raja Fahd.'],
- x:'Hitung kubah kecil di atas pintu. Benarkah ada lima?'},
-{id:'zamzam',t:'Air Zamzam',z:1,
- c:['Aku air istimewa yang datang dari jauh, dari kota Makkah. Kamu bisa meminumku di dalam masjid. Siapakah aku?','Cari tong-tong air di dekat tiang dan pintu di dalam masjid.','Aku tong air dengan keran kecil, ada tulisan Zamzam.'],
- f:['Air Zamzam berasal dari sumur dekat Ka\'bah di Makkah. Setiap hari air ini dibawa dengan <b>truk tangki</b> sejauh lebih dari 400 kilometer ke Madinah, lalu <b>diperiksa dulu</b> kebersihannya sebelum dibagikan.','Di Masjid Nabawi dan halamannya ada <b>lebih dari 10.000 tempat minum Zamzam</b>!'],
- x:'Minum Zamzam sambil membaca bismillah, lalu berdoa untuk keluargamu.'},
-{id:'quran',t:'Rak Al-Qur\'an',z:1,
- c:['Aku tersusun rapi di rak kayu. Isiku firman Allah. Banyak orang duduk membacaku. Siapakah aku?','Cari rak-rak kayu di dekat tiang-tiang di dalam masjid.','Aku deretan buku bersampul gelap dengan hiasan emas.'],
- f:['Di kota Madinah ada <b>percetakan Al-Qur\'an</b> yang sangat besar, namanya Kompleks Percetakan Al-Qur\'an Raja Fahd.','Percetakan ini bisa membuat sekitar <b>18 juta Al-Qur\'an setiap tahun</b>, lalu mengirimnya ke banyak negara di dunia. Bisa jadi Al-Qur\'an di rak ini dicetak tidak jauh dari tempatmu berdiri!'],
- x:'Ambil satu Al-Qur\'an dengan tangan kanan, baca satu ayat bersama ayah/ibu, lalu kembalikan dengan rapi.'},
-{id:'kubahgeser',t:'Kubah Geser',z:1,
- c:['Aku atap yang bisa berjalan! Aku bergeser supaya langit terlihat. Siapakah aku?','Masuklah ke dalam masjid dan lihat ke langit-langit. Cari bagian atap yang berbentuk kubah.','Bentukku kubah besar di atas rel, bisa pindah ke samping.'],
- f:['Masjid Nabawi punya <b>27 kubah yang bisa bergeser</b> di atas rel. Setiap kubah beratnya sekitar <b>80 ton</b>!','Walau sangat berat, kubah ini bisa membuka atau menutup dalam waktu <b>sekitar satu menit</b>. Saat terbuka, cahaya matahari dan udara segar masuk ke dalam masjid.'],
- x:'Lihat ke atas: kubah di atasmu sedang terbuka atau tertutup?'},
-{id:'raudhah',t:'Raudhah',z:2,
- c:['Aku disebut taman dari taman-taman surga. Letakku di antara rumah Nabi dan mimbarnya. Siapakah aku?','Aku ada di bagian depan masjid lama, dekat Kubah Hijau. Masuk sesuai jadwal bersama ayah/ibu.','Aku ruangan dengan tiang-tiang putih berhias emas.'],
- f:['Nabi Muhammad ﷺ bersabda: <b>"Di antara rumahku dan mimbarku adalah taman dari taman-taman surga."</b> (HR Bukhari dan Muslim). Karena itu tempat ini disebut Raudhah, artinya taman.','Dulu, di zaman Nabi, masjid ini kecil sekali. Dindingnya dari <b>bata lumpur</b>, tiangnya dari <b>batang pohon kurma</b>, dan atapnya dari pelepah kurma. Nabi sendiri ikut bekerja membangunnya bersama para sahabat.'],
- x:'Duduk dengan tenang dan berdoalah untuk ayah, ibu, dan keluargamu.'},
-{id:'mimbar',t:'Mimbar Nabi',z:2,
- c:['Aku punya anak tangga. Dari atasku, khatib berbicara kepada jamaah setiap hari Jumat. Siapakah aku?','Cari di Raudhah. Aku berwarna putih dan puncakku runcing.','Bentukku tangga tinggi dengan atap kecil runcing di puncaknya.'],
- f:['Mimbar pertama Nabi dibuat dari <b>kayu pohon tamarisk</b> dan hanya punya <b>3 anak tangga</b>. Seorang tukang kayu di Madinah membuatnya untuk Nabi.','Setelah itu mimbar diganti beberapa kali dan dibuat lebih tinggi. Mimbar yang kamu lihat sekarang sudah berumur ratusan tahun.'],
- x:'Hitung anak tangga mimbar yang bisa kamu lihat. Lebih dari 3?'},
-{id:'mihrab',t:'Mihrab Nabi',z:2,
- c:['Aku ceruk melengkung di dinding yang menunjukkan arah kiblat. Siapakah aku?','Aku ada di Raudhah, dekat mimbar. Di sinilah Nabi dulu berdiri memimpin sholat.','Bentukku seperti pintu melengkung yang menempel di dinding.'],
- f:['Mihrab Nabi menandai <b>tempat Nabi Muhammad ﷺ berdiri</b> saat menjadi imam sholat.','Di zaman Nabi belum ada ceruk seperti ini. Ceruk mihrab dibuat kemudian, supaya semua orang tahu tempat istimewa itu. Mihrab selalu menghadap <b>kiblat</b>, ke arah Ka\'bah di Makkah.'],
- x:'Ke arah mana Ka\'bah? Tunjuk arah kiblat dengan jarimu!'},
-{id:'tiang',t:'Tiang yang Bercerita',z:2,
- c:['Kami berdiri tegak di Raudhah, putih dan berhias. Beberapa dari kami punya nama dan cerita. Siapakah kami?','Di Raudhah, lihat tiang-tiang di dekat mimbar dan mihrab.','Bentuk kami tiang putih tinggi dengan hiasan di atasnya.'],
- f:['Dulu Nabi berkhutbah sambil bersandar pada <b>sebatang pohon kurma</b>. Ketika mimbar baru dibuat, batang kurma itu <b>menangis seperti anak kecil</b> karena rindu kepada Nabi!','Nabi pun turun dan mengusapnya sampai tenang (HR Bukhari). Sebuah tiang di Raudhah diberi nama <b>Al-Hannanah</b>, artinya "yang merindu", untuk mengingat kisah itu.'],
- x:'Peluk ayah atau ibu, lalu ceritakan lagi kisah batang kurma yang rindu.'}
+/* ---------- BAB 1: Kenalan dengan pelataran ---------- */
+{id:'payung',b:0,a:'payung',t:`Payung Raksasa`,
+ c:[`Aku berdiri tinggi seperti pohon raksasa, tapi aku tidak punya daun. Aku bisa membuka dan menutup sendiri seperti bunga. Siapakah aku?`,`Cari di pelataran luar masjid. Teman-temanku banyak sekali, berbaris rapi memberi keteduhan.`,`Bentukku seperti payung yang sangat besar, dengan tiang tinggi di tengah.`],
+ f:[`Di pelataran Masjid Nabawi ada <b>250 payung raksasa</b>! Setiap payung tingginya kira-kira <b>22 meter</b>, setinggi gedung tujuh lantai.`,`Beratnya sekitar <b>40 ton</b>, kira-kira seberat delapan ekor gajah! Payung ini digerakkan mesin, jadi bisa membuka dan menutup sendiri. Saat matahari Madinah terik, payung terbuka supaya jamaah sholat dengan teduh.`],
+ x:`Hitung berapa payung yang bisa kamu lihat dari tempatmu berdiri!`},
+{id:'kipas',b:0,a:'kipas',t:`Kipas Kabut`,
+ c:[`Aku tidak bisa terbang, tapi aku menyemburkan awan kecil yang sejuk. Wuuussh! Siapakah aku?`,`Cari di pelataran, di tiang-tiang payung raksasa. Dengarkan suara angin dan rasakan embun dingin di wajahmu.`,`Bentukku bulat seperti kipas angin, dipasang tinggi di tiang.`],
+ f:[`Ada <b>436 kipas kabut</b> di pelataran Masjid Nabawi! Kipas ini menyemburkan butiran air yang sangat halus, lebih kecil dari tetes hujan.`,`Saat butiran air itu menguap di udara panas, udara di sekitarnya jadi lebih sejuk. Itu sebabnya wajahmu terasa adem walau cuaca panas!`],
+ x:`Berdiri sebentar di dekat kipas kabut. Wajahmu terasa basah, atau hanya sejuk?`},
+{id:'lantai',b:0,a:'lantai',t:`Lantai Marmer Sejuk`,
+ c:[`Aku putih bersih dan diinjak ribuan orang setiap hari. Walau matahari terik, aku tidak terlalu panas. Siapakah aku?`,`Lihat ke bawah kakimu, di pelataran masjid.`,`Aku tersusun dari kotak-kotak batu putih yang mengilap.`],
+ f:[`Lantai pelataran Masjid Nabawi terbuat dari marmer istimewa bernama <b>marmer Thassos</b>, dari sebuah pulau di negeri Yunani.`,`Warnanya sangat putih sehingga <b>memantulkan sinar matahari</b>, jadi tidak menyimpan panas seperti batu biasa. Luas marmer ini sekitar <b>117.000 meter persegi</b>, kira-kira seluas 16 lapangan sepak bola!`],
+ x:`Sentuh lantai di bawah payung dengan tanganmu, lalu lantai yang terkena matahari. Mana yang lebih dingin?`},
+{id:'merpati',b:0,a:'merpati',t:`Merpati Madinah`,
+ c:[`Aku burung abu-abu. Leherku berkilau hijau dan ungu kalau kena cahaya. Aku suka berjalan-jalan sambil mematuk. Siapakah aku?`,`Cari di pelataran terbuka di sekitar masjid, terutama di pagi hari.`,`Kalau kamu melihat banyak burung terbang bersama, mungkin itu aku dan teman-temanku!`],
+ f:[`Madinah adalah <b>kota suci</b>. Nabi Muhammad ﷺ bersabda bahwa di Madinah pohonnya tidak boleh ditebang dan hewan buruannya tidak boleh diganggu (HR Muslim).`,`Karena itu, burung-burung di sini bisa hidup dengan tenang. Kita juga harus menjaga mereka.`],
+ x:`Hitung merpati yang kamu lihat. Ingat, jangan dikejar ya!`},
+{id:'zamzam',b:0,a:'zamzam',t:`Air Zamzam`,
+ c:[`Aku air istimewa yang datang dari jauh, dari kota Makkah. Kamu bisa meminumku di pelataran. Siapakah aku?`,`Cari tong-tong air dengan keran kecil di dekat pintu dan tiang.`,`Aku tong air dengan keran kecil, ada tulisan Zamzam.`],
+ f:[`Air Zamzam berasal dari sumur dekat Ka'bah di Makkah. Setiap hari air ini dibawa dengan <b>truk tangki</b> sejauh lebih dari 400 kilometer ke Madinah, lalu <b>diperiksa dulu</b> kebersihannya sebelum dibagikan.`,`Di Masjid Nabawi dan pelatarannya ada <b>lebih dari 10.000 tempat minum Zamzam</b>!`],
+ x:`Minum Zamzam sambil duduk dan membaca bismillah, lalu berdoa untuk keluargamu.`},
+{id:'menara',b:0,a:'menara',t:`Menara Masjid`,
+ c:[`Aku tinggi dan langsing, di puncakku ada bulan sabit emas. Siapakah aku?`,`Dari pelataran, lihat ke langit. Aku berdiri di beberapa sudut dan pintu masjid.`,`Bentukku seperti pensil raksasa dengan beberapa cincin balkon.`],
+ f:[`Masjid Nabawi punya <b>10 menara</b>. Yang paling tinggi sekitar <b>104 meter</b>, kira-kira setinggi 30 rumah yang ditumpuk!`,`Di zaman Nabi, masjid ini belum punya menara sama sekali. Menara baru dibangun puluhan tahun kemudian.`],
+ x:`Berapa menara yang bisa kamu lihat dari tempatmu? Hitung bersama ayah/ibu!`},
+{id:'kubah',b:0,a:'kubah',t:`Kubah Hijau`,
+ c:[`Aku bulat seperti mangkuk terbalik dan berwarna hijau. Aku berada tinggi di atas atap masjid. Siapakah aku?`,`Aku berada di bagian depan masjid, di atas sebuah kamar yang sangat istimewa. Lihat ke atas atap!`,`Bentukku kubah bulat dengan tiang emas kecil di puncaknya.`],
+ f:[`Di bawah Kubah Hijau ada <b>kamar Aisyah</b>, tempat Nabi Muhammad ﷺ dimakamkan bersama dua sahabat beliau, <b>Abu Bakar dan Umar</b>.`,`Kubah pertama di tempat ini dibuat dari kayu pada tahun 1279. Warnanya dulu pernah putih dan biru. Sejak tahun <b>1837</b> kubah ini dicat hijau.`,`Nabi sangat dicintai. Dulu beliau berkhutbah sambil bersandar pada sebatang pohon kurma. Saat mimbar baru dibuat, batang kurma itu <b>menangis seperti anak kecil</b> karena rindu kepada Nabi, sampai Nabi turun dan mengusapnya (HR Bukhari).`],
+ x:`Ucapkan shalawat untuk Nabi bersama ayah/ibu: Allahumma shalli 'ala Muhammad.`},
+{id:'sandal',b:0,a:'👟',t:`Rak Sandal`,
+ c:[`Aku lemari tanpa pintu. Isiku bukan baju, tapi sandal dan sepatu. Siapakah aku?`,`Cari di dekat pintu masuk masjid, sebelum karpet sholat.`,`Aku rak bertingkat dengan banyak kotak kecil.`],
+ f:[`Sebelum masuk masjid, kita <b>melepas alas kaki</b> supaya karpet tempat sujud tetap bersih.`,`Di Masjid Nabawi ada <b>lebih dari seribu rak sandal</b>! Karena jamaahnya sangat banyak, sandal yang disimpan sembarangan bisa susah dicari lagi.`],
+ x:`Simpan sandalmu di rak, lalu ingat letaknya. Kalau raknya bernomor, ingat juga nomornya!`},
+{id:'nomor',b:0,a:'🔢',t:`Pintu Bernomor`,
+ c:[`Aku punya angka besar. Tanpa aku, jamaah bisa tersesat dan lupa jalan pulang. Siapakah aku?`,`Lihat di samping atau di atas pintu-pintu masjid.`,`Aku papan berisi angka, dipasang di dekat pintu.`],
+ f:[`Masjid Nabawi punya <b>86 pintu</b>, dan <b>setiap pintu punya nomor</b> yang dipasang di sampingnya.`,`Karena masjid ini sangat luas, nomor pintu adalah penolong terbaik. Banyak keluarga janjian bertemu dengan menyebut nomor pintu.`],
+ x:`Ingat nomor pintu tempat kita masuk tadi. Saat pulang nanti, kamu yang jadi penunjuk jalan!`},
+{id:'bersih',b:0,a:'🧹',t:`Petugas Kebersihan`,
+ c:[`Aku bekerja siang dan malam supaya masjid tetap bersih dan wangi. Siapakah aku?`,`Lihat orang-orang berseragam yang membawa sapu, lap, atau alat pel di pelataran.`,`Aku orang yang memegang sapu atau mendorong troli kebersihan.`],
+ f:[`Sekitar <b>1.500 petugas</b> membersihkan Masjid Nabawi, pelataran, dan atapnya <b>sepanjang hari dan malam</b>.`,`Nabi Muhammad ﷺ bersabda: <b>"Bersuci adalah sebagian dari iman."</b> (HR Muslim). Menjaga kebersihan masjid termasuk amal yang baik.`],
+ x:`Ucapkan "Syukran!" (artinya terima kasih) sambil tersenyum kepada seorang petugas kebersihan.`},
+
+/* ---------- BAB 2: Pintu & jalan ---------- */
+{id:'kanan',b:1,a:'🦶',t:`Kaki Kanan`,
+ c:[`Aku bagian tubuhmu. Saat masuk masjid, akulah yang melangkah duluan. Siapakah aku?`,`Berdirilah di depan pintu masjid, lalu lihat ke bawah.`,`Ada lima jari kecil di ujungku.`],
+ f:[`Nabi Muhammad ﷺ suka <b>mendahulukan yang kanan</b> untuk hal-hal baik: memakai sandal, bersisir, dan bersuci (HR Bukhari dan Muslim).`,`Saat masuk masjid, Nabi mengajarkan doa: <b>"Allahummaftah li abwaba rahmatik."</b> Artinya: Ya Allah, bukakan untukku pintu-pintu rahmat-Mu (HR Muslim).`],
+ x:`Masuk masjid dengan kaki kanan sambil membaca doa masuk masjid bersama ayah/ibu.`},
+{id:'salam',b:1,a:'salam',t:`Bab As-Salam`,
+ c:[`Namaku artinya kedamaian. Aku adalah pintu nomor satu. Siapakah aku?`,`Aku ada di sisi barat masjid, arah matahari terbenam. Cari papan pintu bertuliskan angka 1.`,`Aku pintu dengan papan bertuliskan angka 1.`],
+ f:[`Bab As-Salam adalah <b>pintu nomor 1</b>. Banyak jamaah masuk lewat pintu ini lalu berjalan pelan untuk <b>mengucapkan salam kepada Nabi Muhammad ﷺ</b> dan dua sahabatnya.`,`Salam artinya damai. Saat kita berkata Assalamu'alaikum, kita mendoakan: semoga kedamaian untukmu!`],
+ x:`Ucapkan Assalamu'alaikum kepada ayah dan ibu, lalu cari angka 1 di papan pintunya.`},
+{id:'fahd',b:1,a:'fahd',t:`Pintu Raja Fahd`,
+ c:[`Aku pintu paling besar di Masjid Nabawi. Dua menara tinggi menjagaku di kanan dan kiri. Siapakah aku?`,`Aku ada di sisi utara masjid. Di atasku ada beberapa kubah kecil.`,`Aku gerbang lebar dengan banyak daun pintu berjajar.`],
+ f:[`Pintu Raja Fahd adalah <b>pintu terbesar</b> di Masjid Nabawi. Pintu ini punya <b>tujuh daun pintu</b> sekaligus dan di atasnya ada <b>lima kubah kecil</b>.`,`Di kanan-kirinya berdiri dua menara setinggi sekitar <b>104 meter</b>, menara tertinggi di masjid ini.`],
+ x:`Hitung kubah kecil di atas pintu. Benarkah ada lima?`},
+{id:'baqi',b:1,a:'🚪',t:`Bab Al-Baqi'`,
+ c:[`Aku pintu di sisi timur masjid. Namaku sama dengan nama sebuah pemakaman tua di depanku. Siapakah aku?`,`Pergilah ke sisi timur pelataran, ke arah matahari terbit.`,`Aku pintu besar di sisi timur, berhadapan dengan Bab As-Salam di sisi seberang.`],
+ f:[`Bab Al-Baqi' ada di sisi timur, di seberang Bab As-Salam. Setelah mengucapkan salam kepada Nabi, banyak jamaah <b>keluar lewat pintu ini</b>.`,`Di depannya ada <b>Baqi'</b>, pemakaman tempat banyak keluarga dan sahabat Nabi beristirahat. Nabi sering mendoakan mereka.`],
+ x:`Cari papan nama pintunya. Lalu tunjuk: di mana arah matahari terbit?`},
+{id:'eskalator',b:1,a:'eskalator',t:`Tangga Berjalan`,
+ c:[`Aku tangga, tapi kamu tidak perlu melangkah. Aku bergerak sendiri membawamu turun ke bawah tanah. Siapakah aku?`,`Cari bangunan kecil beratap di tengah atau di tepi pelataran. Dari situ orang turun ke bawah.`,`Bentukku tangga miring dengan pegangan di kanan dan kiri.`],
+ f:[`Di <b>bawah pelataran</b> Masjid Nabawi ada ruangan besar berisi tempat wudhu dan toilet. Jamaah turun ke sana dengan <b>eskalator dan lift</b>.`,`Masjid ini punya sekitar <b>180 eskalator</b> dan <b>25 lift</b>. Ada ruangan raksasa yang tersembunyi di bawah kakimu!`],
+ x:`Naik eskalator sambil berpegangan dan berdiri di tengah anak tangga. Jangan duduk atau berlari ya!`},
+{id:'wudhu',b:1,a:'💧',t:`Tempat Wudhu`,
+ c:[`Di sini orang membasuh tangan, wajah, dan kaki sebelum sholat. Siapakah aku?`,`Turunlah ke bawah pelataran bersama ayah atau ibu. Ikuti tanda bergambar tetes air.`,`Aku deretan keran air dengan tempat duduk kecil di depannya.`],
+ f:[`Nabi Muhammad ﷺ bersabda, ketika seorang muslim berwudhu, <b>dosa-dosanya ikut keluar bersama tetesan air</b> (HR Muslim).`,`Nabi juga <b>hemat air</b>. Beliau berwudhu hanya dengan satu mud air, kira-kira sepenuh dua telapak tangan orang dewasa (HR Bukhari dan Muslim).`],
+ x:`Berwudhu dengan urutan yang benar, dan matikan keran saat tidak dipakai. Hemat air!`},
+{id:'perak',b:1,a:'perak',t:`Kubah Perak`,
+ c:[`Kubah Hijau punya tetangga. Aku juga kubah, tapi warnaku seperti perak yang berkilau. Siapakah aku?`,`Cari Kubah Hijau dulu, lalu lihat kubah-kubah lain di dekatnya.`,`Bentukku kubah bulat yang warnanya keperakan.`],
+ f:[`Atap Masjid Nabawi punya <b>banyak kubah</b>. Ada kubah yang diam, dan ada <b>27 kubah yang bisa digeser</b> di atas rel.`,`Di dekat Kubah Hijau ada <b>kubah berwarna perak</b>. Dulu kubah di tempat itu terbuat dari kayu, lalu diganti dengan kubah keperakan seperti yang kamu lihat sekarang.`],
+ x:`Bandingkan Kubah Hijau dan Kubah Perak. Mana yang lebih tinggi menurutmu?`},
+{id:'angka',b:1,a:'angka',t:`Angka Arab`,
+ c:[`Aku angka, tapi bentukku berbeda dengan angka di bukumu. Satuku seperti garis tegak, limaku seperti lingkaran kecil. Siapakah aku?`,`Lihat papan nomor pintu atau papan petunjuk jalan di pelataran.`,`Bentukku seperti ini: ١ ٢ ٣ ٤ ٥`],
+ f:[`Angka 1, 2, 3 yang kita pakai setiap hari disebut <b>angka Arab</b>. Orang Eropa dulu mempelajarinya dari para <b>ilmuwan Muslim</b>, yang mengembangkannya dari angka India.`,`Di negeri Arab, angka juga sering ditulis seperti ini: <b>١ ٢ ٣ ٤ ٥</b>. Artinya tetap satu, dua, tiga, empat, lima!`],
+ x:`Kalau ada angka Arab di papan, coba temukan ١ (satu) dan ٥ (lima). Ingat: ٢ = 2, ٣ = 3, ٤ = 4.`},
+{id:'petugas',b:1,a:'🙋',t:`Petugas Bantuan`,
+ c:[`Kalau kamu bingung atau tersesat, akulah yang siap menolong. Siapakah aku?`,`Cari meja atau pos kecil di pelataran, atau petugas berseragam yang berjaga.`,`Aku orang berseragam yang berdiri di pos penjagaan.`],
+ f:[`Di pelataran Masjid Nabawi ada sekitar <b>20 titik pelayanan</b> dengan petugas yang membantu jamaah, misalnya yang tersesat atau butuh kursi roda.`,`Meminta tolong kepada petugas itu tidak apa-apa. Itu cara yang <b>berani dan pintar</b> saat kita bingung.`],
+ x:`Tanya ayah/ibu: kalau aku terpisah, aku harus minta tolong kepada siapa? Tunjuk petugasnya bersama-sama.`},
+{id:'kursiroda',b:1,a:'♿',t:`Kursi Roda`,
+ c:[`Aku kursi yang punya roda. Aku membantu orang yang sulit berjalan. Siapakah aku?`,`Lihat jamaah yang sudah tua atau sedang sakit di pelataran.`,`Bentukku kursi dengan dua roda besar di samping.`],
+ f:[`Masjid Nabawi menyediakan <b>ratusan kursi roda</b> untuk jamaah lanjut usia dan yang sedang sakit, supaya semua orang bisa beribadah.`,`Islam mengajarkan kita <b>menolong orang yang lemah</b>. Memberi jalan untuk orang lain juga termasuk kebaikan.`],
+ x:`Kalau ada kursi roda lewat, minggir dan beri jalan sambil tersenyum.`},
+
+/* ---------- BAB 3: Waktu, alam & kebaikan ---------- */
+{id:'buka',b:2,a:'payung',t:`Payung Membuka`,
+ c:[`Pagi-pagi aku bangun, lalu merentangkan tangan lebar-lebar. Siapakah aku?`,`Datang ke pelataran setelah sholat Subuh, saat langit mulai terang. Lihat ke atas!`,`Aku payung raksasa yang pelan-pelan mekar seperti bunga.`],
+ f:[`Payung-payung raksasa biasanya <b>membuka setelah Subuh</b>, saat matahari mulai naik. Waktunya bisa berubah sesuai musim.`,`Semua payung membuka bersama-sama. Pemandangan ini disukai banyak jamaah dan sering direkam!`],
+ x:`Tirukan payung membuka: mulai dari tangan di bawah, lalu angkat pelan-pelan sampai terbuka lebar.`},
+{id:'tutup',b:2,a:'payung',t:`Payung Menutup`,
+ c:[`Sore hari aku mengantuk, lalu melipat tanganku rapat-rapat. Siapakah aku?`,`Lihat ke atas pelataran menjelang atau sesudah Maghrib.`,`Aku payung yang terlipat, jadi seperti tiang tinggi yang ramping.`],
+ f:[`Payung biasanya <b>ditutup sekitar waktu Maghrib</b>. Saat tertutup, langit malam di atas pelataran terlihat lagi.`,`Payung yang tertutup terlihat seperti tiang tinggi berjajar. Mirip pohon yang daunnya dilipat!`],
+ x:`Payung yang tertutup mirip apa menurutmu? Ceritakan kepada ayah/ibu.`},
+{id:'azan',b:2,a:'menara',t:`Suara Azan`,
+ c:[`Aku tidak bisa dilihat, tapi bisa didengar dari jauh. Aku memanggil semua orang untuk sholat. Siapakah aku?`,`Diam sebentar dan dengarkan, terutama menjelang waktu sholat.`,`Aku suara merdu yang dimulai dengan "Allahu Akbar".`],
+ f:[`Di zaman Nabi, azan dikumandangkan oleh <b>Bilal bin Rabah</b>, sahabat yang suaranya keras dan merdu.`,`Karena belum ada menara, Bilal azan Subuh dari <b>atap rumah tertinggi</b> di dekat masjid, milik seorang perempuan dari Bani Najjar (HR Abu Dawud).`],
+ x:`Saat azan berkumandang, ulangi kalimat yang diucapkan muadzin dengan pelan. Nabi mengajarkannya (HR Bukhari dan Muslim).`},
+{id:'bayangan',b:2,a:'👤',t:`Bayanganmu`,
+ c:[`Aku selalu mengikutimu, tapi aku tidak bisa bicara. Kalau matahari bersinar, aku muncul di dekat kakimu. Siapakah aku?`,`Berdirilah sebentar di tempat terkena matahari, lalu lihat ke lantai.`,`Bentukku sama denganmu, tapi warnaku gelap.`],
+ f:[`Di Madinah, saat tengah hari matahari selalu berada di <b>langit sebelah selatan</b>. Jadi bayanganmu menunjuk ke <b>utara</b>.`,`Makkah ada di selatan Madinah. Artinya, saat siang hari, <b>arah kiblat kira-kira berlawanan dengan arah bayanganmu</b>! Bayangan bisa jadi kompas.`],
+ x:`Siang hari, lihat ke mana bayanganmu menunjuk. Lalu balik badan: kamu sedang menghadap kira-kira ke arah kiblat! (Jangan lama-lama di bawah terik ya.)`},
+{id:'senja',b:2,a:'🌇',t:`Matahari Terbenam`,
+ c:[`Aku bola besar yang bersinar. Sore hari aku turun pelan-pelan dan langit jadi oranye. Siapakah aku?`,`Menjelang Maghrib, lihat ke arah sisi Bab As-Salam, ke barat.`,`Aku bola oranye di ujung langit.`],
+ f:[`Matahari selalu <b>terbit di timur dan terbenam di barat</b>. Saat matahari terbenam, <b>waktu sholat Maghrib</b> tiba.`,`Di arah barat inilah ada Bab As-Salam, dan lebih jauh lagi ada <b>Masjid Ghamamah</b>.`],
+ x:`Tunjuk arah barat. Lalu tunjuk arah sebaliknya: itu timur, tempat matahari terbit besok pagi.`},
+{id:'malam',b:2,a:'🌙',t:`Pelataran di Malam Hari`,
+ c:[`Siang hari aku ramai di bawah matahari. Malam hari aku tetap ramai, tapi di bawah bulan dan lampu. Siapakah aku?`,`Datanglah ke pelataran setelah Isya bersama ayah/ibu.`,`Aku lantai putih yang berkilau diterangi lampu.`],
+ f:[`Masjid Nabawi <b>buka 24 jam</b>. Bahkan tengah malam pun masih ada orang yang sholat, membaca Al-Qur'an, dan berdoa.`,`Malam hari udara lebih sejuk. Lantai marmer putih memantulkan cahaya lampu sehingga pelataran tampak terang.`],
+ x:`Cari bulan di langit. Bentuknya bulat, setengah, atau sabit?`},
+{id:'negeri',b:2,a:'🌍',t:`Jamaah dari Negeri Lain`,
+ c:[`Kami datang dari banyak negeri. Bahasa dan wajah kami berbeda-beda, tapi kami sholat menghadap kiblat yang sama. Siapakah kami?`,`Lihat orang-orang di pelataran. Dengarkan bahasa mereka dan lihat pakaiannya.`,`Kami orang-orang dengan pakaian dan warna kulit yang berbeda-beda.`],
+ f:[`Allah berfirman bahwa Dia menciptakan manusia <b>berbangsa-bangsa dan bersuku-suku supaya saling mengenal</b> (QS Al-Hujurat: 13).`,`Di Masjid Nabawi, orang dari seluruh dunia sholat bersama di barisan yang sama.`],
+ x:`Tersenyum dan ucapkan Assalamu'alaikum kepada seseorang dari negeri lain. Nabi bersabda: senyummu kepada saudaramu adalah sedekah (HR Tirmidzi).`},
+{id:'teman',b:2,a:'🧒',t:`Teman Seusiamu`,
+ c:[`Aku kecil sepertimu. Aku juga sedang berkunjung ke Masjid Nabawi bersama keluargaku. Siapakah aku?`,`Lihat ke sekelilingmu di pelataran. Cari yang tingginya kira-kira sama denganmu.`,`Aku anak kecil yang sedang bersama ayah atau ibunya.`],
+ f:[`Di zaman Nabi, anak-anak juga ikut ke masjid. Nabi pernah <b>memendekkan sholatnya</b> karena mendengar seorang bayi menangis, supaya ibunya tidak cemas (HR Bukhari).`,`Nabi sangat <b>sayang kepada anak-anak</b>. Beliau sering memberi salam kepada mereka.`],
+ x:`Dengan izin ayah/ibu, ucapkan salam kepada anak lain dan tanyakan namanya.`},
+{id:'sepuh',b:2,a:'👴',t:`Orang Tua yang Bisa Dibantu`,
+ c:[`Rambutku sudah putih dan langkahku pelan. Aku senang kalau ada anak baik yang menolongku. Siapakah aku?`,`Lihat jamaah yang sudah lanjut usia di pelataran, misalnya yang berjalan dengan tongkat.`,`Aku kakek atau nenek yang berjalan perlahan.`],
+ f:[`Nabi Muhammad ﷺ bersabda: <b>"Bukan termasuk golongan kami orang yang tidak menyayangi yang muda dan tidak menghormati yang tua."</b> (HR Tirmidzi)`,`Menolong orang tua adalah amal yang sangat disukai Allah.`],
+ x:`Bersama ayah/ibu, tawarkan bantuan kecil: beri jalan, ambilkan air Zamzam, atau tersenyum dan beri salam.`},
+{id:'sampah',b:2,a:'🗑️',t:`Tempat Sampah`,
+ c:[`Mulutku selalu terbuka, tapi aku tidak makan nasi. Aku menelan gelas bekas dan bungkus jajan. Siapakah aku?`,`Cari di dekat tong Zamzam atau di pinggir pelataran.`,`Aku kotak atau tong dengan lubang di atasnya.`],
+ f:[`Nabi Muhammad ﷺ bersabda bahwa <b>menyingkirkan gangguan dari jalan adalah sedekah</b> (HR Bukhari dan Muslim).`,`Masjid yang bersih membuat semua orang nyaman beribadah. Kita juga bisa ikut menjaganya!`],
+ x:`Buang gelas Zamzam bekasmu ke tempat sampah. Kalau melihat sampah kecil, ambil dengan tisu dan buang juga.`},
+
+/* ---------- BAB 4: Di sekitar masjid ---------- */
+{id:'ghamamah',b:3,a:'🕌',t:`Masjid Ghamamah`,
+ c:[`Namaku artinya awan. Aku masjid kecil yang cantik, tidak jauh dari Masjid Nabawi. Siapakah aku?`,`Keluar dari Bab As-Salam, lalu berjalan ke arah barat kira-kira 500 meter bersama ayah/ibu.`,`Aku masjid putih dengan beberapa kubah kecil berwarna gelap.`],
+ f:[`Di tempat inilah Nabi Muhammad ﷺ <b>sholat Idul Fitri dan Idul Adha</b>, dan juga <b>sholat meminta hujan</b>.`,`Namanya Ghamamah, artinya <b>awan</b>. Diceritakan, suatu hari ada awan yang menaungi Nabi di tempat ini. Inilah juga tempat terakhir Nabi sholat Id sebelum wafat.`],
+ x:`Hitung kubah Masjid Ghamamah. Lalu berdoa supaya Allah menurunkan hujan yang membawa kebaikan.`},
+{id:'saqifah',b:3,a:'🌴',t:`Saqifah Bani Sa'idah`,
+ c:[`Dulu aku serambi beratap milik suku Bani Sa'idah. Di sini para sahabat pernah berkumpul untuk memilih pemimpin. Siapakah aku?`,`Pergilah ke sisi barat laut Masjid Nabawi, kira-kira 200 meter. Tanyakan petugas kalau bingung.`,`Aku tempat bersejarah. Cari papan namanya, atau tanyakan kepada petugas.`],
+ f:[`Saqifah artinya <b>serambi beratap</b>. Setelah Nabi wafat, para sahabat berkumpul di sini dan <b>membaiat Abu Bakar</b> sebagai khalifah pertama.`,`Setelah Abu Bakar, umat Islam dipimpin oleh <b>Umar, Utsman, dan Ali</b>.`],
+ x:`Sebutkan empat khalifah dengan berurutan: Abu Bakar, Umar, Utsman, Ali. Bisa tanpa melihat?`},
+{id:'museum',b:3,a:'🏛️',t:`Museum Masjid Nabawi`,
+ c:[`Aku gedung yang menyimpan cerita dan benda-benda tua tentang Masjid Nabawi. Siapakah aku?`,`Cari di pelataran sebelah selatan masjid.`,`Aku bangunan dengan pintu masuk dan papan bertuliskan museum.`],
+ f:[`Museum Masjid Nabawi berada di <b>pelataran selatan</b> dan luasnya sekitar <b>2.200 meter persegi</b>.`,`Di sini kamu bisa melihat bagaimana masjid ini tumbuh, dari masjid kecil berdinding <b>bata lumpur dan bertiang batang kurma</b> di zaman Nabi, sampai seluas sekarang.`],
+ x:`Kalau masuk museum, cari benda yang menurutmu paling tua. Ceritakan kepada ayah/ibu.`},
+{id:'sirah',b:3,a:'📜',t:`Museum Sirah Nabawi`,
+ c:[`Aku museum yang bercerita tentang kehidupan Nabi Muhammad ﷺ. Di dalamku ada rumah-rumahan dan masjid mini. Siapakah aku?`,`Aku ada di sebelah selatan Masjid Nabawi.`,`Aku gedung museum dengan banyak layar dan maket kecil.`],
+ f:[`Museum ini menceritakan <b>kehidupan dan akhlak Nabi</b>. Ada <b>maket mini</b> masjid dan tempat bersejarah, misalnya <b>Masjid Quba</b> dan <b>Masjid Qiblatain</b>.`,`Masjid Quba adalah <b>masjid pertama</b> yang dibangun Nabi ketika hijrah ke Madinah.`],
+ x:`Cari maket Masjid Quba. Berapa menaranya?`},
+{id:'hilang',b:3,a:'🆘',t:`Kantor Anak Hilang`,
+ c:[`Kalau ada anak yang terpisah dari keluarganya, di sinilah mereka dijaga sampai dijemput. Siapakah aku?`,`Tanyakan kepada petugas. Kantor utamanya ada di dekat dinding Baqi', di seberang pintu pelataran nomor 34C.`,`Aku kantor kecil dengan petugas yang ramah.`],
+ f:[`Masjid Nabawi punya <b>kantor khusus</b> untuk anak dan barang yang hilang. Ada juga <b>pusat anak di pelataran utara</b>.`,`Di beberapa pos pelayanan, petugas kadang membagikan <b>gelang pengaman</b> untuk anak-anak dan orang tua.`],
+ x:`Hafalkan nama ayah, nama ibu, dan nama hotel. Kalau terpisah: berhenti di tempat, lalu minta tolong kepada petugas.`},
+{id:'kumpul',b:3,a:'📍',t:`Titik Kumpul Keluarga`,
+ c:[`Aku tempat yang kita sepakati bersama. Kalau ada yang terpisah, semua datang ke sini. Siapakah aku?`,`Pilih bersama ayah/ibu: sebuah pintu bernomor atau benda yang mudah diingat di dekatnya.`,`Aku tempat yang mudah dilihat dan diingat.`],
+ f:[`Keluarga yang punya <b>titik kumpul</b> bisa lebih cepat bertemu lagi kalau terpisah di tempat ramai.`,`Pilihlah tempat yang punya tanda jelas, misalnya <b>nomor pintu</b>, lalu ucapkan bersama-sama sampai hafal.`],
+ x:`Pilih titik kumpul keluargamu, lalu ucapkan namanya 3 kali. Besok, coba sebutkan lagi tanpa dibantu!`},
+{id:'uhud',b:3,a:'⛰️',t:`Arah Gunung Uhud`,
+ c:[`Aku gunung besar di utara Madinah. Nabi bersabda bahwa aku mencintai kalian dan kalian mencintaiku. Siapakah aku?`,`Pergi ke pelataran utara, dekat Pintu Raja Fahd. Gunungnya jauh di depan sana, kira-kira 4 sampai 5 kilometer.`,`Aku gunung panjang berwarna kemerahan.`],
+ f:[`Nabi Muhammad ﷺ bersabda: <b>"Uhud adalah gunung yang mencintai kita dan kita mencintainya."</b> (HR Bukhari dan Muslim)`,`Gunung Uhud ada sekitar <b>4 sampai 5 kilometer di utara</b> Masjid Nabawi. Di kaki gunung ini pernah terjadi Perang Uhud.`],
+ x:`Tunjuk arah utara. Ingat petunjuk bayangan: siang hari bayanganmu menunjuk ke utara!`},
+{id:'quba',b:3,a:'🕌',t:`Arah Masjid Quba`,
+ c:[`Aku masjid pertama yang dibangun Nabi. Aku ada di selatan Masjid Nabawi. Siapakah aku?`,`Berdiri di pelataran selatan, lalu menghadap ke selatan. Aku ada kira-kira 3 kilometer di depan sana.`,`Aku masjid putih dengan empat menara tinggi.`],
+ f:[`Masjid Quba adalah <b>masjid pertama</b> yang dibangun Nabi Muhammad ﷺ saat hijrah ke Madinah.`,`Nabi suka <b>berkunjung ke Quba setiap hari Sabtu</b>, kadang berjalan kaki, kadang naik kendaraan (HR Bukhari dan Muslim).`],
+ x:`Tunjuk arah selatan. Kalau kalian akan ke Quba, tanyakan kepada ayah/ibu: hari apa kita ke sana?`},
+{id:'kiblat',b:3,a:'🧭',t:`Arah Kiblat`,
+ c:[`Semua orang yang sholat menghadap ke arahku. Aku menunjuk ke Ka'bah di Makkah. Siapakah aku?`,`Lihat barisan jamaah yang sedang sholat. Mereka semua menghadap ke arah yang sama.`,`Aku arah, bukan benda. Ikuti arah wajah orang yang sujud.`],
+ f:[`Dulu umat Islam sholat menghadap <b>Baitul Maqdis</b> di Palestina. Lalu Allah memerintahkan untuk <b>menghadap Ka'bah</b> (QS Al-Baqarah: 144).`,`Perintah itu turun ketika Nabi sedang di Madinah. Masjid tempat peristiwa itu dinamai <b>Masjid Qiblatain</b>, artinya masjid dua kiblat.`],
+ x:`Tunjuk arah kiblat dari tempatmu. Cocokkan dengan arah sholat orang-orang di dekatmu!`},
+{id:'golf',b:3,a:'🛺',t:`Mobil Listrik Kecil`,
+ c:[`Aku mobil kecil tanpa pintu. Aku tidak berisik dan tidak berasap. Aku mengantar jamaah yang lelah. Siapakah aku?`,`Lihat jalur di tepi pelataran. Kadang aku lewat pelan-pelan.`,`Aku mobil mungil beratap dengan beberapa kursi.`],
+ f:[`Di sekitar Masjid Nabawi ada <b>mobil listrik kecil</b> seperti mobil golf. Mobil ini mengantar jamaah lanjut usia dan yang sulit berjalan melintasi pelataran.`,`Karena listrik, mobil ini <b>tidak mengeluarkan asap</b>, jadi udara di pelataran tetap bersih.`],
+ x:`Kalau mobil kecil itu lewat, minggir dulu. Berapa rodanya? Berapa orang yang bisa naik?`},
+
+/* ---------- BAB 5: Detektif ahli ---------- */
+{id:'hitungkipas',b:4,a:'kipas',t:`Detektif Kipas`,
+ c:[`Misi detektif! Pilih satu tiang payung, lalu cari semua kipas kabut di tiang itu. Berapa jumlahnya?`,`Lihat tiang payung dari dekat. Kipasnya dipasang tinggi.`,`Cari bulatan kipas di tiang payung.`],
+ f:[`Ada <b>436 kipas kabut</b> untuk <b>250 payung</b>. Coba pikir: apakah setiap tiang punya jumlah kipas yang sama?`,`Detektif hebat tidak menebak. Detektif <b>melihat sendiri dan menghitung dengan teliti</b>.`],
+ x:`Bandingkan dua tiang yang berbeda. Jumlah kipasnya sama atau beda?`},
+{id:'pola',b:4,a:'lantai',t:`Pola di Lantai`,
+ c:[`Misi detektif! Lantai pelataran bukan hanya putih. Ada garis, kotak, atau batu berwarna lain. Bisakah kamu menemukannya?`,`Jalan pelan-pelan dan lihat lantai di bawah payung dan di tepi pelataran.`,`Cari bentuk yang berulang: garis, kotak, atau bentuk lain.`],
+ f:[`Hiasan masjid sering memakai <b>pola geometri</b>: bentuk yang diulang-ulang dengan rapi, seperti bintang, segi delapan, dan kotak.`,`Seniman Muslim dulu membuat pola yang indah hanya dengan <b>penggaris dan jangka</b>!`],
+ x:`Gambar pola yang kamu temukan dengan jarimu di udara, lalu minta ayah/ibu menebaknya.`},
+{id:'besar',b:4,a:'🔢',t:`Nomor Pintu Terbesar`,
+ c:[`Misi detektif! Dari semua papan nomor pintu yang bisa kamu temukan, nomor berapa yang paling besar?`,`Jalan menyusuri pelataran bersama ayah/ibu sambil membaca papan nomor pintu.`,`Cari papan angka di dekat pintu.`],
+ f:[`Masjid Nabawi punya <b>86 pintu bernomor</b>. Nomornya diatur berurutan supaya jamaah mudah menemukan jalan.`,`Membaca nomor dan mengurutkannya adalah latihan berhitung yang seru!`],
+ x:`Catat dalam ingatan nomor terbesar yang kamu temukan hari ini. Besok, bisakah kamu menemukan yang lebih besar?`},
+{id:'huruf',b:4,a:'🔠',t:`Pintu Berhuruf`,
+ c:[`Misi detektif! Ada pintu yang nomornya punya huruf di belakangnya, seperti 21A atau 34C. Bisakah kamu menemukannya?`,`Pintu-pintu seperti ini ada di pintu pelataran. Baca papan nomor dengan teliti.`,`Cari papan yang berisi angka DAN huruf.`],
+ f:[`Karena pelataran sangat luas, beberapa pintunya diberi <b>angka dan huruf</b>, misalnya <b>21A</b> atau <b>34C</b>.`,`Huruf itu membantu membedakan pintu-pintu yang letaknya berdekatan.`],
+ x:`Temukan satu nomor pintu berhuruf. Hurufnya A, B, C, atau yang lain?`},
+{id:'karpet',b:4,a:'🧶',t:`Karpet Sholat`,
+ c:[`Aku empuk dan berwarna. Aku digelar untuk tempat sujud, lalu digulung lagi. Siapakah aku?`,`Lihat di pelataran menjelang sholat, atau tumpukan gulungan di tepi pelataran.`,`Aku gulungan panjang seperti roti gulung raksasa.`],
+ f:[`Masjid Nabawi punya sekitar <b>25.000 karpet</b>! Setiap hari, sekitar <b>500 karpet dicuci</b> dan disiapkan lagi.`,`Karpet ini membuat jamaah nyaman saat sholat, bahkan di pelataran.`],
+ x:`Kalau melihat karpet, sebutkan warna-warnanya. Hitung ada berapa warna!`},
+{id:'dingin',b:4,a:'zamzam',t:`Zamzam Dingin`,
+ c:[`Misi detektif! Di dekat tong Zamzam, cari tanda yang membedakan air dingin dan air yang tidak dingin.`,`Lihat tulisan atau warna di tong-tong Zamzam.`,`Cari tulisan kecil di tong air.`],
+ f:[`Ada jamaah yang suka Zamzam dingin. Ada juga yang tidak boleh minum air dingin karena sedang sakit tenggorokan.`,`Jadi biasanya ada <b>pilihan air dingin dan tidak dingin</b>. Detektif harus membaca tandanya dengan teliti!`],
+ x:`Kalau menemukan tandanya, coba rasakan keduanya sedikit. Mana yang kamu suka?`},
+{id:'bayanganpayung',b:4,a:'payung',t:`Bayangan Payung`,
+ c:[`Misi detektif! Payung raksasa punya bayangan. Apakah bayangannya diam, atau pelan-pelan berpindah?`,`Pilih satu payung, lalu lihat bayangannya di lantai.`,`Cari bentuk gelap di lantai di bawah payung.`],
+ f:[`Bayangan <b>berpindah</b> karena matahari bergerak di langit dari timur ke barat.`,`Pagi dan sore bayangan lebih <b>panjang</b>. Tengah hari bayangan paling <b>pendek</b>.`],
+ x:`Ingat ujung bayangan payung sekarang. Lihat lagi setelah sholat berikutnya: bergeser ke mana?`},
+{id:'tempathijau',b:4,a:'kubah',t:`Tempat Terbaik Melihat Kubah Hijau`,
+ c:[`Misi detektif! Dari pelataran, cari tempat yang paling jelas untuk melihat Kubah Hijau.`,`Coba berjalan di beberapa bagian pelataran, lalu bandingkan.`,`Cari kubah hijau di atas atap. Dari mana ia terlihat paling jelas?`],
+ f:[`Kubah Hijau ada di bagian <b>masjid lama</b>, di sisi depan dekat kiblat. Dari beberapa sudut, kubahnya tertutup bangunan atau payung.`,`Detektif hebat mencoba <b>beberapa tempat</b> sebelum memutuskan mana yang terbaik.`],
+ x:`Ajak ayah/ibu ke tempat terbaik yang kamu temukan, lalu ucapkan shalawat bersama.`},
+{id:'pulang',b:4,a:'🗺️',t:`Penunjuk Jalan Pulang`,
+ c:[`Misi detektif terbesar! Hari ini kamu yang memimpin jalan dari masjid kembali ke pintu tempat kita masuk.`,`Ingat-ingat: nomor pintu, payung, menara, dan benda-benda yang kita lewati tadi.`,`Cari papan nomor pintu tempat kita masuk.`],
+ f:[`Dulu orang berjalan di gurun dengan melihat <b>gunung dan bintang</b>. Allah berfirman, dengan bintang-bintang mereka mendapat petunjuk (QS An-Nahl: 16).`,`Sekarang kamu memakai <b>nomor pintu dan tanda-tanda</b> di sekitarmu. Itulah keahlian seorang pencari jejak!`],
+ x:`Pimpin ayah/ibu sampai ke pintu tempat masuk tanpa dibantu. Ayah/ibu tetap menggandengmu ya!`},
+{id:'pamit',b:4,a:'⭐',t:`Pamit dari Masjid`,
+ c:[`Ini misi terakhir! Saat keluar masjid, ada kaki yang melangkah duluan dan ada doa yang dibaca. Kaki yang mana?`,`Berdirilah di pintu masjid saat akan keluar.`,`Bukan kaki kanan, tapi kaki yang satunya.`],
+ f:[`Saat keluar masjid, kita melangkah dengan <b>kaki kiri</b> lebih dulu, lalu berdoa: <b>"Allahumma inni as-aluka min fadhlik."</b> Artinya: Ya Allah, aku memohon karunia-Mu (HR Muslim).`,`Kamu sudah menjelajahi Masjid Nabawi dengan mata, telinga, kaki, dan hatimu. <b>MasyaAllah!</b>`],
+ x:`Keluar dengan kaki kiri sambil membaca doa keluar masjid. Lalu peluk ayah dan ibu!`}
 ];
+const TITLES=[
+ {e:'🧭',n:'Penjelajah Cilik',m:'MasyaAllah, kamu sudah menemukan 10 tempat di pelataran Masjid Nabawi!'},
+ {e:'🔍',n:'Pengamat Jeli',m:'Hebat! Kamu sudah mengenal pintu-pintu dan jalan di Masjid Nabawi.'},
+ {e:'☀️',n:'Penjejak Ulung',m:'Kamu memperhatikan matahari, bayangan, dan berbuat baik kepada sesama. Keren!'},
+ {e:'🕌',n:'Sahabat Masjid Nabawi',m:'Kamu sudah mengenal tempat-tempat bersejarah di sekitar Masjid Nabawi.'},
+ {e:'🌟',n:'Bintang Pencari Jejak',m:'Semua 50 misi selesai! Kamu Pencari Jejak Nabawi sejati. Alhamdulillah!'}
+];
+const BAB=['Kenalan dengan pelataran','Pintu & jalan','Waktu, alam & kebaikan','Di sekitar masjid','Detektif ahli'];
+
+const isArt=a=>a in ART;
+const art=a=>isArt(a)?`<svg viewBox="0 0 200 140" aria-hidden="true">${ART[a]}</svg>`:`<span class="emo" aria-hidden="true">${a}</span>`;
+const UNLOCK=8; /* bab k terbuka setelah k*8 stempel, supaya misi yang bergantung waktu bisa dilompati dulu */
 
 const $=s=>document.querySelector(s);
 const ST=(()=>{try{return JSON.parse(localStorage.getItem('jejakNabawi'))||{}}catch(e){return {}}})();ST.got=ST.got||{};ST.name=ST.name||'';
 const save=()=>{try{localStorage.setItem('jejakNabawi',JSON.stringify(ST))}catch(e){}};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const plain=h=>h.replace(/<[^>]+>/g,'').replace(/ﷺ/g,'shallallahu alaihi wasallam');
+const plain=h=>h.replace(/<[^>]+>/g,'').replace(/ﷺ/g,'shallallahu alaihi wasallam').replace(/[١٢٣٤٥]/g,'');
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='id-ID';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
-function show(v){for(const s of['vPas','vMis','vWin'])$('#'+s).hidden=s!==v;hush();scrollTo(0,0)}
+function show(v){for(const s of['vPas','vMis','vWin','vGel'])$('#'+s).hidden=s!==v;hush();scrollTo(0,0)}
+const count=()=>M.filter(m=>ST.got[m.id]).length;
+const open=k=>count()>=k*UNLOCK;
+const nextIdx=()=>M.findIndex(m=>!ST.got[m.id]&&open(m.b));
 
 /* paspor */
 function drawPas(){
- const n=Object.keys(ST.got).length;
+ const n=count(),lv=Math.floor(n/10);
  $('#hello').textContent=`Halo, ${ST.name.trim()||'Penjelajah'}! ${n} dari ${M.length} stempel`;
- $('#zones').innerHTML=ZONES.map((z,k)=>{const ms=M.map((m,i)=>[m,i]).filter(([m])=>m.z===k);
-  return `<div class="zone">${z}<span>${ms.filter(([m])=>ST.got[m.id]).length}/${ms.length}</span></div><div class="stamps">${ms.map(([m,i])=>{const g=ST.got[m.id];
-   return `<button class="st${g?' ok':''}" data-i="${i}" aria-label="${g?esc(m.t):'Misi '+(i+1)}">${g?art(m.id)+`<span class="stars">${'★'.repeat(g)}</span>`:`<span><b>${i+1}</b><br>???</span>`}</button>`}).join('')}</div>`}).join('');
- const nx=M.findIndex(m=>!ST.got[m.id]);
- $('#next').textContent=nx<0?'Semua stempel terkumpul! MasyaAllah':`Mulai misi ${nx+1}`;$('#next').disabled=nx<0;
+ $('#title').innerHTML=lv?`Gelar: <b>${TITLES[lv-1].e} ${TITLES[lv-1].n}</b>`:`Belum punya gelar. Ayo mulai!`;
+ $('#bar').style.width=(lv>=5?100:(n%10)*10)+'%';
+ $('#togo').textContent=lv>=5?'Semua gelar terkumpul! MasyaAllah':`${10-n%10} misi lagi menuju gelar ${TITLES[lv].e} ${TITLES[lv].n}`;
+ $('#zones').innerHTML=BAB.map((z,k)=>{const ms=M.map((m,i)=>[m,i]).filter(([m])=>m.b===k);
+  if(!open(k))return `<div class="zone lock">${TITLES[k].e} Bab ${k+1}: ${z}<span>terkunci</span></div><p class="lockmsg">Kumpulkan ${k*UNLOCK-n} stempel lagi untuk membuka bab ini.</p>`;
+  return `<div class="zone">${TITLES[k].e} Bab ${k+1}: ${z}<span>${ms.filter(([m])=>ST.got[m.id]).length}/${ms.length}</span></div><div class="stamps">${ms.map(([m,i])=>{const g=ST.got[m.id];
+   return `<button class="st${g?' ok':''}" data-i="${i}" aria-label="${g?esc(m.t):'Misi '+(i+1)}">${g?art(m.a)+`<span class="stars">${'★'.repeat(g)}</span>`:`<span><b>${i+1}</b></span>`}</button>`}).join('')}</div>`}).join('');
+ const nx=nextIdx();
+ $('#next').textContent=n>=M.length?'Semua stempel terkumpul! MasyaAllah':nx<0?'Bab berikutnya masih terkunci':`Mulai misi ${nx+1}`;$('#next').disabled=nx<0;
 }
 $('#zones').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;ST.got[M[i].id]?showWin(i,true):openMis(i)});
-$('#next').onclick=()=>{const nx=M.findIndex(m=>!ST.got[m.id]);if(nx>=0)openMis(nx)};
+$('#next').onclick=()=>{const nx=nextIdx();if(nx>=0)openMis(nx)};
 $('#nm').value=ST.name;$('#nm').oninput=e=>{ST.name=e.target.value;save();drawPas()};
 
 /* misi */
-let cur=0,lvl=1;
+let cur=0,lvl=1,before=0;
 const LBL=['PETUNJUK 1','PETUNJUK 2 · ARAH','PETUNJUK 3 · BENTUK'];
 function openMis(i){cur=i;lvl=1;drawMis();show('vMis')}
 function drawMis(){const m=M[cur];
- $('#mSub').textContent=`Misi ${cur+1} · ${ZONES[m.z]} · dibacakan ayah/ibu`;
- $('#clues').innerHTML=m.c.slice(0,lvl).map((c,j)=>`<div class="clue${j<lvl-1?' old':''}"><small>${LBL[j]}</small>${j===2?`<div class="sil">${art(m.id)}</div>`:''}${esc(c)}</div>`).join('');
+ $('#mSub').textContent=`Misi ${cur+1} · Bab ${m.b+1} · dibacakan ayah/ibu`;
+ $('#mT').textContent=m.c[0].startsWith('Misi detektif')||cur===M.length-1?'Misi detektif!':'Siapakah aku?';
+ $('#clues').innerHTML=m.c.slice(0,lvl).map((c,j)=>`<div class="clue${j<lvl-1?' old':''}"><small>${LBL[j]}</small>${j===2?`<div class="sil">${art(m.a)}</div>`:''}${esc(c)}</div>`).join('');
  $('#dots').innerHTML=[0,1,2].map(j=>`<i class="${j<lvl?'on':''}"></i>`).join('');
  $('#more').hidden=lvl>=3;$('#more').textContent=`Butuh petunjuk lagi (sisa ${3-lvl})`;
 }
 $('#say').onclick=()=>speak(M[cur].c[lvl-1]);
 $('#more').onclick=()=>{if(lvl<3){lvl++;drawMis();speak(M[cur].c[lvl-1]);$('#clues').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}};
-$('#found').onclick=()=>{const m=M[cur],st=4-lvl;ST.got[m.id]=Math.max(ST.got[m.id]||0,st);save();confetti();showWin(cur,false)};
+$('#found').onclick=()=>{const m=M[cur],st=4-lvl;before=count();ST.got[m.id]=Math.max(ST.got[m.id]||0,st);save();confetti();showWin(cur,false)};
 $('#mBack').onclick=()=>{drawPas();show('vPas')};
 
 /* ketemu */
 function showWin(i,again){cur=i;const m=M[i],g=ST.got[m.id];
  $('#wSub').textContent=`Misi ${i+1} · ${'★'.repeat(g)}${'☆'.repeat(3-g)}`;
  $('#wT').textContent=again?m.t:`Hebat! Itu ${m.t.toUpperCase()}`;
- $('#wArt').innerHTML=art(m.id);
+ $('#wArt').innerHTML=art(m.a);
  $('#wFact').innerHTML=`<p><b>Tahukah kamu?</b></p>${m.f.map(p=>`<p>${p}</p>`).join('')}`;
  $('#wCh').innerHTML=`<b>Tantangan kecil:</b> ${esc(m.x)}`;
- const nx=M.findIndex(x=>!ST.got[x.id]);
- $('#stamp').textContent=again?'Kembali ke paspor':nx<0?'Lihat paspor penuhku!':'Cap stempel & lanjut';
+ $('#stamp').textContent=again?'Kembali ke paspor':'Cap stempel & lanjut';
+ $('#stamp').dataset.again=again?1:'';
  show('vWin');
 }
 $('#wSay').onclick=()=>{const m=M[cur];speak('Tahukah kamu? '+m.f.join(' ')+' Tantangan kecil: '+m.x)};
-$('#stamp').onclick=()=>{drawPas();show('vPas')};
+$('#stamp').onclick=()=>{const n=count();if(!$('#stamp').dataset.again&&Math.floor(n/10)>Math.floor(before/10))return showGel(Math.floor(n/10)-1);drawPas();show('vPas')};
 $('#wBack').onclick=()=>{drawPas();show('vPas')};
 
+/* gelar */
+function showGel(k){const t=TITLES[k];
+ $('#gSub').textContent=`${(k+1)*10} misi selesai!`;$('#gBadge').textContent=t.e;$('#gName').textContent=t.n;
+ $('#gMsg').innerHTML=`${esc(t.m)}${k<4?` Bab berikutnya: <b>${esc(BAB[k+1])}</b>.`:''}`;
+ $('#gLv').innerHTML=TITLES.map((x,j)=>`<i class="${j<=k?'on':''}" title="${esc(x.n)}">${x.e}</i>`).join('');
+ $('#gGo').textContent=k<4?`Lanjut ke Bab ${k+2}`:'Lihat paspor penuhku';
+ show('vGel');bigConfetti();setTimeout(()=>speak(`Gelar baru! ${t.n}. ${t.m}`),400);
+}
+$('#gSay').onclick=()=>speak(`${$('#gName').textContent}. ${$('#gMsg').textContent}`);
+$('#gGo').onclick=()=>{drawPas();show('vPas')};
+
 let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Yakin? Ketuk sekali lagi';setTimeout(()=>{armed=false;e.target.textContent='Mulai ulang paspor'},3000);return}ST.got={};save();drawPas();armed=false;e.target.textContent='Mulai ulang paspor'};
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#1f7a52','#f2c14e','#7fd1a7','#ffffff'];
- for(let i=0;i<36;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+function confetti(k=36){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#1f7a52','#f2c14e','#7fd1a7','#ffffff'];
+ for(let i=0;i<k;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+const bigConfetti=()=>confetti(90);
 drawPas();
 }
 </script>

@@ -8,14 +8,16 @@ Simulasi 3D untuk latihan umroh sebelum berangkat. Kamu menjalani umroh seolah s
 
 ## Game anak: Pencari Jejak Nabawi
 
-`nabawi/index.html` adalah kartu petunjuk untuk berburu tempat di Masjid Nabawi secara langsung (anak 6–7 tahun). HP dipegang ayah/ibu dan tidak menampilkan peta atau tokoh. Setiap misi punya 3 petunjuk: teka-teki, arah, lalu siluet. Tombol 🔊 membacakan petunjuk. Anak mencari dan menunjuk tempatnya, lalu mendapat bintang (lebih sedikit petunjuk berarti lebih banyak bintang), cerita fakta, tantangan kecil, dan stempel paspor.
+`nabawi/index.html` adalah kartu petunjuk untuk berburu tempat di **pelataran** Masjid Nabawi dan sekitarnya secara langsung (anak 6–7 tahun). HP dipegang ayah/ibu; tidak ada peta atau tokoh di layar, dan tidak ada misi di Raudhah. Setiap misi punya 3 petunjuk (teka-teki, arah, bentuk) yang bisa dibacakan dengan 🔊. Lebih sedikit petunjuk berarti lebih banyak bintang. Setelah ketemu, anak mendapat cerita fakta, tantangan kecil, dan stempel paspor.
 
-Ada 15 misi dalam tiga zona:
-- Halaman: payung raksasa, kipas kabut, lantai marmer, merpati, menara, Kubah Hijau, Bab As-Salam, Pintu Raja Fahd
-- Dalam masjid: Zamzam, rak Al-Qur'an, kubah geser
-- Raudhah: Raudhah, mimbar, mihrab, tiang Hannanah
+Ada 50 misi dalam 5 bab. Setiap 10 stempel, anak mendapat gelar baru:
+1. Kenalan dengan pelataran: 🧭 Penjelajah Cilik
+2. Pintu & jalan: 🔍 Pengamat Jeli
+3. Waktu, alam & kebaikan: ☀️ Penjejak Ulung
+4. Di sekitar masjid: 🕌 Sahabat Masjid Nabawi
+5. Detektif ahli: 🌟 Bintang Pencari Jejak
 
-Kemajuan disimpan di perangkat. Mockup yang disetujui ada di `docs/konsep-nabawi-nyata/`. Versi lama (`jelajah/`, Masjidil Haram) masih disimpan sebagai arsip.
+Bab berikutnya terbuka setelah 8 stempel per bab, sehingga misi yang bergantung waktu (pagi, sore, malam) bisa dilompati dulu. Kemajuan disimpan di perangkat. Mockup yang disetujui ada di `docs/konsep-nabawi-nyata/` dan `docs/konsep-nabawi-50/`. Versi lama (`jelajah/`, Masjidil Haram) disimpan sebagai arsip.
 
 ## Cara main
 
